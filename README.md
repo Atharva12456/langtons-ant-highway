@@ -52,6 +52,7 @@ the future path is allowed; equality of the entire colouring is not asserted.
 | 2 | **Signed mod-four wake-residue identity** — checker-signed strand bases sum to `2 (mod 4)` in each drift residue class, giving the strand-density lower bound `g ≥ 2·max(|a|,|b|)`. (A lower bound, not claimed attained: the standard highway has `g = 12` against a bound of `4`.) | `paper/` §7 |
 | 3 | **No growth-four periodic highway has axis or even-diagonal drift, at any period** — one- and two-lane lifted-rank permutation-sign identities contradict the stabilized P3 visit order. These are analytic theorems, not bounded computations. | `paper/` §7 |
 | 4 | **Line-parity identities for diagonal periodic traces** — exact parity laws hold on every transverse level and longitudinal cross-section. Under finite support their mod-four form, together with extremal-line rigidity, forces the remaining primitive-diagonal growth-four family to have a 3–1 wake-level split and period `N ≡ 6 (mod 8)`. These are analytic all-period statements. | `paper/` §9 |
+| 4a | **Checker-pure growth-eight exclusion at drift `(2,-2)`** — no finite-support periodic highway in this drift orbit can have `g = 8` with all eight odd translation classes on one checkerboard parity. This is an analytic all-period exclusion; mixed-checker wakes and the other growth-eight drift geometries remain open. | `research-notes/growth8_checker_pure_exclusion_2026-08-20.md` |
 | 5 | **Tait-graph conjugacy** + cycle-rank surgery identity `E + ΔC = 2β`. | `paper/` §4 |
 | 6 | **Two-endpoint collision-chain parity** for row-column colour defects. | `paper/` §8 |
 | 7 | **Transverse rigidity** — for diagonal drift, the two extremal level lines of a periodic highway share one arrival axis (horizontal after normalizing the drift so `ab < 0`), every turn on them is `R`, and each of their cells the ant reaches is entered exactly once and never revisited: the highway runs between two guard rails of permanent wake. The transverse width is therefore even. | `paper/` §9 |
@@ -82,7 +83,7 @@ None of the above resolves the conjecture. Every result is a *necessary conditio
 on a periodic highway or an exact finite computation. Two separate gaps remain: an
 entrance theorem for arbitrary finite seeds and a classification theorem for all
 positive-growth periodic traces. Classification at width ten and above,
-primitive-diagonal growth four, all growth-eight cases, non-diagonal translators,
+primitive-diagonal growth four, the remaining growth-eight cases, non-diagonal translators,
 and universal entrance remain open; in particular, `g ≥ 12` is not proved. They are stated
 precisely in `paper/` §11.
 

@@ -4604,3 +4604,78 @@ symbolic table for voltage bounds `3,5,10,20` and finds zero depth-four states.
 This is an analytic conditional exclusion, not a proof of `g>=12`.  Primitive
 growth four and eight now both lie entirely in the fat-cut branch `f_c>=5`; all
 nonprimitive growth-eight geometries remain open.
+
+## 46. Checker-pure growth eight at drift `(2,-2)` (20 August 2026)
+
+### 46.1 Cardinality-free two-lane identity
+
+The two-lane rank argument used in the even-diagonal growth-four exclusion does
+not depend on there being four excess-one classes.  Normalize `d=(2,-2)`, let
+`O={v:D_v=1}`, and assume all of `O` lies on one quotient vertex type.  If `o_r`
+is its cardinality in lane `r`, the finite edge chain in that lane decomposes into
+`k_r` runs.  Its boundary has `o_r=2k_r` vertices and its edge/local sign is
+`k_r`.  Therefore
+
+```text
+E+L = sum_r k_r = sum_r binom(o_r,2)           (mod 2),
+K = 1+E+L.
+```
+
+Pairwise gadget inversions suffice at arbitrary cardinality because permutation
+inversion parity is quadratic in the mod-two edge indicators.
+
+### 46.2 Growth-eight application
+
+Suppose all eight odd classes of a `g=8` candidate have one checker sign.  Then
+they all lie on `Q` or all lie on `C`.  The signed residue equation in each lane
+gives `o_r=2 (mod 4)`.  Since `o_0+o_1=8`, the lane counts are `2,6`, and
+
+```text
+E+L=binom(2,2)+binom(6,2)=0,
+```
+
+so the one-cycle sign gives `K=1`.  Exact stable alternation puts every `L` at an
+odd zero-based rank, hence `K=#L`.  If `N=2M`, heading reset gives `M` horizontal
+moves.  Horizontal displacement two makes `M` even, while `g=8` gives
+`#L=M-4`, also even.  Thus `K=0`, contradiction.  Quarter rotations cover all
+sign choices with `|d_x|=|d_y|=2`.
+
+This is an analytic all-period exclusion of the checker-pure subfamily only.  It
+does not exclude mixed-checker wakes at this drift, other growth-eight drift
+geometries, or primitive-diagonal growth four.  The proof and bounded regression
+are in `growth8_checker_pure_exclusion_2026-08-20.md` and
+`code/python/growth8_checker_pure_audit.py`.
+
+## 47. Fat-frontier ancestry after the cap-four theorem (20 August 2026)
+
+The most direct monotonicity conjecture is false.  Exact alternating frontier
+fragments exist with decreasing nonleaf count.  A compact three-level example is
+
+```text
+B=(0,2), V=(2,-2), deg=(3,3),
+B'=(0,2,1,2,1,0), V'=(2,-1,0,-1,-1,-1), deg'=(1,0,1,0,0,0),
+B''=(1,2), V''=(3,1), deg''=(2,0).
+```
+
+Its stable words are `(RL)^4`, `(RL)^4`, and `(RL)^2`, while its nonleaf counts
+are `2,2,1`.  Exact predecessors refute the tested three- and four-layer `p`-only
+Hall/induction claims; no broader fixed-window theorem is excluded by these data.
+
+For a frontier `(B_j,V_j)`, the number
+
+```text
+r=1+# {j : B_(j+1) != B_j+V_j}
+```
+
+is the number of maximal continuity runs, hence a lower bound for the number of
+nonleaf predecessor blocks.  Continuing a drop backward requires gratuitous
+splits plus leaf separators.  In one fully checked branch the minimum extendible
+demands grow `3,6,10`; the next predecessor is impossible because two forced
+same-coordinate `L` events are consecutive and every available leaf is also `L`.
+This is an exact obstruction for that branch, not a theorem for all drops.
+
+The corrected live target is global: prove that any forward decrease of nonleaf
+count creates a backward separator defect whose demand cannot terminate at the
+singleton bottom root.  Bare nonleaf monotonicity, the tested `p`-only
+fixed-window injection claims, and the simple fatness energies are disproved and
+should not be reused.  Primitive-diagonal growth four therefore remains open.

@@ -1337,3 +1337,68 @@ primitive `g=8`, but it is **not** `g>=12`: the branch with a fat cut `f_c>=5`
 remains open, and nonprimitive `g=8` geometries are untouched.  Future work should
 seek a contraction or unavoidable stable-order defect after the first fat cut;
 extending another fixed cut cap will not by itself close the unrestricted problem.
+
+## 20 August 2026: checker-pure `(2,-2)` growth eight is excluded
+
+The cardinality-free form of the two-lane rank lemma gives a further analytic
+all-period exclusion.  Let `O` be the eight excess-one translation classes of a
+putative `d=(2,-2), g=8` highway.  If every member of `O` has one checkerboard
+parity, then all of `O` lies on one of the two quotient vertex types.  If `o_r`
+counts these classes in lane `r=x mod 2`, the signed residue theorem gives
+
+```text
+o_0+o_1=8,        o_0=o_1=2 (mod 4),
+```
+
+so `{o_0,o_1}={2,6}`.  The two-lane run identity is cardinality-free and yields
+
+```text
+K = 1 + E + L,
+E + L = binom(o_0,2)+binom(o_1,2)=0            (mod 2),
+```
+
+hence `K=1`.  Exact stable alternation instead gives `K=#L`.  Writing `N=2M`,
+heading reset supplies `M` horizontal moves, horizontal displacement two makes
+`M` even, and `g=8` gives `#L=M-4`, hence `K=0`, a contradiction.  Quarter-turns
+cover the full sign orbit of `(2,-2)`.
+
+This theorem excludes only the **checker-pure** subfamily.  Mixed-checker wakes
+at `(2,-2)` and all other unresolved growth-eight drift geometries remain open;
+therefore this is not `g>=12`.  The proof and bounded algebra regression are
+
+```text
+research-notes/growth8_checker_pure_exclusion_2026-08-20.md
+code/python/growth8_checker_pure_audit.py
+```
+
+## 20 August 2026: the fat-frontier monotonicity route is false
+
+Do not assume that the number `p_c` of nonleaf frontier nodes is nondecreasing.
+Exact alternating local frontiers exist with `p` dropping from two to one, and
+the exact predecessors refute the tested three- and four-layer `p`-only
+Hall/induction claims.
+One exact three-level fragment has
+
+```text
+B=(0,2), V=(2,-2), deg=(3,3),
+B'=(0,2,1,2,1,0), V'=(2,-1,0,-1,-1,-1), deg'=(1,0,1,0,0,0),
+B''=(1,2), V''=(3,1), deg''=(2,0),
+```
+
+with stable words `(RL)^4`, `(RL)^4`, `(RL)^2` and `p=(2,2,1)`.  Richer-state or
+longer-history Hall statements are not ruled out.
+
+The surviving global datum is rooted ancestry.  For a frontier `(B_j,V_j)`, let
+
+```text
+r=1+# {j : B_(j+1) != B_j+V_j}.
+```
+
+Any predecessor has at least `r` nonleaf blocks.  A local drop can be continued
+backward only by inserting gratuitous block splits and leaf separators; in the
+longest checked exact branch the minimum extendible demands grow `3,6,10`, after
+which the displayed branch terminates because two forced `L` events cannot be
+separated.  This is branch-specific evidence, not a universal theorem.  The live
+primitive target is to prove that every forward drop creates a backward defect
+whose separator demand cannot reach the singleton root.  Until that global
+propagation statement is proved, primitive-diagonal `g=4` remains open.
