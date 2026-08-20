@@ -3005,10 +3005,11 @@ behavioral conjecture and the stronger bounded-active-core formulation.
 
 `docs/professor_outreach_email.md` asks for one targeted technical check, states that
 the conjecture is not solved, distinguishes the concept DOI from an exact version
-DOI, and forbids describing internal AI-assisted audits as peer review. Before any
-email is sent, the author must fill the address/affiliation and professional-email
-placeholders and mint or identify an exact version DOI whose files match the final
-artifact manifest.
+DOI, and forbids describing internal assistance audits as peer review.  The
+repository's consolidated assistance and provenance statement is controlling.
+Before any email is sent, the author must fill the address/affiliation and
+professional-email placeholders and mint or identify an exact version DOI whose
+files match the final artifact manifest.
 
 ### 36.12 Honest final mathematical distance
 
@@ -4547,3 +4548,59 @@ the cap-three computation cannot be promoted to the broad case.
 Current boundary: primitive-diagonal growth four remains open for unrestricted cut
 profiles, and every growth-eight drift family remains open.  Therefore the universal
 bound `g>=12` is still a conjectural target, not a result.
+
+## 45. Primitive cap-four obstruction (20 August 2026)
+
+The exact-P3 frontier argument has now been carried one cap farther and, unlike the
+cap-three lower-prefix theorem, no growth-four wake budget is needed.
+
+Normalize a primitive-diagonal finite-support periodic highway to drift `(1,-1)`
+and root its positive transverse excursion at the singleton bottom rail.  At depth
+`d`, let `n=f_(d-1)`, `m=f_d`, and `p` be the number of nonleaf frontier nodes.
+Exact alternating charge gives
+
+```text
+p=(n+m+omega)/4  at odd depth,
+p=(n+m-omega)/4  at even depth,
+omega=(n+m) mod 2.
+```
+
+Together with `v_parent=(-1)^d+sum v_child` and stable ordering by decreasing
+longitudinal base, the assumption `f_c<=4` leaves after depth three exactly
+
+```text
+B=(1,2,2,3), V=(2,0,1,0)
+B=(1,2,3,2), V=(2,1,-1,1)
+B=(3,3,4,3), V=(0,1,0,2)
+B=(3,4,3,3), V=(1,-1,1,2)
+B=(2,2),     V=(0,0)
+
+B=(2,k,2),   V=(k-2,2-k,0),  k<=1
+B=(2,2,k),   V=(0,k-2,2-k),  k<=1.
+```
+
+This table is voltage-unbounded.  At even depth four every leaf must have voltage
+`+1`.  The leaf count eliminates all but the second and fourth fixed rows, both of
+which must have four children and two nonleaves.  Their fixed same-coordinate
+subsequences are `LRR` and `RRL`; any optional interior events there are also `R`.
+Exact alternation is impossible.  Since the established width theorem gives
+`W>=10`, every hypothetical primitive highway contains these four levels.
+
+Therefore every primitive-diagonal finite-support periodic highway has
+
+```text
+max(f_1,f_2,f_3,f_4) >= 5
+```
+
+after bottom normalization.  Reversing the excursion gives an analogous fat cut
+within four levels of the top rail.
+
+The full row-by-row derivation, including the two affine depth-one and depth-two
+families, is in `primitive_cap4_analytic_2026-08-20.md`.  An independent hostile
+audit accepted every family, domain, leaf count, and fixed block.  The targeted
+finite-window regression `code/python/audit_primitive_cap4_frontier.py` checks the
+symbolic table for voltage bounds `3,5,10,20` and finds zero depth-four states.
+
+This is an analytic conditional exclusion, not a proof of `g>=12`.  Primitive
+growth four and eight now both lie entirely in the fat-cut branch `f_c>=5`; all
+nonprimitive growth-eight geometries remain open.

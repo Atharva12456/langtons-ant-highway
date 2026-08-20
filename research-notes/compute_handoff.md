@@ -1298,3 +1298,42 @@ Release hygiene: `results/artifact_hashes.json` is intentionally not regenerated
 this checkpoint. The line-parity source edits have not been rebuilt into a fresh PDF
 because the local TeX binary is sandbox-inaccessible; regenerate the PDF first, then
 refresh the manifest once from the final source/artifact set.
+
+## 20 August 2026: analytic cap-four obstruction
+
+The cap-three boundary has been strengthened.  A voltage-unbounded rooted-plane-tree
+classification now proves:
+
+> Every primitive-diagonal finite-support periodic highway has some transverse
+> cut with `f_c>=5`.
+
+This uses full stabilised P3, rather than only its lower-prefix half.  Starting at
+the singleton bottom rail, exact alternation leaves five fixed states and two
+one-parameter families after three levels under `f_c<=4`.  At the fourth level,
+leaf-voltage counts kill every state except two.  Their fixed coordinate blocks are
+respectively `LRR` and `RRL`; every optional event in the same block is `R`, so
+neither block can alternate.  The classification is algebraic, has no voltage,
+period, or width cutoff, and was independently re-derived line by line.
+
+The conclusion is boundary-local: one of the first four cuts above the bottom
+rail has multiplicity at least five, and the reversed argument gives the same
+statement within four levels of the top rail.  This is stronger than merely locating
+an unspecified fat cut somewhere in the strip.
+
+The complete proof is in
+`research-notes/primitive_cap4_analytic_2026-08-20.md`.  The finite-window
+regression
+
+```text
+python code/python/audit_primitive_cap4_frontier.py
+```
+
+checks voltage windows `3,5,10,20`, the exact symbolic depth-three families, and
+zero depth-four states.  It is an audit of the algebraic proof, not the basis for
+an unbounded claim.
+
+This is a genuine all-width/all-period narrowing for both primitive `g=4` and
+primitive `g=8`, but it is **not** `g>=12`: the branch with a fat cut `f_c>=5`
+remains open, and nonprimitive `g=8` geometries are untouched.  Future work should
+seek a contraction or unavoidable stable-order defect after the first fat cut;
+extending another fixed cut cap will not by itself close the unrestricted problem.

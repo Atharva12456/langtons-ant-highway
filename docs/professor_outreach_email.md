@@ -28,9 +28,10 @@ person can answer, and make it easy to say "no, but try X".
    Cite the exact version DOI in the letter.
 3. **Send them one at a time**, a few days apart. arXiv explicitly asks that you not
    mass-email potential endorsers.
-4. **Never** describe the AI-assisted audits as peer review, never say the conjecture
-   is solved, and never call the residue-free Java variant an independent
-   implementation. All three are things a referee will check.
+4. **Never** describe the internal assistance audits as peer review, never say the
+   conjecture is solved, and never call the residue-free Java variant an independent
+   implementation. Follow the repository's consolidated
+   [assistance and provenance statement](../ASSISTANCE_DISCLOSURE.md).
 5. **Attach nothing** unless their page says unsolicited attachments are welcome —
    link instead.
 
@@ -510,7 +511,7 @@ Use this at the foot of every letter:
 - **Carnegie Mellon University, Dept of Mathematical Sciences**
 - `wes@math.cmu.edu` — **Confidence: high** (literal, on the CMU faculty page).
 - Prefer him over Lionel Levine for this content: Levine's rotor-router credentials are
-  real, but his site now describes him as working on AI safety, and Pegden is still
+  real, but his site now describes him as working on machine-learning safety, and Pegden is still
   full-time on sandpiles.
 
 **Subject:** What plays the role of an integer-superharmonic certificate for a non-abelian single-particle system?
@@ -552,7 +553,7 @@ Use this at the foot of every letter:
 | **Eric Goles** (UAI, Chile) — `eric.chacc@uai.cl`, confidence medium-high (from a Sept 2025 arXiv author block; his UAI profile renders it corrupted) | Same technical question as Moreira, but he is very senior, runs a doctoral programme, and now works on freezing automata networks. Write to Moreira instead. |
 | **Leonid Bunimovich** (Georgia Tech) — `leonid.bunimovich@math.gatech.edu`, confidence high | Originated the Lorentz-lattice-gas framing, but the 1992 paper is 34 years old and he now works on billiards and statistical mechanics. Troubetzkoy is the better contact from the same paper. |
 | **Scott Sutherland** (Stony Brook) — `scott@math.stonybrook.edu`, confidence high | Did the original computational exploration for the 1995 paper and still hosts the ant pages, but he is department chair and no longer researches this. Good for computational provenance only. |
-| **Lionel Levine** (Cornell) — `levine@math.cornell.edu`, confidence high | Rotor-router credentials are real, but he has visibly pivoted to AI safety. Use only if Pegden does not reply. |
+| **Lionel Levine** (Cornell) — `levine@math.cornell.edu`, confidence high | Rotor-router credentials are real, but he has visibly pivoted to machine-learning safety. Use only if Pegden does not reply. |
 | **Benjamin Hellouin de Menibus** (LISN, Paris-Saclay) | Sits at the intersection of both groups (co-author on "Nontrivial Turmites are Turing-universal" and with Lutfalla). I did not verify his current affiliation or address — worth checking if you want a tenth. |
 
 ## What could not be verified
