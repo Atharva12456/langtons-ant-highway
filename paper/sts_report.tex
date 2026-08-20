@@ -74,8 +74,9 @@ previously needed for it, and they pin the entire arrival pattern of the line
 adjacent to each boundary of the strip. An exact search over the chronological data
 the laws leave free reproduces three known computer-assisted exclusions by an
 unrelated route, which is what makes it worth trusting, and rules out transverse
-width ten under a bound on the crossing numbers --- a case no previous argument
-reaches, though the bound is a real restriction and I say so.
+transverse width fourteen under a bound on the crossing numbers --- a width and a
+period no previous argument reaches, though the bound is a real restriction and I
+say so.
 
 I am explicit about what is not proved. The growth of a periodic highway is still
 only known to be at least four, not at least twelve, and the highway conjecture
@@ -765,8 +766,8 @@ $2\alpha\equiv2m\pmod4$.
 It is worth recording what Corollary~\ref{cor:split} recovers. The two extremal
 level lines of a periodic highway with diagonal drift are horizontal, and every
 translation class meeting one of them is a singleton, so each extremal line
-contributes $m$ to $\alpha$; this is Theorem~
-ef{thm:extremal}. Hence $\alpha\ge2m$, and for
+contributes $m$ to $\alpha$; this is Theorem~\ref{thm:extremal}. Hence
+$\alpha\ge2m$, and for
 odd $m$ Corollary~\ref{cor:split} improves this to $\alpha\ge2m+1$, and forces
 $\beta\ge1$, so $\gr\ge2m+2$. Rounding up to a multiple of four, that agrees with
 the density bound $\gr\ge2m$ for every $m$, so Corollary~\ref{cor:split} does not
@@ -984,6 +985,7 @@ $4$  & none      & $1$ & $8$       & $0$\\
 $6$  & none      & $5$ & $96{,}616$  & $0$\\
 $8$  & $f_c\le5$ & $9$ & $128{,}512$ & $0$\\
 $10$ & $f_c\le3$ & $4$ & $2{,}048$   & $0$\\
+$14$ & $f_c\le3$ & $6$ & $49{,}152$  & $0$\\
 \bottomrule
 \end{tabular}
 \caption{Exact search over arrival strings, single-tour and stabilised-rank
@@ -994,17 +996,28 @@ agree on every count.}
 
 The rows for $W=4$, $6$ and $8$ are positive controls, not results: widths two
 through eight are already excluded for diagonal drift at every growth
-(Theorems~
-ef{thm:width2}--
-ef{thm:width8}), so the search reproves only the primitive-diagonal
-growth-four fragment of each, by an
+(Theorems~\ref{thm:width2}--\ref{thm:width8}), so the search reproves only the
+primitive-diagonal growth-four fragment of each, by an
 argument that enumerates reachability through blocks of untouched columns and has
 nothing in common with the present one. Reproducing all three is what makes the
 fourth row worth stating, because a search that over-prunes would report zero
 everywhere. The controls earned their place: an early version of the depth-first
 search rejected the final cycle-closing edge along with the genuine premature
-cycles, and reported zero complete systems at every width. The $W=10$ row is new;
-width ten is not covered by any previous argument.
+cycles, and reported zero complete systems at every width.
+
+The $W=10$ row is \emph{also} a control, though I first recorded it as a result.
+Every profile with $f_c\le3$ turns out to have period exactly $N=4W-2$ --- the
+family \eqref{eq:thin} and its relatives are the only ones, and there are exactly
+$W/2-1$ of them at width $W$ --- so width ten forces $N=38$, which
+Theorem~\ref{thm:periodexcl} already excludes. The same applies to widths four, six,
+eight and twelve. Under the bound $f_c\le3$ the first width that escapes
+Theorem~\ref{thm:periodexcl} is $W=14$, where $N=54$.
+
+The $W=14$ row is therefore the only new one: $49{,}152$ complete single tours
+across six profiles, no survivor, at a period and a width that no previous argument
+reaches. It is a narrow statement --- the bound $f_c\le3$ is a genuine restriction,
+not a normalisation, and Section~\ref{sec:open} shows that profiles with larger
+crossing numbers are abundant --- but it is not vacuous.
 
 Two things the search shows that I had guessed wrong. First, the failures are not
 concentrated near the boundary. Reporting only the first level at which the
