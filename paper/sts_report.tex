@@ -1,0 +1,1120 @@
+% Research report -- Regeneron Science Talent Search
+% Compile with pdflatex (two passes to resolve cross-references).
+% Self-contained: no .bib file, no BibTeX step.
+\documentclass[12pt,letterpaper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathtools}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathrm{R}}
+\newcommand{\Lt}{\mathrm{L}}
+\newcommand{\dr}{d}
+\newcommand{\gr}{g}
+\DeclareMathOperator{\lev}{t}
+
+\title{Parity Laws for the Periodic Highways of Langton's Ant}
+\author{Atharva Jillhewar}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Langton's ant is a two-state cellular automaton on $\Z^2$ whose long-run behaviour
+is not understood. Started on the empty plane it wanders for $9977$ steps and then
+locks into a period-$104$ pattern, the \emph{highway}, which repeats forever while
+drifting diagonally. Whether every finite starting configuration eventually builds
+such a highway has been open since 1986, and even the weaker question of which
+periodic patterns are arithmetically possible is unsettled.
+
+Since the conjecture itself is out of reach, I study what a periodic
+counterexample would have to look like, and report a programme of necessary
+conditions on one. The earlier conditions are of three kinds. Incidence conditions,
+which see only how often each square is visited, yield the even-winding theorem and
+so force the growth --- the number of black squares gained per period --- to be a
+positive multiple of four. Arithmetic conditions, tracking where the permanent black
+squares sit modulo the drift, yield a signed mod-four residue identity and the
+density bound $\gr\ge2\max(|a|,|b|)$, which confines the drift once the growth is
+fixed. Chronological conditions, which use the order in which a square is visited,
+are the strongest: they exclude growth four for axis and for even-diagonal drift at
+every period, force the transverse width to be even and at least ten, and rule out
+every period up to $48$.
+
+The new contribution is a pair of parity laws that every finite-support periodic
+highway with diagonal drift must obey. The first says that at each line transverse
+to the drift, the number of turns of one handedness made in a single period is
+even, with the handedness determined by whether the ant arrives at that line
+horizontally or vertically. The second is the corresponding statement along the
+drift direction, where the count is odd rather than even. Both follow from a single
+observation: for a diagonal drift there are exactly four linear coordinates that
+change by $\pm1$ at every step, each turns the trajectory into a signed walk on
+$\Z$, and the turns of one handedness are exactly the reversals of that walk.
+
+The laws have concrete consequences. They rederive the multiple-of-four growth
+theorem from the order in which squares are visited rather than from a homological
+argument. They force the multiplicity of every transverse line to be congruent to
+$\pm\omega \pmod 4$, where $\omega$ counts the permanent black squares on that
+line; in particular every line that ends up entirely white is visited a multiple of
+four times. For the one drift geometry where growth four is still not excluded they
+pin the arithmetic of the wake without any appeal to the residue identity
+previously needed for it, and they pin the entire arrival pattern of the line
+adjacent to each boundary of the strip. An exact search over the chronological data
+the laws leave free reproduces three known computer-assisted exclusions by an
+unrelated route, which is what makes it worth trusting, and rules out transverse
+width ten under a bound on the crossing numbers --- a case no previous argument
+reaches, though the bound is a real restriction and I say so.
+
+I am explicit about what is not proved. The growth of a periodic highway is still
+only known to be at least four, not at least twelve, and the highway conjecture
+itself remains open.
+\end{abstract}
+
+\section{The problem}
+
+An ant walks on the squares of $\Z^2$. Each square is white or black. At each step
+the ant looks at the square it occupies: if the square is white it turns a quarter
+turn right, blackens the square, and steps forward one square; if the square is
+black it turns a quarter turn left, whitens the square, and steps forward. Nothing
+else happens. The rule is due to Langton \cite{Langton1986}, and it is about as
+simple as a rule on a lattice can be while still being irreversible in appearance
+and chiral.
+
+Run it on the all-white plane. For roughly the first five hundred steps the
+trajectory is symmetric and dull. Then it becomes disordered, and stays disordered
+for a long time. At step $9977$ something abrupt happens: the ant enters a cycle of
+$104$ steps which, when it finishes, has translated the ant and the relevant part
+of the pattern by $(2,-2)$. The cycle then repeats, and repeats, forever. The ant
+lays down a diagonal corridor of black squares, two squares wide, and travels along
+it. This object is called the highway, and it is the only long-run behaviour anyone
+has ever observed for this rule from any finite start.
+
+\begin{definition}[Highway conjecture]
+For every finite set of initially black squares, the ant's future path and turn
+sequence eventually agree with a translated, quarter-turn-rotated, phase-shifted
+copy of the period-$104$ highway.
+\end{definition}
+
+Stationary debris left behind, away from the future path, is permitted; equality of
+the whole colouring is not claimed. The conjecture has resisted proof since 1986.
+What is known is thin. Bunimovich and Troubetzkoy \cite{BunimovichTroubetzkoy1992}
+proved that the trajectory is unbounded, so the ant cannot be trapped in a finite
+region. Gale, Propp, Sutner and Troubetzkoy \cite{GaleProppSutnerTroubetzkoy1995}
+recorded the elementary invariants: the parity of $x+y$ alternates at every step,
+so the ant's heading axis alternates between horizontal and vertical, and each
+square's turn sequence alternates between right and left. Beyond that the record is
+mostly experimental.
+
+Since proving the conjecture outright is out of reach, one can ask what a
+counterexample would have to look like. A counterexample that is periodic --- a
+pattern that reproduces itself translated, but is not the standard highway --- is
+the case one can attack arithmetically, because periodicity turns the dynamics into
+a finite combinatorial object. That is the programme this report contributes to.
+
+\subsection{The programme, and how this report is organised}
+
+Let $\gr$ denote the number of black squares a periodic highway gains per period;
+the standard highway has $\gr=12$. The strategy is to accumulate necessary
+conditions on a hypothetical periodic highway until the surviving possibilities can
+be enumerated. Three families of condition have proved useful, and they enter in
+increasing order of how much dynamical information they consume.
+
+\emph{Incidence conditions} (Section~\ref{sec:evenwinding}) look only at which
+squares are visited how often. They give the even-winding theorem, hence
+$\gr\in4\Z_{>0}$. \emph{Arithmetic conditions} (Section~\ref{sec:residue}) track
+where the permanent black squares sit modulo the drift; they give the signed
+mod-four residue identity and the density bound $\gr\ge2\max(|a|,|b|)$, which
+confines the drift once the growth is fixed. \emph{Chronological conditions} use
+the order in which a square is visited. These are the strongest, and they give the
+all-period exclusions of growth four for axis and even-diagonal drift
+(Section~\ref{sec:g4}), extremal-line rigidity and the width theorems
+(Section~\ref{sec:width}), and the exhaustive exclusion of periods up to $48$
+(Section~\ref{sec:period48}).
+
+That is the state of the programme before this report: $\gr\ge4$; at growth four
+only primitive-diagonal drift survives; transverse width is even and at least ten;
+period is at least $50$. The natural target $\gr\ge12$ is not reached, and the
+remaining gap is described precisely in Section~\ref{sec:open}.
+
+Sections~\ref{sec:inputs}--\ref{sec:search} are this report's new contribution.
+Section~\ref{sec:inputs} isolates the three ingredients; Section~\ref{sec:main}
+proves two parity laws, Theorems~\ref{thm:t1} and~\ref{thm:t2}, holding at every
+period for diagonal drift. Section~\ref{sec:cons} draws out the consequences, the
+sharpest being Corollary~\ref{cor:mod4}: the multiplicity of a transverse line is
+determined modulo four by the number of permanent black squares on it. It also
+rederives $\gr\in4\Z_{>0}$ from chronology instead of homology, and removes the
+appeal to the residue identity in the one growth-four geometry still open.
+Section~\ref{sec:rigid} extends extremal-line rigidity one line inward.
+Section~\ref{sec:example} checks every claim against the standard highway line by
+line, and Section~\ref{sec:search} reports an exact search over the data the parity
+laws leave free.
+
+The earlier results are stated with proofs or proof sketches according to length;
+where a proof is only sketched, or where the argument is computer-assisted, the
+full development is in the preprint \cite{Jillhewar2026} and I say so at that
+point. Sections~\ref{sec:inputs} through \ref{sec:search} are self-contained.
+
+\section{Prior art}\label{sec:prior}
+
+Langton introduced the ant in 1986 as a minimal model of emergent order
+\cite{Langton1986}. The one theorem known about it in general is that the
+trajectory is unbounded: the ant cannot stay forever inside a finite region
+\cite{BunimovichTroubetzkoy1992}. The proof is a counting argument on the boundary
+of the visited region and says nothing about what the ant does once it escapes.
+
+Gale, Propp, Sutner and Troubetzkoy established the elementary structure this
+report uses throughout \cite{GaleProppSutnerTroubetzkoy1995}. Two facts matter.
+First, the checkerboard colouring is preserved: the parity of $x+y$ at the ant's
+position alternates at every step, so a cell is always entered along the same axis,
+and cells split into \emph{horizontal} and \emph{vertical} according to that axis.
+Second, the turns at a fixed cell alternate: a cell is blackened by a right turn
+and whitened by a left turn, so consecutive visits to one cell read
+$\R,\Lt,\R,\Lt,\dots$ once the cell's initial colour is fixed. Both are used at
+every stage below.
+
+Experimentally the highway is extraordinarily robust. Every finite starting
+configuration anyone has run eventually produces it, in one of the four rotations,
+and no second periodic pattern has ever been observed. That empirical fact is the
+content of the highway conjecture, and it is what makes the classification question
+sharp: it is not merely that some periodic pattern must appear, but that the one
+that appears is always the same one.
+
+What is missing is any general mechanism forcing periodicity. The results in this
+report do not supply one. They constrain what a periodic pattern could look like if
+it existed, which is a different and more tractable question, and one where genuine
+progress is possible.
+
+
+\section{Setup}\label{sec:setup}
+
+Write the four headings as $E=(1,0)$, $S=(0,-1)$, $W=(-1,0)$, $N=(0,1)$, so a right
+turn advances the heading index by one modulo four. Let $p_i$ be the square the ant
+occupies at time $i$ and $w_i\in\{\R,\Lt\}$ the turn it makes there.
+
+\begin{definition}[Periodic highway]
+A \emph{periodic highway} of period $N$ and drift $\dr\ne0$ is a bi-infinite
+trajectory with $p_{i+N}=p_i+\dr$ and $w_{i+N}=w_i$ for all $i$, arising as the
+eventual behaviour of the ant started from a finite set of black squares.
+\end{definition}
+
+The words ``arising as the eventual behaviour of the ant started from a finite set
+of black squares'' are load-bearing, and Section~\ref{sec:hyp} shows exactly where.
+
+Two elementary facts are used throughout \cite{GaleProppSutnerTroubetzkoy1995}. A
+quarter turn is taken at every step, so the heading axis alternates: consecutive
+horizontal moves are separated by exactly one vertical move, and consecutive
+vertical moves by exactly one horizontal move. And since $x+y$ changes parity at
+every step, whether the ant arrives at a square horizontally or vertically is
+determined by the parity of $x+y$ at that square. Call a square \emph{horizontal}
+or \emph{vertical} accordingly. Finally, growth is the excess of right turns over
+left turns,
+\begin{equation}\label{eq:growth}
+\gr=\#\R-\#\Lt,
+\end{equation}
+because a right turn blackens a white square and a left turn whitens a black one.
+Heading reset forces $\#\R-\#\Lt\equiv0\pmod4$, so $\gr$ is a multiple of four
+before any further argument.
+
+\subsection{The transverse frame}\label{sec:frame}
+
+Assume from now on that the drift is \emph{diagonal}: $\dr=(a,b)$ with
+$|a|=|b|=m\ge1$. A quarter-turn rotation sends $(a,b)$ to $(-b,a)$ and commutes
+with the ant's rule, and the four diagonal directions form a single rotation orbit,
+so we may and do normalise $ab<0$ and set
+\begin{equation}\label{eq:t}
+\lev(x,y)=x+y,\qquad u(x,y)=x-y.
+\end{equation}
+Then $\lev(\dr)=0$, so $\lev$ is constant on translation classes, and $u(\dr)=2m$.
+The point of diagonality is that \emph{every} unit step changes both $\lev$ and $u$
+by exactly $\pm1$: east raises both, west lowers both, north raises $\lev$ and
+lowers $u$, south lowers $\lev$ and raises $u$. For an axis drift the transverse
+coordinate would be $x$ or $y$, which two of the four moves leave fixed, and
+nothing below would work.
+
+Reflections are not available: the ant's rule is chiral, so a mirror image of a
+trajectory is a trajectory of the opposite-handed rule. Only the four rotations may
+be used, and the normalisation above uses only those.
+
+Call $\lev=c$ a \emph{level line}. All its squares share the parity of $c$, so each
+level line is entirely horizontal or entirely vertical. Shift the level index once
+and for all so that
+\begin{equation}\label{eq:norm}
+\text{horizontal level line}\iff \lev\text{ odd}.
+\end{equation}
+This is a relabelling of an index, not a change of frame, but it must be done
+consistently: several statements below name a parity, and reversing the shift
+exchanges them.
+
+Let $T=\max_i\lev(p_i)$ and $T'=\min_i\lev(p_i)$, and call $W=T-T'$ the
+\emph{transverse width}. For a level $\lev=c$ write $m_{c,r}$ for the number of
+phases of one period in the translation class $(c,\;x\bmod m)$, put
+$m_c=\sum_r m_{c,r}$, and let $\omega_c$ be the number of classes at level $c$ of
+odd multiplicity. Finally let $f_c$ be the number of steps of one period crossing
+the cut between levels $c$ and $c+1$ upward.
+
+\section{A decidable criterion for periodic realisability}\label{sec:criterion}
+
+Before anything can be excluded, one needs to know which turn words are realisable
+at all. A word does not determine a trajectory by itself: the same sequence of
+turns is consistent with many colourings, and most sequences are consistent with
+none. The following criterion settles the question completely.
+
+Given an infinite periodic word $w^\omega$, replay it formally to obtain positions
+$p_i$ and headings. Group the phases by the cell they occupy, and within each such
+class list the turns in the order the ant actually visits that cell. Call the
+resulting word the \emph{stabilised word} of the class.
+
+\begin{theorem}[Realisability criterion]\label{thm:criterion}
+The word $w^\omega$ is the trace of Langton's ant from some finite-support
+colouring if and only if, for every class, the stabilised word
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item alternates strictly between $\R$ and $\Lt$, and
+\item begins with $\R$.
+\end{enumerate}
+The colouring is then determined on the visited cells, and an explicit finite seed
+realises it.
+\end{theorem}
+
+Condition (i) is the alternation of Gale et al.; condition (ii) is the statement
+that every cell is white when the ant first reaches it, which is what finite
+support buys. The criterion is decidable because both conditions are checkable on a
+single period once the class structure is known. Every exclusion in this report is,
+at bottom, a proof that some class of words fails one of these two conditions.
+
+Condition (ii) is the hypothesis that Section~\ref{sec:inputs} will show is
+genuinely load-bearing, and it is worth being explicit now about why: without it
+the mod-four statements below are false, and Section~\ref{sec:inputs} exhibits
+period-ten words that satisfy every other constraint and violate them.
+
+\section{Incidence obstructions and the even-winding theorem}\label{sec:evenwinding}
+
+The first family of obstructions ignores chronology entirely and looks only at
+which cells are visited how often. Two tools organise it.
+
+\subsection{The Tait graph}
+
+Encode a black configuration $B$ as a graph $H_B$ on the black cells and translate
+the ant's rule into a smoothing operation on the associated Tait graph. Each cell
+carries a Tait edge, and the two colours are the two smoothings of a directed
+crossing at that edge.
+
+\begin{theorem}[Boundary-loop conjugacy]\label{thm:conjugacy}
+White and black at a cell are the two smoothings of the directed crossing at its
+Tait edge. Consequently the frozen routing loops are exactly the boundary
+components of a regular neighbourhood of $H_B$, and the ant's dynamics is
+conjugate to a surgery on that neighbourhood.
+\end{theorem}
+
+\begin{theorem}[Cycle-rank surgery identity]\label{thm:cyclerank}
+A regular neighbourhood of $H_B$ with $V$ vertices, $E$ edges, $k$ components and
+cycle rank $\beta$ has $k+\beta$ boundary components. Writing $\Delta C$ for the
+change in loop count relative to the $V$ trivial plaquette loops,
+\[
+\Delta C = E-2V+2k, \qquad E+\Delta C = 2\beta .
+\]
+\end{theorem}
+
+The identity is what converts a statement about how many loops the surgery creates
+into a statement about the cycle rank of the black configuration, which is a purely
+combinatorial quantity.
+
+\subsection{Clean translators and even winding}
+
+Call a finite-support configuration a \emph{clean translator} if the ant returns it
+to an exact translate of itself with no net change in the number of black cells.
+Such an object would be a periodic highway of growth zero. It does not exist.
+
+\begin{theorem}[Even-winding theorem]\label{thm:evenwinding}
+No finite-support clean translator with nonzero drift exists.
+\end{theorem}
+
+The proof quotients the bi-infinite trace by the drift to obtain a closed walk on a
+cylinder, and shows the resulting edge-parity chain has a boundary that cannot be
+realised. The argument needs a local parity identity relating the turn count at a
+cell to the parity of its horizontal edges; that step, which earlier accounts left
+as a sketch, is proved in full in the underlying preprint \cite{Jillhewar2026}.
+
+\begin{corollary}\label{cor:growth4pre}
+Every finite-support periodic highway has net black growth $\gr\in 4\Z_{>0}$.
+\end{corollary}
+
+Growth is positive by Theorem~\ref{thm:evenwinding} and divisible by four because
+the heading must return to itself, which forces $\#\R-\#\Lt\equiv0\pmod4$.
+Section~\ref{sec:cons} rederives this corollary a second time, from
+chronology rather than from cylinder homology, and Section~\ref{sec:inputs}
+explains why the two proofs are not interchangeable.
+
+\section{The signed mod-four wake-residue theorem}\label{sec:residue}
+
+The second family of obstructions is arithmetic. Decompose the black set at the end
+of a period into strands, each carrying a checkerboard sign, and track how the
+strand bases distribute across residue classes of the drift.
+
+\begin{theorem}[Signed mod-four wake residue]\label{thm:residue}
+Let a finite-support repeating trace have restored heading, nonzero drift
+$\dr=(a,b)$ and growth $\gr$. If $a\neq0$ then for every residue $r$ modulo $|a|$,
+the checker-signed sum of the strand bases in that residue class is
+$\equiv 2 \pmod 4$, and symmetrically for $b$.
+\end{theorem}
+
+The identity is rigid enough to bound the growth directly.
+
+\begin{corollary}[Strand-density bound]\label{cor:P16}
+Every finite-support repeating trace with drift $\dr=(a,b)$ has
+$\gr\ \ge\ 2\max(|a|,|b|)$.
+\end{corollary}
+
+This is a lower bound, not an attained value: the standard highway has $\gr=12$
+against a bound of $4$. Its force is in the other direction. Fixing $\gr$ bounds the
+drift, so at growth four the drift is confined to
+$(\pm1,\pm1)$, $(\pm2,0)$, $(0,\pm2)$ and $(\pm2,\pm2)$, and at growth eight to
+drifts of magnitude at most four. Without it there would be infinitely many
+geometries to exclude at each growth.
+
+\section{All-period exclusions at growth four}\label{sec:g4}
+
+Corollary~\ref{cor:P16} reduces growth four to three geometries: axis drift,
+even-diagonal drift and primitive-diagonal drift. Two of the three are excluded, at
+every period, by lifted-rank sign identities. These are analytic theorems, not
+bounded computations.
+
+\subsection{Axis drift}
+
+Normalise an axis candidate to $\dr=(2,0)$ and order the phases in each translation
+class by the stabilised key. Let $K$ be the sum modulo two of the ranks of all left
+turns. The engine of the proof is a sign identity that holds for every
+heading-reset single tour with endpoint $(2,0)$, independently of growth or of any
+realisability condition:
+\[
+K \equiv 1 + N/4 \pmod 2 .
+\]
+It is obtained by pairing the moves into horizontal-then-vertical macros,
+expressing $K$ through the inversion parities of the incoming and outgoing port
+bits at each quotient vertex, and factoring the phase successor permutation into
+those local sorts and an edge-block permutation whose parity telescopes.
+
+Against this, realisability forces every left turn to occur at odd rank, so
+$K\equiv\#\Lt$, and at growth four $\#\Lt=(N-4)/2$. A separate checker-parity count
+forces $N\equiv0\pmod 8$, which makes $\#\Lt$ even and $K=0$, contradicting $K=1$.
+
+\begin{theorem}\label{thm:axisg4}
+No finite-support periodic highway with growth $\gr=4$ has axis drift.
+\end{theorem}
+
+\subsection{Even-diagonal drift}
+
+At growth four the density bound reduces an even diagonal drift to $\dr=(2,-2)$,
+where the quotient carries two lanes rather than one. The same rank sign now reads
+$K\equiv 1+E+L$, with $E$ the edge-block permutation parity and $L$ a sum of local
+corrections. The needed lemma is that
+\[
+E+L \equiv \sum_r \binom{o_r}{2} \pmod 2 ,
+\]
+where $o_r$ counts the excess-one classes in lane $r$. It has a direct
+finite-support proof: the parity edge set decomposes into four-edge gadgets, each
+gadget contributes an odd sign, and two gadgets interact only when adjacent in the
+same lane, so $E$ counts runs of ones in each lane modulo two. The residue theorem
+forces the four odd classes into a doubled perfect matching, giving $o_0=o_1=2$ and
+$E+L=0$, hence $K=1$; realisability again gives $K=0$.
+
+\begin{theorem}\label{thm:evendiagg4}
+No finite-support periodic highway with growth $\gr=4$ has even-diagonal drift.
+\end{theorem}
+
+Primitive-diagonal drift is the one geometry these methods do not reach, and it is
+the case Sections~\ref{sec:rigid} and \ref{sec:search} return to.
+
+\subsection{Collision chains}
+
+A related incidence result controls how colour defects can propagate between two
+times. Over $\mathbb{F}_2$, the boundary of the row--column incidence graph of the
+symmetric difference $B_s\triangle B_t$ equals a sum of two endpoint tokens, and
+intermediate tokens telescope across any checkpoints in between.
+
+\begin{theorem}[Two-endpoint collision-chain parity]\label{thm:collision}
+At most one defect component of $B_s\triangle B_t$ is non-Eulerian, and its
+boundary is determined by the two endpoints alone.
+\end{theorem}
+
+\section{Transverse rigidity and the width theorems}\label{sec:width}
+
+The third family is geometric, and it is where chronology first enters. Throughout
+this section the drift is diagonal and normalised as in Section~\ref{sec:setup}, so
+that $\lev=x+y$ is constant along the drift and every step changes it by $\pm1$.
+
+\begin{theorem}[Extremal-line rigidity]\label{thm:extremal}
+Let $w^\omega$ be a finite-support periodic highway with diagonal drift. Then
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item both extremal level lines are horizontal;
+\item every turn on those two lines is $\R$, the arrival heading being east on the
+upper line and west on the lower;
+\item every cell of those lines that the trace visits is visited exactly once, so
+every translation class meeting an extremal line is a singleton;
+\item the transverse width $W$ is even.
+\end{enumerate}
+\end{theorem}
+
+The proof uses the ordering content of Theorem~\ref{thm:criterion} directly: a cell
+on an extremal line cannot be revisited, because a second visit would have to
+arrive from outside the strip. The highway therefore runs between two guard rails
+of permanent wake, and this is the structural fact every width theorem builds on.
+
+Collapsing the strip to a one-dimensional walk then excludes the narrowest case
+outright.
+
+\begin{theorem}\label{thm:width2}
+No finite-support periodic highway with diagonal drift has transverse width $W=2$.
+Combined with Theorem~\ref{thm:extremal}(iv), every such highway has $W\ge4$.
+\end{theorem}
+
+The next three widths are excluded by exact local computation rather than by hand.
+The model is a relaxed one: it permits every geometrically possible exterior return
+and imposes only the once-visit restriction supplied by
+Theorem~\ref{thm:extremal}(iii). Because the relaxation over-approximates, an
+emptiness result in the relaxed model is a genuine exclusion.
+
+\begin{theorem}\label{thm:width4}
+No finite-support periodic highway with diagonal drift has transverse width $W=4$.
+\end{theorem}
+
+\begin{theorem}\label{thm:width6}
+No finite-support periodic highway with diagonal drift has transverse width $W=6$.
+\end{theorem}
+
+\begin{theorem}\label{thm:width8}
+No finite-support periodic highway with diagonal drift has transverse width $W=8$.
+Consequently every such highway has even transverse width $W\ge10$, attained by the
+standard highway.
+\end{theorem}
+
+At width four the crossing sequences through untouched five-cell columns form a
+twelve-edge acyclic graph; two independently written enumerators certify the
+complete local table, and a machine-checked Lean development certifies the rank
+consequence. At widths six and eight the analogous models cannot cross six
+consecutive seven-cell columns, respectively eight consecutive nine-cell columns:
+seven columns admit $1{,}188$ terminal events, eight admit none. Separate pairs of
+exact enumerators agree on all certified counts. These three theorems are
+explicitly computer-assisted, and the boundary between the paper proof of the
+reduction and the machine enumeration is stated precisely in \cite{Jillhewar2026}.
+
+\section{Exhaustive exclusion of short periods}\label{sec:period48}
+
+Independently of geometry, every short period can be ruled out by direct search
+over turn words, applying Theorem~\ref{thm:criterion} to every positive-growth,
+nonzero-drift leaf.
+
+\begin{theorem}\label{thm:periodexcl}
+No finite-support periodic highway of nonzero drift has period at most $48$.
+Consequently any nonstandard finite-support periodic highway has even period at
+least $50$.
+\end{theorem}
+
+The certifying engine assumes no consequence of Theorem~\ref{thm:residue}, so the
+result is unconditional; two faster variants that do assume it are retained as
+cross-checks, and because they prune at the node level their counters are not
+expected to agree with the certifying run. The period-$48$ certificate records
+$51{,}856$ aggregate shard-seconds, about $14.4$ shard-hours, on a single
+workstation. Completeness is checked by requiring that every rank interval be
+covered exactly once, every shard report termination without hitting a node cap,
+every hit list be empty, and every per-rank counter sum to its shard aggregate.
+
+
+\section{Three inputs}\label{sec:inputs}
+
+\subsection{Classes and cells}\label{sec:hyp}
+
+\begin{lemma}\label{lem:bij}
+Every square of the class $(c,r)$ is visited exactly $m_{c,r}$ times over the whole
+trajectory, and the phases of the class correspond bijectively to the visits to any
+one of its squares. All squares of the class carry the same turn word.
+\end{lemma}
+
+\begin{proof}
+The class $(c,r)$ is a single orbit of the group generated by $\dr$, so any two of
+its squares differ by an integer multiple of $\dr$. Let the phases of the class be
+$(i_k,x_k)$ for $k=1,\dots,m_{c,r}$. The square of the class with longitudinal
+coordinate $X$ satisfies $m\mid X-x_k$, and it is occupied exactly at the times
+$i_k+\frac{X-x_k}{m}N$, one for each $k$. Those times are distinct because the
+$i_k$ are distinct modulo $N$. Their order is the order of the quantities
+$i_km-x_kN$, which do not involve $X$; hence the order is the same for every square
+of the class.
+\end{proof}
+
+The turn word of a class is therefore well defined. What we want is that it reads
+$\R,\Lt,\R,\Lt,\dots$, and that requires the square to be white when first visited.
+For a bi-infinite periodic trajectory considered in isolation this is \emph{false}.
+It is a boundary condition at $-\infty$, not a consequence of periodicity. The
+following two turn words are genuine closed trajectories of period ten with drift
+$(1,-1)$ and heading reset --- to check one, apply its turns in order from any
+starting heading and confirm that the ant returns to that heading having moved by
+$(1,-1)$:
+\begin{equation}\label{eq:cex}
+\R\Lt\Lt\Lt\Lt\R\Lt\R\R\R,
+\qquad
+\R\R\Lt\R\Lt\Lt\Lt\Lt\R\R .
+\end{equation}
+In each, one level line is a singleton class whose only turn is $\Lt$: that square
+is black the first time the ant reaches it. Every mod-four statement below fails on
+these words.
+
+\begin{lemma}[Split]\label{lem:split}
+For a finite-support periodic highway the class $(c,r)$ contributes exactly
+$\lceil m_{c,r}/2\rceil$ right turns and $\lfloor m_{c,r}/2\rfloor$ left turns to
+one period.
+\end{lemma}
+
+\begin{proof}
+Finite support is what supplies the missing initial condition. If the black pattern
+is finite at some time, then every square far enough ahead of the ant along the
+drift is untouched, hence white. By Lemma~\ref{lem:bij} all squares of the class
+carry one turn word, so it is enough to read that word off such a square: it begins
+with $\R$, and it alternates, because a square is blackened by a right turn and
+whitened by a left one. A word of length $m_{c,r}$ that alternates starting from
+$\R$ has $\lceil m_{c,r}/2\rceil$ right turns. By Lemma~\ref{lem:bij} again, the
+phases of the class in one period are in bijection with the visits to that square.
+\end{proof}
+
+I flag the dependence because it is easy to lose. Of the $8532$ closed
+diagonal-drift heading-reset turn words of even length at most $14$, exactly $8096$
+violate the mod-four statement of Corollary~\ref{cor:mod4} while none violates the
+turn-counting statement of Theorem~\ref{thm:t1}. The hypothesis is doing real work
+in precisely one of the two.
+
+\subsection{Which turn reverses which coordinate}
+
+\begin{lemma}[Reflect/continue]\label{lem:reflect}
+In the frame of Section~\ref{sec:frame}, at an odd level a right turn reverses the
+sense of $\lev$ and preserves the sense of $u$; at an even level a right turn
+preserves the sense of $\lev$ and reverses the sense of $u$. Left turns do the
+opposite. In particular every turn reverses exactly one of the two senses.
+\end{lemma}
+
+\begin{proof}
+At an odd level the arrival heading is $E$ or $W$ and the departure is $N$ or $S$.
+From $E$, which raises $\lev$ and raises $u$, the right turn is $S$, which lowers
+$\lev$ and raises $u$: the sense of $\lev$ reverses, that of $u$ does not. From $W$,
+which lowers both, the right turn is $N$, which raises $\lev$ and lowers $u$: again
+$\lev$ reverses and $u$ continues. At an even level the arrival is $N$ or $S$ and
+the departure is $E$ or $W$. From $N$ the right turn is $E$, and both raise $\lev$
+while $N$ lowers $u$ and $E$ raises it; from $S$ the right turn is $W$, and both
+lower $\lev$ while $S$ raises $u$ and $W$ lowers it.
+\end{proof}
+
+\subsection{Reversals against flow}
+
+Let $\varphi$ be an integer coordinate whose value along the trajectory changes by
+$\pm1$ at each step of some subsequence of steps, so that the trajectory projects
+to a walk on $\Z$. At the value $v$ let $\nu_v$ be the number of visits, $U_v$ and
+$D_v$ the numbers of upward and downward crossings of the cut $(v,v+1)$, and
+$\rho_v$ the number of visits at which the walk reverses. Splitting the visits at
+$v$ by arrival and departure sense into four classes and counting each class twice,
+once at its arrival and once at its departure, gives
+\begin{equation}\label{eq:flow}
+\nu_v=U_{v-1}+D_v,\qquad
+(\text{maxima at }v)-(\text{minima at }v)=U_{v-1}-U_v .
+\end{equation}
+Since $\rho_v$ is the sum of the two extremum counts and their difference is
+$U_{v-1}-U_v$, and since $U_v-D_v$ is the net crossing number $F_v$,
+\begin{equation}\label{eq:parity}
+\rho_v\equiv\nu_v+F_v \pmod2 .
+\end{equation}
+
+Two regimes occur. The $\lev$-walk is bounded and $N$-periodic, so it visits every
+level infinitely often; the object to use is the closed one-period walk obtained by
+quotienting by $\dr$, for which $\nu_c=m_c$ and $F_c=0$, the latter because a closed
+walk crosses each cut equally often in each direction. The $u$-, $x$- and $y$-walks
+run monotonically to infinity, so each value is visited finitely often over the
+whole trajectory and each cut has finite net crossing number, namely $\pm1$. Only
+$F_v$ modulo two is used, so its sign is irrelevant.
+
+\section{The parity laws}\label{sec:main}
+
+\begin{theorem}[Transverse level parity]\label{thm:t1}
+Let a periodic highway have diagonal drift, normalised as in
+Section~\ref{sec:frame}. Then in one period the number of left turns at every
+horizontal level line is even, and the number of right turns at every vertical
+level line is even.
+\end{theorem}
+
+\begin{proof}
+Project one period to the closed quotient walk of $\lev$. By \eqref{eq:parity} with
+$F=0$, the number $\rho_c$ of phases at which $\lev$ reverses satisfies
+$\rho_c\equiv m_c\pmod2$. By Lemma~\ref{lem:reflect} the phases at which $\lev$
+reverses are exactly the right turns when $c$ is odd and exactly the left turns when
+$c$ is even. Since $m_c$ is the total number of turns at level $c$, in the odd case
+$\#\R\equiv\#\R+\#\Lt$, and in the even case $\#\Lt\equiv\#\R+\#\Lt$.
+\end{proof}
+
+Theorem~\ref{thm:t1} uses neither Lemma~\ref{lem:split} nor finite support; it is a
+consequence of Lemma~\ref{lem:reflect} and the closure of the transverse walk alone.
+The next statement is where the hypothesis enters.
+
+\begin{corollary}[Level multiplicity modulo four]\label{cor:mod4}
+For a finite-support periodic highway with diagonal drift, at every level
+\[
+m_c\equiv\omega_c\pmod4\ \text{ if $c$ is horizontal},
+\qquad
+m_c\equiv-\omega_c\pmod4\ \text{ if $c$ is vertical}.
+\]
+\end{corollary}
+
+\begin{proof}
+Write $m_{c,r}=2q_{c,r}+e_{c,r}$ with $e_{c,r}\in\{0,1\}$, so that
+$\sum_r e_{c,r}=\omega_c$ and $m_c=2\sum_r q_{c,r}+\omega_c$. By
+Lemma~\ref{lem:split} the left turns at level $c$ number $\sum_r q_{c,r}$ and the
+right turns number $\sum_r(q_{c,r}+e_{c,r})$. Theorem~\ref{thm:t1} makes the first
+even at a horizontal level and the second even at a vertical one, and substituting
+into $m_c=2\sum_r q_{c,r}+\omega_c$ gives the two congruences.
+\end{proof}
+
+The permanent black squares of the wake are exactly the classes of odd
+multiplicity, so $\sum_c\omega_c=\gr$. Corollary~\ref{cor:mod4} therefore says, in
+particular, that any level line which ends up entirely white is visited a multiple
+of four times.
+
+\begin{theorem}[Longitudinal line parity]\label{thm:t2}
+For a finite-support periodic highway with diagonal drift, on every line $u=v$ the
+number of right turns over the whole trajectory is odd if the squares of that line
+are horizontal, and the number of left turns is odd if they are vertical.
+\end{theorem}
+
+\begin{proof}
+The $u$-walk has unit steps and $u(\dr)=2m>0$, so it is eventually monotone in both
+directions of time: each value is visited finitely often and each cut is crossed a
+net one time. Apply \eqref{eq:parity} with $F=1$ to get
+$\rho_v\equiv\nu_v+1\pmod2$, where $\nu_v$ is the total number of turns on the line
+$u=v$. Before the shift \eqref{eq:norm} one has $\lev\equiv u\pmod 2$, so all
+squares of a line share one level parity; with the shift $s$ used in
+\eqref{eq:norm} the line $u=v$ carries levels of parity $v+s$. By
+Lemma~\ref{lem:reflect} the phases at which $u$ reverses are the left turns at a
+horizontal square and the right turns at a vertical one.
+\end{proof}
+
+\begin{remark}
+The pairing of $u$-parity with level parity must be taken through the shift $s$.
+Using the unshifted parity of $x+y$ instead reverses the two clauses of
+Theorem~\ref{thm:t2}, and the standard highway needs $s=1$, so the error shows up
+immediately on the one example everybody checks.
+\end{remark}
+
+The same argument applied to $x$ and to $y$ gives two further laws. The $x$-walk
+advances only on horizontal moves, and since consecutive horizontal moves are
+separated by exactly one vertical move, ``the two turns between them'' is a
+well-defined pair; over all four headings and all four such pairs, the second
+horizontal heading equals the first exactly when the two turns differ. So a
+reversal of $x$ is a vertical move whose flanking turns are equal, and
+\eqref{eq:parity} gives that the number of such moves in a column is congruent to
+$\nu+1$ modulo two, where $\nu$ counts the horizontal moves landing in that column.
+The count must be taken per residue class of $x$ modulo $m$ over one period;
+translation by $\dr$ identifies column $v$ with column $v+m$, so this agrees with
+counting per actual column over the whole trajectory, but the identity is false on
+the transient columns behind the start, where the net flow across the cut is zero
+rather than one. The row statement is symmetric. I do not know whether these two
+laws are independent of Theorems~\ref{thm:t1} and \ref{thm:t2} when $m\ge2$, and I
+make no claim either way.
+
+\section{Consequences}\label{sec:cons}
+
+Throughout this section the highway has finite support and diagonal drift.
+
+\begin{corollary}[Growth is a multiple of four]\label{cor:growth4}
+$\gr\equiv0\pmod4$.
+\end{corollary}
+
+\begin{proof}
+By Corollary~\ref{cor:mod4}, $m_c\equiv(-1)^{c+1}\omega_c\pmod4$. Since
+$m_c=f_{c-1}+f_c$ and $f_{T'-1}=0$, induction on $c$ gives
+\[
+f_c\equiv(-1)^{c+1}\sum_{s\le c}\omega_s\pmod4 .
+\]
+At the top cut $f_T=0$ while $\sum_{s\le T}\omega_s=\gr$.
+\end{proof}
+
+This is not a strengthening of the known statement. It is a second route to it, and
+it assumes more: Section~\ref{sec:hyp} needs the trajectory to come from a finite
+start, whereas the standard argument does not. The words \eqref{eq:cex} are exactly
+the objects that separate the two proofs. What the new route does supply is the
+intermediate formula for $f_c$ modulo four, which is used below.
+
+\begin{corollary}\label{cor:split}
+Let $\alpha$ and $\beta$ count the wake classes lying on horizontal and on vertical
+level lines, so that $\alpha+\beta=\gr$. Then
+$\alpha\equiv\beta\equiv m\pmod2$.
+\end{corollary}
+
+\begin{proof}
+Exactly $N/2$ of the moves are horizontal and their signed sum is the first
+coordinate of $\dr$, namely $m$, so $N/2\equiv m\pmod2$ and $N\equiv2m\pmod4$.
+Summing Corollary~\ref{cor:mod4} over all levels gives $N\equiv\alpha-\beta\pmod4$.
+Combining with $\alpha+\beta\equiv0\pmod4$ from Corollary~\ref{cor:growth4} gives
+$2\alpha\equiv2m\pmod4$.
+\end{proof}
+
+It is worth recording what Corollary~\ref{cor:split} recovers. The two extremal
+level lines of a periodic highway with diagonal drift are horizontal, and every
+translation class meeting one of them is a singleton, so each extremal line
+contributes $m$ to $\alpha$; this is Theorem~
+ef{thm:extremal}. Hence $\alpha\ge2m$, and for
+odd $m$ Corollary~\ref{cor:split} improves this to $\alpha\ge2m+1$, and forces
+$\beta\ge1$, so $\gr\ge2m+2$. Rounding up to a multiple of four, that agrees with
+the density bound $\gr\ge2m$ for every $m$, so Corollary~\ref{cor:split} does not
+improve the standing growth bound; what it contributes is the \emph{parity} of
+$\alpha$ and $\beta$ separately, which the density bound does not see and which is
+what Corollary~\ref{cor:prim} needs.
+
+The case that matters is the one still open at growth four.
+
+\begin{corollary}[Primitive diagonal at growth four]\label{cor:prim}
+Let a finite-support periodic highway have $\dr=(1,-1)$ and $\gr=4$. Then
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item every level line of even multiplicity has $m_c\equiv0\pmod4$, hence
+      $m_c\ge4$;
+\item exactly three of the four wake lines are horizontal and one is vertical;
+\item $N\equiv6\pmod8$;
+\item $f_c\not\equiv0\pmod4$ at every interior cut.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+For $m=1$ each level is a single class, so $\omega_c=m_c\bmod2$ and
+Corollary~\ref{cor:mod4} reads $m_c\equiv0,1\pmod4$ at horizontal levels and
+$m_c\equiv0,3\pmod4$ at vertical ones; part (i) is the case $\omega_c=0$. By
+Corollary~\ref{cor:split} both $\alpha$ and $\beta$ are odd, and $\alpha+\beta=4$
+leaves $(\alpha,\beta)\in\{(3,1),(1,3)\}$; extremal rigidity puts both extremal
+lines among the horizontal wake lines, so $\alpha\ge2$ and (ii) follows. For (iii),
+$\sum_{c\text{ odd}}m_c=N/2$ counts horizontal arrivals and is congruent to
+$\alpha=3$ modulo four. For (iv), extremal rigidity gives $m_{T'}=m_T=1$ and hence
+$f_{T'}=f_{T-1}=1$, so the partial sums $\sum_{s\le c}\omega_s$ lie in
+$\{1,2,3\}$ on interior cuts, and the formula in the proof of
+Corollary~\ref{cor:growth4} applies.
+\end{proof}
+
+Part (ii) is the point of this section. That split was previously obtained from the
+signed mod-four wake-residue identity; Corollary~\ref{cor:prim} gets it from level
+parity and extremal rigidity alone, so the growth-four case analysis no longer
+depends on the residue identity at all.
+
+\section{Rigidity one line inside the boundary}\label{sec:rigid}
+
+Extremal rigidity constrains the two boundary level lines. For primitive diagonal
+drift the parity laws constrain the next line completely. Normalise $T'=1$, so
+level $1$ is the lower boundary: it carries one phase per period, at longitudinal
+coordinate $X$ say, arriving from the level-$2$ square at $X+1$ by a west move and
+leaving to the level-$2$ square at $X$ by a north move.
+
+Before the theorem, one counting lemma. It is stated for $m=1$, which is the only
+case used, and it defines the two quantities the proof needs.
+
+\begin{lemma}[Rank parity of arrivals]\label{lem:A0}
+Let $\dr=(1,-1)$ and fix a level $c$. Order its phases in stabilised order and let
+$A_0$ and $A_1$ count those arriving from below at even and at odd rank, so that
+$A_0+A_1=f_{c-1}$. Then
+\[
+A_0=\tfrac12\lceil m_c/2\rceil \quad\text{if $c$ is vertical},
+\qquad
+A_1=\tfrac12\lfloor m_c/2\rfloor \quad\text{if $c$ is horizontal}.
+\]
+\end{lemma}
+
+\begin{proof}
+Take $c$ vertical. By Lemma~\ref{lem:reflect} a right turn preserves the sense of
+$\lev$ and a left turn reverses it, and by the alternation of turns at a square the
+right turns are exactly the even ranks. So a phase departs upward precisely when it
+has even rank and arrives from below, or odd rank and arrives from above. Counting
+the upward departures,
+\[
+f_c=A_0+\bigl(\lfloor m_c/2\rfloor-A_1\bigr).
+\]
+Substituting $A_1=f_{c-1}-A_0$ and $m_c=f_{c-1}+f_c$ gives
+$2A_0=m_c-\lfloor m_c/2\rfloor=\lceil m_c/2\rceil$. The horizontal case is the same
+computation with the roles of the two rank parities exchanged.
+\end{proof}
+
+Since $A_0$ is an integer, Lemma~\ref{lem:A0} forces $\lceil m_c/2\rceil$ to be
+even at a vertical level, which is Theorem~\ref{thm:t1} for $m=1$. So the lemma is
+an independent route to that case, and the two agree.
+
+\begin{theorem}[Second-line rigidity]\label{thm:second}
+Let a finite-support periodic highway have $\dr=(1,-1)$. Then $m_2\in\{3,4\}$, and
+in stabilised order the arrival pattern of level $2$ is
+\[
+(0,0,1)\quad\text{if }m_2=3,
+\qquad
+(0,0,1,0)\quad\text{if }m_2=4,
+\]
+where entry $r$ is $1$ if the phase of rank $r$ arrives from below. Rank $0$ is the
+departure downward, rank $2$ the arrival from below, and the remaining ranks are
+local minima of $\lev$.
+\end{theorem}
+
+\begin{proof}
+Level $2$ is vertical, so Theorem~\ref{thm:t1} gives $\rho_2=\lfloor m_2/2\rfloor$
+and the number of phases at which $\lev$ does not reverse is
+$m_2-\rho_2=\lceil m_2/2\rceil$. Those phases pass through, upward or downward, and
+by the description of level $1$ there is exactly one of each, so
+$\lceil m_2/2\rceil=2$ and $m_2\in\{3,4\}$.
+
+Level $2$ is vertical with $m_2\in\{3,4\}$, so $\lceil m_2/2\rceil=2$ and
+Lemma~\ref{lem:A0} gives $A_0=1$; since exactly one phase in all arrives from below,
+$A_1=0$. By Lemma~\ref{lem:reflect} a departure downward at a vertical
+level occurs either at an even rank arriving from above or at an odd rank arriving
+from below, and the second possibility is empty because $A_1=0$. For
+$m_2\in\{3,4\}$ the even ranks are exactly $0$ and $2$; one of them carries the
+arrival from below and the other the departure downward.
+
+Which is which is decided by longitudinal position. By Lemma~\ref{lem:bij} the
+stabilised order is by the key $i-Nx$, so a larger $x$ gives a smaller key and hence
+an earlier visit. The predecessor of the boundary phase sits at $x=X+1$ with key
+$i-1-N(X+1)$, and the successor at $x=X$ with key $i+1-NX$; the difference is
+$-(N+2)<0$, so the predecessor comes strictly first and takes rank $0$, and a tie is
+impossible. The remaining ranks arrive from above and lie at odd rank, so by
+Lemma~\ref{lem:reflect} they reverse and are local minima.
+\end{proof}
+
+The upper boundary gives the strings $(0,1,1)$ and $(0,1,1,1)$, but not by
+mechanically mirroring the last paragraph: there the ant arrives from the east at
+$x=X-1$ and departs south to $x=X$, so the predecessor sits at the \emph{smaller}
+$x$ and takes the \emph{larger} rank.
+
+\section{The standard highway, checked line by line}\label{sec:example}
+
+It is worth seeing the two laws on the one example that certainly exists. Rotating
+the period-$104$ highway into the frame of Section~\ref{sec:frame} gives drift
+$(2,-2)$, so $m=2$, and eleven level lines. Table~\ref{tab:std} lists them, with the
+levels renumbered so the lower boundary is $1$.
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{crrrrrl}
+\toprule
+$c$ & type & $m_c$ & $\omega_c$ & $\#\R$ & $\#\Lt$ & Corollary~\ref{cor:mod4}\\
+\midrule
+$1$ & H & $2$ & $2$ & $2$ & $0$ & $2\equiv2\pmod 4$\\
+$2$ & V & $7$ & $1$ & $4$ & $3$ & $7\equiv3\pmod 4$\\
+$3$ & H & $9$ & $1$ & $5$ & $4$ & $9\equiv1\pmod 4$\\
+$4$ & V & $11$ & $1$ & $6$ & $5$ & $11\equiv3\pmod 4$\\
+$5$ & H & $13$ & $1$ & $7$ & $6$ & $13\equiv1\pmod 4$\\
+$6$ & V & $15$ & $1$ & $8$ & $7$ & $15\equiv3\pmod 4$\\
+$7$ & H & $17$ & $1$ & $9$ & $8$ & $17\equiv1\pmod 4$\\
+$8$ & V & $12$ & $0$ & $6$ & $6$ & $12\equiv0\pmod 4$\\
+$9$ & H & $9$ & $1$ & $5$ & $4$ & $9\equiv1\pmod 4$\\
+$10$ & V & $7$ & $1$ & $4$ & $3$ & $7\equiv3\pmod 4$\\
+$11$ & H & $2$ & $2$ & $2$ & $0$ & $2\equiv2\pmod 4$\\
+\midrule
+ & total & $104$ & $12$ & $58$ & $46$ & \\
+\bottomrule
+\end{tabular}
+\caption{The eleven level lines of the standard highway. Type H means
+horizontal-arrival, V vertical. Theorem~\ref{thm:t1} requires $\#\Lt$ even on every
+H line and $\#\R$ even on every V line; both hold. The totals recover $N=104$ and
+$\gr=58-46=12$.}
+\label{tab:std}
+\end{table}
+
+Reading down the last two columns: on the H lines the left-turn counts are
+$0,4,6,8,4,0$ and on the V lines the right-turn counts are $4,6,8,6,4$, all even, as
+Theorem~\ref{thm:t1} demands. Line $8$ is the one line of the standard highway that
+ends up entirely white, $\omega_8=0$, and its multiplicity is $12$, a multiple of
+four, as Corollary~\ref{cor:mod4} requires. Line $8$ is also the reason the naive
+guess that every line must carry wake is false, and hence the reason
+Corollary~\ref{cor:prim} cannot be pushed into a bound on $\gr$ in terms of $W$ by
+counting alone.
+
+\section{An exact search over the remaining data}\label{sec:search}
+
+Sections~\ref{sec:main} to \ref{sec:rigid} are counting statements. They do not
+finish the growth-four case, and one can see why concretely. For $\dr=(1,-1)$ and
+$\gr=4$ the constraints assembled so far are
+\begin{equation}\label{eq:system}
+\begin{gathered}
+m_c=f_{c-1}+f_c,\qquad f_{T'}=f_{T-1}=1,\qquad f_c\ge1,\\
+m_c\equiv0,1\ (4)\ \text{at odd }c,\qquad m_c\equiv0,3\ (4)\ \text{at even }c,\\
+\text{exactly four odd-multiplicity levels, three of them odd},\\
+|f_{c-1}-f_c|\le\rho_c,\qquad
+\textstyle\sum_{c\ \mathrm{even}}f_c-\sum_{c\ \mathrm{odd}}f_c=1,
+\end{gathered}
+\end{equation}
+where $\rho_c$ is as in Section~\ref{sec:inputs}. The inequality is the
+non-negativity of the two extremum counts at level $c$: by \eqref{eq:flow} their
+difference is $f_{c-1}-f_c$ and their sum is $\rho_c$. The last equality holds
+because a horizontal move raises $x$ exactly when it leaves an even level upward,
+so the net horizontal displacement is the difference of the two sums. This system is satisfiable for \emph{every} even $W\ge4$: take
+\begin{equation}\label{eq:thin}
+f=(1,3,2,2,\dots,2,1),\qquad N=4W-2 .
+\end{equation}
+So no argument that uses only multiplicities and crossing counts can exclude
+primitive diagonal growth four. What is left is chronology, and the parity laws say
+exactly what chronological freedom remains.
+
+At a level $c$ the free datum is the arrival string $a^c\in\{0,1\}^{m_c}$ recording,
+in stabilised order, which phases arrive from below. Lemma~\ref{lem:reflect} then
+determines the departure string, and Lemma~\ref{lem:bij} says the stabilised order
+is preserved along each directed edge of the quotient, because the key $i-Nx$
+changes by a constant along a fixed edge. Hence the upward departures of level $c$
+match, in order, the upward arrivals of level $c+1$, which fixes the phase
+successor permutation. Three necessary conditions remain: the permutation is a
+single $N$-cycle, unrolling it gives a closed trajectory with drift $(1,-1)$, and
+the actual stabilised rank of each phase equals the rank assumed for it. Any system
+failing these is impossible, so an empty search is an exclusion.
+
+I implemented this twice, once as a direct product enumeration and once as a
+depth-first search that maintains the partial permutation as a set of path
+fragments and rejects a branch as soon as a cycle closes strictly inside the levels
+already fixed. Table~\ref{tab:search} reports the results.
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{llrrl}
+\toprule
+$W$ & crossing bound & profiles & complete single tours & survivors\\
+\midrule
+$4$  & none      & $1$ & $8$       & $0$\\
+$6$  & none      & $5$ & $96{,}616$  & $0$\\
+$8$  & $f_c\le5$ & $9$ & $128{,}512$ & $0$\\
+$10$ & $f_c\le3$ & $4$ & $2{,}048$   & $0$\\
+\bottomrule
+\end{tabular}
+\caption{Exact search over arrival strings, single-tour and stabilised-rank
+conditions, for $\dr=(1,-1)$ and $\gr=4$. The two independent implementations
+agree on every count.}
+\label{tab:search}
+\end{table}
+
+The rows for $W=4$, $6$ and $8$ are positive controls, not results: widths two
+through eight are already excluded for diagonal drift at every growth
+(Theorems~
+ef{thm:width2}--
+ef{thm:width8}), so the search reproves only the primitive-diagonal
+growth-four fragment of each, by an
+argument that enumerates reachability through blocks of untouched columns and has
+nothing in common with the present one. Reproducing all three is what makes the
+fourth row worth stating, because a search that over-prunes would report zero
+everywhere. The controls earned their place: an early version of the depth-first
+search rejected the final cycle-closing edge along with the genuine premature
+cycles, and reported zero complete systems at every width. The $W=10$ row is new;
+width ten is not covered by any previous argument.
+
+Two things the search shows that I had guessed wrong. First, the failures are not
+concentrated near the boundary. Reporting only the first level at which the
+stabilised rank is wrong makes them look boundary-local, but every level from the
+third upward fails in every single tour of the family \eqref{eq:thin}, and the
+failing set grows with $W$. Second, there is no bound on the crossing numbers coming
+from the tour condition: at $W=6$ the profile $(1,3,5,6,3,1)$ yields $65{,}240$
+complete single tours and $(1,3,6,6,2,1)$ yields $28{,}464$, all of them dying only
+at the stabilised-rank condition. Any bound on $f_c$ must come from the rank layer.
+
+\section{What is not proved}\label{sec:open}
+
+The growth of a finite-support periodic highway is known to be a positive multiple
+of four, and growth four is now excluded for axis drift and for even diagonal
+drift. Primitive diagonal drift at growth four remains open, as does every drift
+geometry at growth eight. So the standing bound is $\gr\ge4$, and $\gr\ge12$ --- the
+value the standard highway attains --- is not proved. Nor is the classification of
+positive-growth periodic highways, and nor of course is the highway conjecture.
+
+The obstruction is sharp enough to state. Chronological searches of the kind in
+Section~\ref{sec:search} are finite for each width but the width is unbounded, and
+the counting layer is provably exhausted by \eqref{eq:thin}. The one route I know
+that could be uniform in the width is a transfer matrix sweeping the transverse
+direction. Its state would have to record which partial path fragments connect to
+which across a cut, together with the relative longitudinal offsets of the strands
+crossing it. The linking patterns are finite once the crossing numbers are bounded;
+the offsets are the question. Measured over every complete single tour of the family
+\eqref{eq:thin}, the largest offset spread at any cut is
+\[
+2,\;2,\;2,\;2,\;2,\;2,\;2
+\qquad\text{at }W=6,8,10,12,14,16,18,
+\]
+across $32$ tours at $W=6$ and $131{,}072$ at $W=18$, with the per-cut profile
+literally the same word $0,2,1,\dots,1,0$ padded in the middle. If bounded spread
+survives for the profiles with larger crossing numbers, the transfer matrix has
+finite state and the case closes; if it does not, the route should be abandoned
+rather than pursued. That measurement is the next thing I intend to do.
+
+There is a structural reason to expect the offsets to be controlled rather than
+free. At a level, the stabilised order is by decreasing longitudinal coordinate,
+and Corollary~\ref{cor:mod4} fixes how many arrivals from below occupy even and odd
+ranks. If every arrival from below had a larger coordinate than every arrival from
+above, the arrivals from below would occupy an initial segment of the ranks, whose
+odd ranks number $\lfloor f_{c-1}/2\rfloor$; that matches the required count only in
+an exceptional case. So the two families are forced to interleave, which ties the
+offset ranges at adjacent cuts together instead of letting them drift apart. What
+this argument gives directly is $\mathrm{spread}(c+1)\le\mathrm{spread}(c)+O(1)$,
+which propagates from the boundary to a bound linear in the width, not to a
+constant. The measurement above is much better than that bound, and I do not yet
+know why.
+
+\section{Methods}\label{sec:methods}
+
+All computations are exact integer arithmetic; nothing is approximate and no
+randomness enters any result. The verification of Theorems~\ref{thm:t1} and
+\ref{thm:t2} simulates the ant from the empty plane and from twenty-five randomly
+chosen finite starting patterns, locates the eventual highway in each by testing for
+a phase at which the trajectory and turn sequence repeat under a constant
+translation, rotates it into the frame of Section~\ref{sec:frame}, and counts turns
+directly. All twenty-six highways satisfy both theorems at every level line and
+every longitudinal line, in every orientation that occurs. The two lemmas of
+Section~\ref{sec:inputs} are checked exhaustively rather than on examples: over
+every closed diagonal-drift heading-reset turn word of even length at most
+fourteen, $8532$ words in all, Lemma~\ref{lem:reflect} is verified at each of
+$114{,}520$ steps and \eqref{eq:flow} at each of $39{,}688$ level lines, with no
+failure.
+
+One methodological warning is worth recording because it fails silently. The
+stabilised key of Lemma~\ref{lem:bij} is $i-N\ell$ where $x=x_0+a\ell$ and $a$ is
+the first coordinate of the drift. For $a=+1$ this is $i-Nx$; for $a=-1$ it is
+$i+Nx$. Using $i-Nx$ regardless of the sign does not raise an error, it merely
+accepts words it should reject. Over all $24{,}472$ closed diagonal-drift
+heading-reset words of even length at most sixteen, the correct key admits none as a
+valid periodic trace, while the sign-blind key admits three --- all with drift
+$(-1,1)$, growth four, transverse width four and level multiplicities
+$1,3,5,4,1$, which is to say all three look exactly like counterexamples to the
+width-four theorem and are not. Anyone re-implementing this should reproduce the
+zero as a regression test.
+
+The searches ran on one workstation, an Intel Core i5-1334U with ten physical cores
+and 16 GB of memory, under CPython 3.13. No cluster was used. The largest single
+run in Table~\ref{tab:search} finishes in under two minutes.
+
+\section*{Acknowledgements}
+
+I thank the maintainers of the open-source tools this work relies on.
+
+\begin{thebibliography}{9}
+
+\bibitem{Langton1986}
+C.~G. Langton,
+\emph{Studying artificial life with cellular automata},
+Physica D \textbf{22} (1986), 120--149.
+
+\bibitem{BunimovichTroubetzkoy1992}
+L.~A. Bunimovich and S.~E. Troubetzkoy,
+\emph{Recurrence properties of Lorentz lattice gas cellular automata},
+Journal of Statistical Physics \textbf{67} (1992), 289--302.
+
+\bibitem{GaleProppSutnerTroubetzkoy1995}
+D.~Gale, J.~Propp, S.~Sutner and T.~Troubetzkoy,
+\emph{Further travels with my ant},
+Mathematical Intelligencer \textbf{17} (1995), no.~3, 48--56.
+
+\bibitem{Jillhewar2026}
+A.~Jillhewar,
+\emph{Finite-support periodic highways of Langton's ant: necessary conditions,
+transverse exclusions, and exact search},
+preprint, 2026.
+
+\end{thebibliography}
+
+\end{document}

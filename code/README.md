@@ -77,6 +77,11 @@ whose ranks are not covered exactly once.
 | `translator_residue_charge_audit.py` | Independent check of the mod-four residue-charge equations. |
 | `residue_theorem_adversarial_audit.py` | Enumerates all words through length 18 and checks the residue identity directly. |
 | `g4_case_audit.py` | The growth-four case analysis and its heading-reset countermodels. |
+| `axis_rank_parity_audit.py` | Bounded regression for the analytic axis-growth-four rank-sign proof. Checks direct ranks, local port signs, the sorted-port permutation, and telescoping identities; explicitly not a proof oracle. |
+| `even_diagonal_rank_parity_audit.py` | Bounded regression for the analytic even-diagonal-growth-four proof. Checks the local mod-four reductions, both four-edge gadget signs, their cross table, and finite two-lane chains; explicitly not a proof oracle. |
+| `line_parity_theorems_audit.py` | Direct simulation audit of the transverse, longitudinal, column, and row parity identities on the blank highway and 25 deterministic random finite seeds. It is a regression for analytic proofs, not their premise. |
+| `line_parity_sublemma_audit.py` | Exhaustive bounded audit of the reflect/continue and level-flow lemmas on every closed diagonal-drift heading-reset word through a requested length. Through length 14 it performs 114,520 step checks with zero failures. |
+| `primitive_g4_level_dp.py` | Diagnostic dynamic program for the primitive-diagonal growth-four counting layer. It shows that the new mod-four level constraints remain feasible at every tested even width; zero chronology is imposed, so this script proves no exclusion. |
 | `p44_independent_audit.py` | Cross-audit of the period-44 two-engine records. |
 | `verify_criterion_indep.py` | **Independent verifier of Theorem 3.1**, written from the theorem statement rather than from the Java source. Builds translation classes by explicit pairwise membership tests + union-find (not the Java's arithmetic reduction + global sort), and evaluates the *literal* criterion — every `S_{I,n}` — rather than the single stabilised word that Remark 3.2 licenses. It therefore also tests Remark 3.2, which the Java engines assume. |
 | `cross_check_criterion.py` | Runs that verifier against the Java engines: agreement on all 172,092 heading-reset nonzero-drift words of length ≤ 18 (zero disagreements), on the standard 104-word, and on representative words constructed in Python and queried against the actual Java binary. |
@@ -85,5 +90,16 @@ whose ranks are not covered exactly once.
 | `verify_width4_crossing_graph_indep.py` | Independently written set/compass-heading classifier. Reproduces all 12 edges and replays a genuine far-ahead standard-highway column to audit the boundary convention. |
 | `explore_even_width_crossing_cycles.py` | Delimits the method: no reachable local state cycle at width four, but a two-state interior oscillator at widths six and eight. This is a proof-strategy countermodel, not a highway. |
 | `search_width4.py` | Unrestricted exact four-state macro search and P3 checker; records zero hits through ant period 76. Bounded evidence only. |
+| `search_width6.py` | Bounded macro search for width-six structural leaves and full P3. Useful diagnostics only; zero-hit rows do not provide an all-period bound. |
+| `width6_crossing_graph.py` | Bounded far-cut-signature graph for width six. No cyclic SCC through signature length 21 is evidence only; an SCC would be only a candidate recurrence, not a highway. |
+| `width6_block_exclusion.py` | Primary exact six-column relaxed reachability classifier used by the computer-assisted width-six theorem. Integer bitsets and numeric headings. |
+| `verify_width6_block_indep.py` | Separately written immutable-set/compass-heading verifier for the six-column classifier; imports no dynamics from the primary. |
+| `audit_width6_block.py` | Deterministic cross-audit of both width-six implementations against `results/width6_block_certificate.json`. |
+| `width8_block_exclusion.py` | Primary exact eight-column relaxed reachability classifier used by the computer-assisted width-eight theorem. Integer bitsets and numeric headings. |
+| `verify_width8_block_indep.py` | Separately written immutable-set/compass-heading verifier for the width-eight classifier; imports no dynamics from the primary. |
+| `audit_width8_block.py` | Cross-audits certified rows 6–8 and checks both width-eight source hashes against `results/width8_block_certificate.json`. |
 
-Run any audit with `python <script>.py`. Requires Python 3.10+ (standard library only).
+Run an audit with `python <script>.py`. The exact enumerators and certificate audits
+use Python 3.10+ and the standard library. The files whose names contain `smt`, plus
+`width4_prefix_flow.py` and `local_pair_invariant_audit.py`, additionally require the
+`z3-solver` package.

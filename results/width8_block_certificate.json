@@ -1,0 +1,119 @@
+{
+  "schema": "langton-width8-eight-column-v1",
+  "claim": "No diagonal finite-support periodic highway has transverse width eight.",
+  "consequence": "Together with even transverse width and the width-two, width-four, and width-six exclusions, every diagonal finite-support periodic highway has transverse width at least ten.",
+  "status": "computer-assisted",
+  "local_lemma": {
+    "columns": 8,
+    "transverse_lines": [0, 1, 2, 3, 4, 5, 6, 7, 8],
+    "initial_column_colours": "all white",
+    "retained_history": [
+      "all 72 in-block colour bits",
+      "once-visit status of the 16 in-block extremal cells",
+      "inward outer-boundary pose"
+    ],
+    "exterior_relaxation": "After every outer exit, forget all exterior history and permit every geometrically possible return through that same boundary.",
+    "left_boundary_entries": [2, 4, 6, 8],
+    "right_boundary_entries": [0, 2, 4, 6],
+    "reachable_boundary_states": 20320,
+    "nondeterministic_return_transitions": 42004,
+    "repeated_extremal_rejections": 9819,
+    "confined_local_cycles": 0,
+    "maximum_cell_visits_between_outer_crossings": 90,
+    "exit_counts": {
+      "left:0": 1586,
+      "left:2": 3090,
+      "left:4": 3114,
+      "left:6": 2711
+    },
+    "right_exit_terminals": 0
+  },
+  "positive_controls": {
+    "six_columns_right_exit_terminals": 18250,
+    "seven_columns_right_exit_terminals": 1188,
+    "note": "The same relaxed model remains passable through seven columns, so the eight-column zero is not caused by a generic inability to traverse a blank strip."
+  },
+  "certified_rows": {
+    "6": {
+      "states": 71400,
+      "transitions": 136392,
+      "terminals": 18250,
+      "rejected": 37302,
+      "max_local_visits": 90,
+      "exits": {
+        "left:0": 2901,
+        "left:2": 4554,
+        "left:4": 4647,
+        "left:6": 3746,
+        "right:2": 5668,
+        "right:4": 4495,
+        "right:6": 4435,
+        "right:8": 3652
+      },
+      "local_loops": 0
+    },
+    "7": {
+      "states": 24712,
+      "transitions": 46924,
+      "terminals": 1188,
+      "rejected": 12981,
+      "max_local_visits": 90,
+      "exits": {
+        "left:0": 1600,
+        "left:2": 3104,
+        "left:4": 3128,
+        "left:6": 2711,
+        "right:2": 792,
+        "right:4": 264,
+        "right:8": 132
+      },
+      "local_loops": 0
+    },
+    "8": {
+      "states": 20320,
+      "transitions": 42004,
+      "terminals": 0,
+      "rejected": 9819,
+      "max_local_visits": 90,
+      "exits": {
+        "left:0": 1586,
+        "left:2": 3090,
+        "left:4": 3114,
+        "left:6": 2711
+      },
+      "local_loops": 0
+    }
+  },
+  "independent_enumerators": [
+    {
+      "path": "code/python/width8_block_exclusion.py",
+      "representation": "integer colour and extremal-visit bitsets; numeric headings; boundary-compressed breadth-first exploration",
+      "sha256": "fe879d015e716a4b3e4aa951d20069d8c6b323d272563b776115ebf993c603f9"
+    },
+    {
+      "path": "code/python/verify_width8_block_indep.py",
+      "representation": "frozensets of cells; compass-letter headings; separately written depth-first exploration; imports no project dynamics or primary classifier",
+      "sha256": "29cf021cb92027d4ec090238ca0ece2cbb6ad32f02f298cf9943c6196d2ea70e"
+    }
+  ],
+  "cross_audit": {
+    "path": "code/python/audit_width8_block.py",
+    "sha256": "fc59b26d515533c5d559cf31cd2d008a6931675c2b99a8510ec4587c6f56f693",
+    "command": "python code/python/audit_width8_block.py",
+    "all_checks_passed": true
+  },
+  "formalization_boundary": {
+    "computer_checked": "Exhaustive reachability for six, seven, and eight columns in the relaxed width-eight local state space, reproduced by two separately structured enumerators.",
+    "proved_on_paper": "Normalization, selection of eight untouched far-ahead columns, first-left-entry/later-right-exit reduction, same-side return by strip separation, and use of extremal-line rigidity.",
+    "not_formalized_in_lean": [
+      "completeness of either width-eight reachability enumerator",
+      "the global reduction from a periodic highway to a relaxed block transcript"
+    ]
+  },
+  "scope_exclusions": [
+    "This does not prove universal entrance from every finite seed.",
+    "This does not classify width-ten or wider highways.",
+    "This does not address non-diagonal periodic translators.",
+    "This does not prove growth at least twelve or uniqueness of the standard period-104 highway."
+  ]
+}

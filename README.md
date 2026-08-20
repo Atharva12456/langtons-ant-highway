@@ -17,11 +17,16 @@ machine-checked Lean 4 formalization of selected algebraic kernels.
 > **Status.** The highway conjecture is a well-known **open** problem. Nothing here
 > proves or disproves it. What this project contributes is a collection of
 > *structural and arithmetic constraints* on what a finite-support periodic highway
-> can look like, all-period exclusions of diagonal transverse widths two and four,
-> plus an exhaustive exclusion of short-period highways. The width-four theorem is
-> explicitly computer-assisted: two independent local enumerators certify its finite
-> edge table, while Lean checks the graph-rank consequence. The papers
-> are explicit about exactly what remains open.
+> can look like, analytic all-period exclusions of growth four with axis or
+> even-diagonal drift, all-period exclusions of diagonal transverse widths two, four, six,
+> and eight, analytic line-parity identities for diagonal traces, plus an exhaustive
+> exclusion of short-period highways. The width-four,
+> width-six, and width-eight theorems are explicitly computer-assisted. At width four, two independent
+> local enumerators certify a finite edge table and Lean checks its graph-rank
+> consequence. At widths six and eight, separate pairs of exact enumerators certify
+> six-column and eight-column reachability obstructions; those enumerations are not
+> formalized in Lean. The paper
+> is explicit about exactly what remains open.
 
 ---
 
@@ -43,25 +48,30 @@ the future path is allowed; equality of the entire colouring is not asserted.
 |---|--------|-------|
 | 1 | **Even-winding theorem** — no finite-support pattern can drift to an exact copy of itself with *zero* net black growth. Hence every periodic highway grows a wake of size `g ∈ 4ℤ₍>0₎`. | `paper/` §6 |
 | 2 | **Signed mod-four wake-residue identity** — checker-signed strand bases sum to `2 (mod 4)` in each drift residue class, giving the strand-density lower bound `g ≥ 2·max(|a|,|b|)`. (A lower bound, not claimed attained: the standard highway has `g = 12` against a bound of `4`.) | `paper/` §7 |
-| 3 | **Tait-graph conjugacy** + cycle-rank surgery identity `E + ΔC = 2β`. | `paper/` §4 |
-| 4 | **Two-endpoint collision-chain parity** for row-column colour defects. | `paper/` §8 |
-| 5 | **Transverse rigidity** — for diagonal drift, the two extremal level lines of a periodic highway share one arrival axis (horizontal after normalizing the drift so `ab < 0`), every turn on them is `R`, and each of their cells the ant reaches is entered exactly once and never revisited: the highway runs between two guard rails of permanent wake. The transverse width is therefore even. | `paper/` §9 |
-| 6 | **No periodic highway of transverse width 2** — the first exclusion here that is **not** bounded by a period cutoff: it holds at every period. Follows from (5) by collapsing the strip to a one-dimensional walk. | `paper/` §9 |
-| 7 | **No diagonal periodic highway of transverse width 4, at any period** — exact crossing sequences through untouched five-cell columns form a 12-edge acyclic graph. Two independent enumerators certify the complete local table; Lean certifies the displayed rank decrease. Hence diagonal highway width is even and at least 6. | `paper/` §9, `results/width4_crossing_graph_certificate.json` |
-| 8 | **Exhaustive exclusion of every finite-support periodic highway of period ≤ 48** — prefix-shard audited through period 32 and rank-by-rank audited for periods 34–48, with `hits = 0`; the exact criterion is applied to every positive-growth nonzero-drift leaf without assuming result 2. | `paper/` §10, `results/` |
-| 9 | **Decidable periodic-realisability criterion** with an explicit finite seed. | `paper/` §3 |
+| 3 | **No growth-four periodic highway has axis or even-diagonal drift, at any period** — one- and two-lane lifted-rank permutation-sign identities contradict the stabilized P3 visit order. These are analytic theorems, not bounded computations. | `paper/` §7 |
+| 4 | **Line-parity identities for diagonal periodic traces** — exact parity laws hold on every transverse level and longitudinal cross-section. Under finite support their mod-four form, together with extremal-line rigidity, forces the remaining primitive-diagonal growth-four family to have a 3–1 wake-level split and period `N ≡ 6 (mod 8)`. These are analytic all-period statements. | `paper/` §9 |
+| 5 | **Tait-graph conjugacy** + cycle-rank surgery identity `E + ΔC = 2β`. | `paper/` §4 |
+| 6 | **Two-endpoint collision-chain parity** for row-column colour defects. | `paper/` §8 |
+| 7 | **Transverse rigidity** — for diagonal drift, the two extremal level lines of a periodic highway share one arrival axis (horizontal after normalizing the drift so `ab < 0`), every turn on them is `R`, and each of their cells the ant reaches is entered exactly once and never revisited: the highway runs between two guard rails of permanent wake. The transverse width is therefore even. | `paper/` §9 |
+| 8 | **No periodic highway of transverse width 2** — the first transverse exclusion here that is **not** bounded by a period cutoff: it holds at every period. Follows from (7) by collapsing the strip to a one-dimensional walk. | `paper/` §9 |
+| 9 | **No diagonal periodic highway of transverse width 4, at any period** — exact crossing sequences through untouched five-cell columns form a 12-edge acyclic graph. Two independent enumerators certify the complete local table; Lean certifies the displayed rank decrease. | `paper/` §9, `results/width4_crossing_graph_certificate.json` |
+| 10 | **No diagonal periodic highway of transverse width 6, at any period** — a relaxed exact model permits arbitrary geometrically possible exterior returns yet cannot cross six consecutive untouched seven-cell columns under the proved extremal once-visit constraint. Two separately written enumerators agree on all counts. | `paper/` §9, `results/width6_block_certificate.json` |
+| 11 | **No diagonal periodic highway of transverse width 8, at any period** — the analogous relaxed model cannot cross eight consecutive untouched nine-cell columns; seven columns have 1,188 terminal events, while eight have zero. A second pair of exact enumerators agrees on all certified counts. Hence diagonal highway width is even and at least 10, attained by the standard highway. | `paper/` §9, `results/width8_block_certificate.json` |
+| 12 | **Exhaustive exclusion of every finite-support periodic highway of period ≤ 48** — prefix-shard audited through period 32 and rank-by-rank audited for periods 34–48, with `hits = 0`; the exact criterion is applied to every positive-growth nonzero-drift leaf without assuming result 2. | `paper/` §10, `results/` |
+| 13 | **Decidable periodic-realisability criterion** with an explicit finite seed. | `paper/` §3 |
 
-Results (5)–(7) are of a different kind from (1)–(4): those are *incidence*
-statements (counts of strands, edges and charges), and the paper records explicit
-countermodels satisfying all of them. (5) and (6) instead use the **order** in which a
-cell is visited — that the turn sequence at a cell alternates and starts with `R` — and
-so apply at every period rather than up to a search bound. Result (7) combines that
-rigidity with exact local dynamics; its computer-assisted boundary is stated above.
+Results (3), (4), and (7)–(11) use chronological information absent from the incidence
+statements (1), (2), (5), and (6). Result (3) consists of analytic lifted-rank obstructions;
+(4) converts the visit order into line congruences; (7) and (8) use the **order** in which a cell is visited — that the turn sequence at a
+cell alternates and starts with `R` — and apply at every period. Results (9)–(11)
+combine that rigidity with exact local dynamics; their computer-assisted boundaries
+are stated above.
 
 Selected algebraic kernels used by results (1) and (2) are **machine-checked in Lean
 4** (`lean/`), with no `sorry`s and only the standard axioms. Lean also checks the
-width-four graph-rank certificate. This is not an
-end-to-end formalization of the dynamics or of either full paper theorem; the exact
+width-four graph-rank certificate. The width-six and width-eight reachability
+enumerations are not in Lean. This is not an
+end-to-end formalization of the dynamics or of any full paper theorem; the exact
 boundary is listed in `lean/FORMALIZATION_BOUNDARY.md`.
 
 ## What is *not* claimed
@@ -69,8 +79,10 @@ boundary is listed in `lean/FORMALIZATION_BOUNDARY.md`.
 None of the above resolves the conjecture. Every result is a *necessary condition*
 on a periodic highway or an exact finite computation. Two separate gaps remain: an
 entrance theorem for arbitrary finite seeds and a classification theorem for all
-positive-growth periodic traces. Widths six and eight, non-diagonal translators, and
-universal entrance remain open. They are stated precisely in `paper/` §11.
+positive-growth periodic traces. Classification at width ten and above,
+primitive-diagonal growth four, all growth-eight cases, non-diagonal translators,
+and universal entrance remain open; in particular, `g ≥ 12` is not proved. They are stated
+precisely in `paper/` §11.
 
 ---
 
@@ -90,7 +102,7 @@ research-notes/   The full research journal and compute handoff (honest audit tr
 
 ## Building the paper
 
-The papers are **single self-contained `.tex` files** — the bibliography is embedded,
+The paper is a **single self-contained `.tex` file** — the bibliography is embedded,
 so there is no separate `.bib` file and no BibTeX step.
 
 ### Overleaf (recommended)

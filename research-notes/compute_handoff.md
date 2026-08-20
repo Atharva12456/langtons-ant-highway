@@ -1,6 +1,13 @@
 # Langton-ant proof and compute handoff
 
-Last updated: 2026-07-21 19:25 CDT (post-research manuscript and referee phase)
+Last updated: 2026-08-20 CDT (line parity and primitive-growth-four continuation)
+
+> **Current checkpoint.** The July live-session text immediately below is retained
+> as history. It is superseded by the dated August addenda later in this file:
+> widths six and eight are now computer-assisted all-period exclusions, axis and
+> even-diagonal growth four are analytically excluded, T1/T2 line parity is promoted,
+> and primitive-diagonal growth four plus every growth-eight geometry remain open.
+> In particular, `g>=12` has not been proved.
 
 ## Live session checkpoint
 
@@ -754,3 +761,540 @@ errors, zero Type-3 fonts, ligatures intact; `docs/paper.pdf` byte-identical to 
 Manifest regenerated after removal. The mathematics is unchanged; this is a packaging
 consolidation, not a new result. Supersedes the "18-page companion" line in the
 21 July release-packaging note above.
+
+## 17 August 2026 continuation: width-six exclusion and W>=8
+
+This is the authoritative handoff for the new result.  The repository now contains
+a **computer-assisted all-period exclusion of diagonal transverse width six**.  In
+combination with even transverse width and the earlier width-two and width-four
+exclusions, it proves that every diagonal finite-support periodic highway has
+`W>=8`.
+
+The exact local lemma uses a `6 x 7` initially white block.  It retains all 42
+in-block colours, once-visit bits for the 12 in-block extremal cells, and the inward
+boundary pose.  It forgets all exterior history and permits every geometrically
+possible same-boundary return after an exit.  Despite this relaxation, the complete
+graph has 357 reachable boundary states, 555 return transitions, 172
+repeated-extremal rejections, zero local loops, and zero right-exit terminals.  Its
+left exit counts at labels 0,2,4 are 38,78,69.  Five columns have 46 right terminals,
+which is the main positive control.
+
+Primary files:
+
+- `code/python/width6_block_exclusion.py --relaxed`
+- `code/python/verify_width6_block_indep.py --relaxed`
+- `code/python/audit_width6_block.py`
+- `results/width6_block_certificate.json`
+- `research-notes/width6_research_2026-08-17.md`
+
+Source SHA-256 values are respectively
+`3f1c92c831e45bcc0e60a282e4652bf72a07da22a1dc7ef711de2172a78c24af`,
+`7121555c44eb96eda955002136b8cda35ea8f9d2f979da3416f7e62fb422c65f`,
+and `68aba194450ba05872fe37bbd20c260916c5718dc805e15b09be76d11a4c1908`.
+`audit_width6_block.py` checks those hashes and every certified count.
+
+Global bridge: normalize drift to `(m,-m)`, use `t=x+y in {0,...,6}`, and let `N`
+be the ant period.  The formula `x(qN+i)=qm+x(i)` gives longitudinal escape.  Six
+columns beyond both finite initial support and finite past footprint are untouched
+and white.  First entry is eastward from the left; some later right exit is forced.
+Any exterior excursion must return through the same outer side before another
+in-block segment, and extremal rigidity makes the 12 extreme cells single-use.
+The actual transcript is therefore admitted by the relaxed classifier, contradicting
+its zero right exits.
+
+Claim boundary: the global reduction is a conventional proof; the local finite
+reachability premise is reproduced by two separately written exact enumerators but
+is not formalized in Lean.  The universal highway conjecture is still open.  So are
+width eight, `g>=12`, non-diagonal translators, universal entrance, and uniqueness
+of the standard period-104 highway.  The one-column rotor at widths six and eight is
+a proof-strategy countermodel, not a highway.
+
+## 17 August 2026 second breakthrough: width-eight exclusion and W>=10
+
+This section supersedes the preceding handoff only where it lists width eight as
+open.  The same flag-free block relaxation has now produced and passed review as a
+**computer-assisted all-period exclusion of diagonal transverse width eight**.
+Consequently every diagonal finite-support periodic highway has `W>=10`, a sharp
+lower bound attained by the standard highway.
+
+The eight-column by nine-line state stores 72 colours, once-entry status for 16
+in-block extremal cells, and the inward pose.  It forgets all exterior history and
+permits arbitrary same-boundary returns.  Certified row:
+
+```text
+states=20320 transitions=42004 terminals=0 rejected=9819 loops=0 max_visits=90
+left exits: 0->1586, 2->3090, 4->3114, 6->2711
+```
+
+Positive controls: seven columns have 1,188 right-exit events; six columns have
+18,250.  Primary files are:
+
+- `code/python/width8_block_exclusion.py`
+- `code/python/verify_width8_block_indep.py`
+- `code/python/audit_width8_block.py`
+- `results/width8_block_certificate.json`
+- `research-notes/width8_research_2026-08-17.md`
+
+Their source hashes are, respectively,
+`fe879d015e716a4b3e4aa951d20069d8c6b323d272563b776115ebf993c603f9`,
+`29cf021cb92027d4ec090238ca0ece2cbb6ad32f02f298cf9943c6196d2ea70e`,
+and `fc59b26d515533c5d559cf31cd2d008a6931675c2b99a8510ec4587c6f56f693`.
+The audit reads the certificate and checks all certified rows, headline counts,
+positive controls, and embedded hashes.
+
+Global bridge: with `t=x+y in {0,...,8}` and drift `(m,-m)`,
+`x(qN+i)=qm+x(i)` forces longitudinal escape.  Choose eight untouched white columns
+beyond both finite support and finite past footprint.  First entry is from the left,
+some later right exit is forced, every exterior return is same-side by strip
+separation, and extremal rigidity makes the 16 boundary-line cells single-use.
+This embeds the actual transcript in the relaxed graph and contradicts its zero
+right exits.
+
+Claim boundary: the reduction is proved in the manuscript; the finite premise is
+reproduced by two separately written exact enumerators and accepted by two hostile
+audits, but not formalized in Lean.  Still open: `g>=12`, classification/uniqueness
+at width ten, non-diagonal translators, universal entrance, and the universal
+highway conjecture.
+
+Final local QA for this continuation: both width-six and width-eight certificate
+audits pass from fresh Python processes; all new scripts compile; the paper builds
+twice to a warning-free 28-page PDF; the new theorem and reproducibility pages were
+rendered and visually inspected; and `docs/paper.pdf` is byte-identical to
+`paper/main.pdf` with SHA-256
+`ad6ee192c3c060c57c010d4b528a12f2671b9cc45e235b8a557beebb51c05bc2`.
+
+## 17 August 2026 analytic advance: axis growth four excluded
+
+The universal target `g>=12` is **not** proved.  A new all-period analytic theorem
+does, however, exclude the complete axis part of `g=4`: no finite-support periodic
+highway with growth four has drift `(+-2,0)` or `(0,+-2)`.
+
+After normalizing to `d=(2,0)` and writing `N=2M`, rank every event inside its
+translation class `(x mod 2,y)` in the stabilized P3 order (decreasing `x`, then
+phase), and let `K` be the sum modulo two of the ranks of the `L` events.  A
+port-permutation sign factorization proves, for every one-tour heading-reset word
+with endpoint `(2,0)`, independently of growth,
+
+```text
+K = 1 + N/4 (mod 2).
+```
+
+The signed-residue theorem gives two occupied axis wake rows and exactly two
+even-checker odd classes.  The elementary macro identity
+
+```text
+M+a+b+A = sum_j (1+u_j)(1+v_j) = 0 (mod 4)
+```
+
+therefore gives `N=0 (mod 8)`.  P3 makes every `L` rank odd, so for `g=4` it gives
+`K=#L=0`, whereas the sign identity gives `K=1`.  Contradiction.
+
+The full derivation is in `research-notes/growth12_research_2026-08-17.md` and the
+new continuation section of `research-notes/proof_journal.md`.
+`code/python/axis_rank_parity_audit.py` checks the factorization on every endpoint
+word through period 16; it is labeled bounded evidence and is not a proof oracle.
+An independent hostile derivation and exhaustive period-20 check found no defect.
+
+Current `g>=12` frontier at that checkpoint: axis `g=4` was closed analytically.
+
+## 17 August 2026 analytic advance: even-diagonal growth four excluded
+
+The universal target `g>=12` is still **not** proved.  A second all-period analytic
+theorem now excludes the even-diagonal part of `g=4`.  At growth four, the density
+bound reduces this family to `d=(2,-2)` up to quarter-turn rotation.
+
+Use quotient classes `(t=x+y,r=x mod2)`, translation level
+`ell=(x-r)/2`, and stable key `tau=i-N*ell`.  For each class, let `p` be the parity
+of the positive input plus positive output counts and `D=#R-#L in {0,1}`.  The
+binary rank-inversion identity gives local corrections
+
+```text
+Q (vertical arrival):   p(D+1),
+C (horizontal arrival): D(p+1).
+```
+
+Port sorting factors the one-cycle phase successor, yielding
+`K=1+E+L mod2`, where `K` is the sum of stable ranks of left turns, `E` is the
+two-lane edge-block sign, and `L` is the local correction.
+
+When all odd classes occupy one checker type, finite-support flow decomposes the
+odd edge-block parities into four-edge gadgets.  Each gadget has odd self-sign; two
+gadgets have odd cross sign exactly when they are adjacent in the same lane.  Hence
+
+```text
+E+L = sum_r binom(o_r,2) mod2,
+```
+
+where `o_r` counts odd classes in lane `r`.  The signed-residue theorem gives a
+doubled perfect-matching matrix, so `o_0=o_1=2`, the right side is zero, and the
+single-tour sign gives `K=1`.  P3 makes every left turn have odd rank, while
+`#L=(N-4)/2` is even because the horizontal displacement is two.  Thus P3 gives
+`K=0`, contradiction.
+
+Full proof: `paper/main.tex`, Theorem `thm:evendiagg4`, and Section 42 of
+`research-notes/proof_journal.md`.  The detailed derivation is also in
+`research-notes/growth12_research_2026-08-17.md`.
+`code/python/even_diagonal_rank_parity_audit.py` checks the local truth tables,
+gadget permutations, cross table, and bounded finite chains; it is labelled
+bounded evidence and is not a proof oracle.  An independent hostile derivation
+recomputed the full gadget table and found no defect.
+
+Current frontier: axis and even-diagonal `g=4` are closed analytically.  Primitive
+diagonal `g=4` and every `g=8` geometry remain open.  Do not report `g>=12` as
+obtained, and do not claim the universal highway conjecture is solved.
+
+---
+
+# Handoff addendum — line-parity theorems (18 August 2026)
+
+## What is new since the even-diagonal growth-four theorem
+
+Four turn-parity identities for diagonal drift. T1/T2 and their finite-support
+mod-four consequences are now promoted in the paper; T3/T4 remain in the research
+record because they add no current classification consequence.
+Full statement, proof and audit trail: `line_parity_research_2026-08-18.md`;
+journal section 43 in `proof_journal.md`.
+
+Frame is the paper's Section 9 frame verbatim: drift quarter-turn rotated so
+`ab<0`, `t=x+y`, level index shifted so horizontal-arrival levels are odd.
+
+```text
+T1  unconditional form (needs no finite-support hypothesis):
+      horizontal-arrival level -> #L in one period is EVEN
+      vertical-arrival   level -> #R in one period is EVEN
+    mod-four form (needs finite support, i.e. criterion condition (ii)):
+      m_t = omega_t (mod 4) at horizontal levels, = -omega_t (mod 4) at vertical
+T2  u-line at horizontal levels -> #R over all time is ODD
+    u-line at vertical   levels -> #L over all time is ODD
+T3/T4  column/row versions via the x- and y-walks (proved and audited; not promoted)
+```
+
+`omega_t` = number of odd-multiplicity translation classes at level `t`;
+`sum_t omega_t = g`.
+
+## Status of each claim, for whoever writes this up
+
+| claim | status |
+|---|---|
+| T1 turn-counting form | proved, unconditional; 8,532-word exhaustive check, 0 violations |
+| T1 mod-four form | proved under finite support; 8,096 of the same 8,532 words violate it, so the hypothesis is necessary and must be stated |
+| T2 | proved unconditionally; verified on 26 highways here and independently re-derived by the auditor |
+| T3, T4 | proved and audited, including the `m=2` standard highway; their relation to T1/T2 at `m=1` remains unproved |
+| second-line rigidity (note section 7.1) | proved and independently audited for primitive diagonal; not yet promoted because it does not close the case |
+| `g = 0 (mod 4)` re-derivation | correct but *weaker in hypothesis* than the paper's even-winding proof; present as an alternative route, not a strengthening |
+| 3-1 wake split at primitive-diagonal `g=4` | proved from T1 + `N/2` odd + extremal rigidity (i),(iii); the residue theorem is **not** needed |
+| `N = 6 (mod 8)` at primitive-diagonal `g=4` | proved, but depends on extremal rigidity clause (i) |
+| "obstruction is local to the bottom rail" | **RETRACTED** — artefact of a first-failure-only diagnostic |
+
+## Where the paper should change
+
+1. Section 9 now contains T1/T2 after extremal-line rigidity, with the additional
+   half-turn normalisation `d=(m,-m)` made explicit.
+2. The primitive-diagonal 3--1 wake split no longer depends on the signed residue
+   theorem; the axis/even-diagonal growth-four exclusions still do.
+3. The public result table now records the analytic line-parity theorem. T3/T4 and
+   second-line rigidity remain research-note results rather than manuscript claims.
+
+## Reproduction
+
+```text
+code/python/line_parity_theorems_audit.py     # T1-T4 on 26 genuine highways
+code/python/line_parity_sublemma_audit.py 14  # exhaustive reflect/continue + flow
+code/python/primitive_g4_level_dp.py 20       # the counting-level system
+```
+
+Scratch (not in the repo) also holds `primitive_g4_dfs.py` / `fast.py`, the complete
+chronological search over level profile + arrival strings + single-tour + stabilised
+rank. It reproduces the width-four and width-six exclusions as positive controls.
+
+## The open problem, stated precisely
+
+Only **primitive-diagonal growth four** stands between the current results and
+`g >= 8`; `g >= 12` additionally needs every growth-eight geometry, which is
+untouched.
+
+For primitive diagonal `d=(1,-1)`, growth four, the surviving constraint system is:
+
+```text
+levels T'..T, W = T-T' even and >= 10 (width theorems), both extremal levels odd
+m_{T'} = m_T = 1, so f_{T'} = f_{T-1} = 1
+m_t = f_{t-1} + f_t,  f_t >= 1
+t odd  -> m_t = 0 or 1 (mod 4);  t even -> m_t = 0 or 3 (mod 4)
+exactly four odd-multiplicity levels, three at odd t and one at even t
+|f_{t-1} - f_t| <= rho_t, where rho_t = ceil(m_t/2) (t odd), floor(m_t/2) (t even)
+sum over even cuts of f - sum over odd cuts of f = 1
+N = 2 sum_t f_t = 6 (mod 8),  and N >= 54 by the period-48 exclusion
+```
+
+The arithmetic subsystem obtained by dropping the already-proved width barrier is
+**feasible for every even `W >= 4`**; among actual survivors only `W >= 10` remains.
+The thin profile
+`f = (1,3,2,...,2,1)`, `N = 4W-2`, satisfies all of it. So no purely counting
+argument can close the case. The chronological layer (arrival strings, single tour,
+stabilised rank) does kill the thin profile at `W = 6,8,10`, but the search is finite
+only per width, because `|f_{t-1}-f_t| <= rho_t` permits roughly a factor of three
+per level and gives only `f_t <= 3^min(t-T', T-t)`.
+
+**Two concrete sub-targets, either of which finishes the case:**
+
+1. An a priori bound `f_t <= c` (or `m_t <= c`) for primitive-diagonal growth four.
+   That alone makes each width a finite computation and, with the growth of `W`
+   bounded by `N >= 4W-6`, may close everything.
+2. A bound `W <= h(g)`. The Tait-connectivity route to `g >= W/2 + 2` is already
+   ruled out (see `growth12_research_2026-08-17.md`), so this needs a new mechanism.
+
+## A transverse transfer matrix -- PROPOSED, THEN DISPROVED
+
+**Read this heading before the section below it.** The route described here was
+tested and is dead: the offsets it depends on grow linearly with `W`. The section is
+kept because the reasoning is worth not repeating, and the disproof is in
+`line_parity_research_2026-08-18.md`, section 12. Do not spend time on it.
+
+## The route as originally proposed
+
+Per-width searches cannot finish an all-width problem, and the counting layer is
+provably exhausted (the thin profile satisfies every counting constraint at every
+even `W`). What is left is to make the *chronological* layer uniform in `W`. The
+transverse direction is the natural one to sweep, because all the data is local to a
+cut except two conditions:
+
+* **single tour.** Sweeping levels upward, the state at the cut `(t,t+1)` is the
+  linking pattern of the `2 f_t` strand ends crossing it — which partial path
+  fragment connects to which. For bounded `f_t` this is a finite set (a matching on
+  `2 f_t` points, so Catalan-many at worst), and "is a single cycle" becomes an
+  ordinary reachability question in a finite automaton over the level index. This
+  half is already a transfer matrix.
+* **stabilised rank.** This is the hard half. The turn at a phase is `turnR` exactly
+  when its rank is even, and rank is the order by decreasing `x`. `x` changes only on
+  departures from vertical levels, by the same sign as the level change, so the
+  relative `x`-offsets of the strands crossing a cut are the extra state that would
+  have to be carried. Whether those offsets stay bounded is the open modelling
+  question; if they do, the whole primitive-diagonal growth-four case becomes a
+  finite automaton emptiness check, uniform in `W`, and the case closes.
+
+Concrete first experiment: instrument the existing search to record, for every
+surviving partial system, the multiset of relative `x`-offsets of the strands at each
+cut, and check empirically whether it stays inside a bounded window. If it does,
+build the automaton; if it does not, the offsets themselves are the obstruction to
+formalise.
+
+Second experiment, and a **negative result already obtained**: an a priori bound
+`f_t <= 3` was conjectured and is false as a consequence of the tour condition. Per
+profile at `W=6`:
+
+```text
+f=(1,2,3,5,3,1)  max f=5  N=30   complete single tours  2,848   survivors 0
+f=(1,3,1,2,3,1)  max f=3  N=22   complete single tours     32   survivors 0
+f=(1,3,2,2,2,1)  max f=3  N=22   complete single tours     32   survivors 0
+f=(1,3,5,6,3,1)  max f=6  N=38   complete single tours 65,240   survivors 0
+f=(1,3,6,6,2,1)  max f=6  N=38   complete single tours 28,464   survivors 0
+```
+
+Fat profiles survive the single-tour condition in large numbers; they die only on
+the stabilised-rank condition. So nothing in the tour structure alone bounds `f_t`,
+and any bound must come from the rank layer. This also explains why the searches
+time out: the fat profiles carry three orders of magnitude more work than the thin
+one, for the same width.
+
+Consequence for the transfer-matrix plan: the state cannot be taken to be the
+linking pattern alone, because `f_t` is not bounded a priori. The relative
+`x`-offsets are not a refinement of an already-finite state, they are the whole
+difficulty. Establishing that those offsets live in a bounded window is therefore
+the single load-bearing step.
+
+### First data on the load-bearing step (18 August 2026)
+
+The experiment above was run. For every **complete single tour** of every profile
+with `f_t <= 3`, record at each cut the `x`-coordinates of the upward-crossing moves
+and take the spread `max - min`:
+
+```text
+W= 6   64 tours    max spread per cut  0,2,1,1,2,0
+W= 8  384 tours    max spread per cut  0,2,1,2,2,1,2,0
+W=10 2048 tours    max spread per cut  0,2,1,2,2,3,3,1,2,0
+```
+
+So the spread is small — bounded by 3 out here — but it is **creeping up** with `W`
+(2, 2, 3 at the maximum), and `W=12` did not finish inside the time budget. This is
+encouraging but not decisive: `O(1)`, `O(log W)` and slow linear growth are all still
+consistent with three data points. Getting `W=12,14,16` at `f<=3`, and then repeating
+for `f<=5`, is the cheapest next measurement and it decides whether the transfer
+matrix has finite state.
+
+Instrumentation: `offsets.py` in the scratch tree; it installs a hook in `fast.py`
+that fires on every complete single tour before the drift and rank checks.
+
+### Why the offsets might, or might not, stay bounded
+
+There is a structural reason the arrivals from below and from above at a level
+cannot simply separate in `x`. At a level `t`, stabilised rank is the order by
+decreasing `x`, and T1 fixes how many arrivals-from-below sit at even and at odd
+ranks: `A_1 = floor(m_t/2)/2` at horizontal levels, `A_0 = ceil(m_t/2)/2` at
+vertical ones. If every arrival-from-below had larger `x` than every
+arrival-from-above, the `f_{t-1}` of them would occupy ranks `0..f_{t-1}-1`
+contiguously, and the odd ranks among those number `floor(f_{t-1}/2)`. So contiguity
+is possible only in the exceptional case `floor(m_t/2)/2 = floor(f_{t-1}/2)`; in
+general the two families are **forced to interleave in `x`**.
+
+That is good news and bad news. Good: it ties the `x`-range of the up-crossings at
+cut `t-1` to the `x`-range of the down-crossings at cut `t`, so the spreads at
+adjacent cuts are comparable rather than independent, and at the rail the spread is
+`0` because `f = 1`. Bad: comparability only gives `spread(t+1) <= spread(t) + c`,
+which propagates from the rail to a bound of order `c W`, not a constant. The
+measured values `2, 2, 3` at `W = 6, 8, 10` are consistent with both a constant and
+with growth of order `W/4`, which is exactly why the `W = 12, 14, 16` run is the
+decisive one: constant spread means the transverse transfer matrix has finite state
+and primitive-diagonal growth four closes; spread growing with `W` means it does not,
+and the transfer-matrix route should be abandoned rather than pursued.
+
+### Result: the spread is CONSTANT in W (thin profile)
+
+Run on the thin profile alone, over every complete single tour:
+
+```text
+W= 6      32 tours   max spread 2   per cut  0,2,1,1,1,0
+W= 8     128 tours   max spread 2   per cut  0,2,1,1,1,1,1,0
+W=10     512 tours   max spread 2   per cut  0,2,1,1,1,1,1,1,1,0
+W=12   2,048 tours   max spread 2   per cut  0,2,1,1,...,1,0
+W=14   8,192 tours   max spread 2
+W=16  32,768 tours   max spread 2
+W=18 131,072 tours   max spread 2
+```
+
+Seven widths, seven orders of magnitude of tours, and the maximum spread never
+exceeds 2 — and the per-cut profile is literally the same word `0,2,1,1,...,1,0`
+with the interior padded. So for this family the spread does **not** grow with `W`;
+the earlier `2,2,3` reading came from mixing several profiles at `f<=3`, where the
+extra profiles contribute a 3.
+
+This is the evidence the transfer-matrix route needed. Next step is to confirm it
+for all profiles with `f<=3` at `W=12,14,16` (bounded spread there too), and then for
+`f<=5`; if it holds, build the automaton whose state is (linking pattern, bounded
+`x`-offset vector) and decide emptiness once for all `W`.
+
+### Correction: the bounded-offset step is false
+
+The preceding conclusion was tested on the convenient thin profile and is **not**
+uniform over the profile family. On the maximally alternating admissible profiles,
+
+```text
+W= 8   f=(1,3,1,3,2,1,3,1)                    max spread 2
+W=10   f=(1,3,1,3,1,2,3,1,3,1)                max spread 3
+W=12   f=(1,3,1,3,1,3,2,1,3,1,3,1)            max spread 4
+W=14   f=(1,3,1,3,1,3,1,2,3,1,3,1,3,1)        max spread 5
+```
+
+the spread is exactly `W/2-2`. It is unbounded, so the finite-state transverse
+transfer matrix proposed above does not exist. The constant thin-profile data remain
+correct but are not representative. **Do not pursue this route.** The full audit and
+mechanism are in `line_parity_research_2026-08-18.md`, section 12.
+
+---
+
+# Handoff addendum — exact primitive chronology frontier (20 August 2026)
+
+Read `primitive_g4_research_2026-08-20.md` before proposing another scalar rank
+sum, cap deletion, or transverse transfer matrix. The current exact formulation is
+the stabilised prefix charge `q(k)=#R-#L`; P3 is precisely `q(k) in {0,1}` in every
+class, together with the finite partial-class conditions of the realisability
+criterion.
+
+An exact `N=54`, `W=10`, growth-four near-model satisfies the entire upper half
+`q(k)<=1`, the endpoint, singleton rails, class excesses, and the 3-to-1 wake split,
+but has nine defective within-period cells (eleven adjacent equal-turn pairs). Its word and full scope are in
+the new note. Thus upper-half-only arguments are dead. The lower half `q(k)>=0`
+survives hostile searches only when ordinary same-cell alternation and `W>=10` are
+retained; this is bounded evidence, not a theorem. The narrowest live target is to
+prove that the single-tour primitive geometry plus ordinary alternation and the
+width barrier force some stabilised prefix below zero.
+
+The standard 104-word also supplies 36/36 counterexamples to pose-factor P3
+inheritance, so do not revive loop deletion. Universal `g>=12` still additionally
+requires all `g=8` geometries after primitive `g=4` is closed.
+
+## 20 August 2026: exact-u mod-four refinement
+
+Combining T2 with finite-support start-R alternation gives, on every exact
+longitudinal residue line, `nu=2-Omega (mod 4)` for horizontal lines and
+`nu=2+Omega (mod 4)` for vertical lines. Here `Omega` counts odd-visited cells, or
+equivalently wake strands, on the line. For primitive `m=1` this is exactly the
+existing `N=6 (mod 8)` congruence and makes no progress on the remaining primitive
+chronology. For `m>=2` it is new per-`u mod 2m` pruning, but a corrected explicit
+`m=4,g=8,W=10,N=64` arithmetic skeleton satisfies it together with T1, both P22
+families, singleton rails and local flow. See the line-parity note, Section 13.
+Therefore this refinement is proved and worth retaining, but it does not establish
+`g>=12`.
+
+The tempting spatial interpretation of the surviving lower-prefix condition is
+also closed. `q>=0` is a nonnegative chain of time intervals on separate lifted
+classes, not a finite 2-chain on the translation cylinder; the period curve has
+homology one. Both an exact primitive lower-prefix model and the genuine standard
+highway have disconnected canonical wake representatives despite connected or
+spanning transient toggle sets. Connectivity of additions bounds additions, not
+net growth after removals, and representative connectivity changes under the
+endpoint-decomposition gauge. See the 20 August primitive note; do not revive a
+`g>=W/2+2` argument from prefix charge.
+
+## 20 August 2026: analytic cap-three exclusion and the fat-profile boundary
+
+There is now a proved lower-half reduction and an analytic all-width conditional
+exclusion. If `q(k)>=0` on every stabilised level, then the per-level excesses
+`delta_t` are nonnegative. Since `delta_t=omega_t (mod 4)` and both totals sum to
+four, `delta_t=omega_t` on every level. Thus every complete level word is a Dyck
+word or a Dyck prefix ending at height one.
+
+Under the explicit restriction `f_c<=3`, the weak profile is determined by the two
+interior wake levels. The endpoint is equivalent to `h+v=W+1`, leaving exactly
+`W/2-1` profiles, all with `N=4W-2`. A rooted-plane-tree frontier argument then
+classifies every lower-prefix state after four levels into five affine families and
+proves that none extends through level five. The sole final candidate has bases
+`(2,4,3)`, voltages `(2,-1,-1)`, and fifth-level stable word `RLLR`.
+
+Thus no primitive-diagonal growth-four highway of width at least six can have
+crossing cap three. This is an analytic all-period conditional theorem. The full
+case split is in
+`research-notes/primitive_g4_cap3_analytic_2026-08-20.md`.
+
+Two separately structured enumerators remain as bounded corroboration:
+
+```text
+W    weak profiles    raw tours    endpoint/growth    q>=0
+4          2               24               6          1
+6          6              360              60          0
+8         12            3,888             498          0
+10        20           37,584           4,008          0
+12        30          347,976          32,430          0
+```
+
+Artifacts:
+
+```text
+code/python/primitive_g4_projected_tours.py
+code/python/verify_primitive_g4_projected_indep.py
+code/python/audit_primitive_g4_projected.py
+results/primitive_g4_projected_w12.json
+```
+
+The enumerators forget ordinary same-cell chronology, so their zeros are sound for
+the bounded crossing-cap rows. They are not the proof of the all-width statement;
+the affine frontier classification is. The result remains conditional on
+`f_c<=3` and therefore is not an unrestricted primitive exclusion.
+
+The cap cannot be silently removed. The literal north-facing `N=62`, `W=10` word
+
+```text
+LRRLRLRLRRRRLRLLRLLRLRRRRLLLLRLRRRRLLLLRLRRLRLLRRRRLLRLLLLRRRR
+```
+
+has endpoint `(1,-1)`, restored heading, growth four, singleton rails, four
+excess-one levels, and zero ordinary same-cell defects. Its crossing profile is
+`(1,3,5,2,3,9,3,1,3,1)`. It still fails the lower half, with total negative depth
+seven on four levels. Therefore ordinary alternation alone is not the theorem,
+while the largest crossing number nine shows exactly where the analytic cap-three
+theorem stops. The active target remains the broad `W>=10` fat-profile obstruction;
+after primitive `g=4`, every `g=8` drift family is still required for `g>=12`.
+
+Release hygiene: `results/artifact_hashes.json` is intentionally not regenerated at
+this checkpoint. The line-parity source edits have not been rebuilt into a fresh PDF
+because the local TeX binary is sandbox-inaccessible; regenerate the PDF first, then
+refresh the manifest once from the final source/artifact set.

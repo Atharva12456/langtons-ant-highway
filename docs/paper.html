@@ -13,7 +13,7 @@ a{color:#174f82}code{font-family:Consolas,monospace;font-size:.9em}
 </head>
 <body><main>
 <h1>Finite-Support Periodic Highways of Langton&rsquo;s Ant: Necessary Conditions, Transverse Exclusions, and Exact Search</h1>
-<p>Atharva Jillhewar &middot; 21 July 2026</p>
+<p>Atharva Jillhewar &middot; 20 August 2026</p>
 <p class="note"><strong>Status:</strong> the highway conjecture remains open. This
 work proves necessary conditions for periodic highways and an exact finite-period
 exclusion; it does not prove that an arbitrary finite configuration&rsquo;s future path
@@ -22,7 +22,11 @@ trace is the only possible periodic trace. The conjecture permits stationary deb
 outside the future path and does not assert equality of the entire colouring.</p>
 <p>The paper gives a decidable finite-support periodic-realisability criterion, an
 even-winding theorem, a signed mod-four wake-residue identity, a Tait-graph surgery
-description, and a two-endpoint collision parity theorem. Audited residue-theorem-free
+description, a two-endpoint collision parity theorem, analytic lifted-rank
+theorems excluding growth four with axis or even-diagonal drift at every period,
+and line-parity identities which, together with extremal-line rigidity, force any
+remaining primitive-diagonal growth-four candidate to have a 3&ndash;1 wake-level split
+and period <em>N</em>&nbsp;&equiv;&nbsp;6 (mod&nbsp;8). Audited residue-theorem-free
 search records exclude nonzero-drift periods at most 48. Selected algebraic kernels,
 but not the complete dynamical theorems, are checked in Lean 4.</p>
 <p><strong>New in this version.</strong> A transverse rigidity theorem: for diagonal
@@ -32,11 +36,20 @@ exactly once and never revisited &mdash; the highway runs between two guard rail
 permanent wake, and its transverse width is even. From this follows the exclusion of
 transverse width two. A computer-assisted crossing-sequence theorem also excludes
 width four at every period: two independent exact enumerators reproduce the complete
-12-edge blank-column graph, and Lean verifies that every edge lowers rank. Hence a
-diagonal periodic highway has even transverse width at least six. Completeness of
-the local enumeration is not formalized in Lean, and widths six/eight remain open.</p>
+12-edge blank-column graph, and Lean verifies that every edge lowers rank. A second
+computer-assisted theorem excludes width six: two separately written exact
+enumerators show that even a relaxed model with arbitrary exterior returns cannot
+cross six consecutive untouched columns while respecting the proved extremal
+once-visit constraint. A second pair of enumerators excludes width eight by an
+eight-column obstruction, with 1,188 terminals at seven columns but zero at eight.
+Hence a diagonal periodic highway has even transverse width at least ten, attained
+by the standard highway. Completeness of the local enumerations is not formalized in
+Lean; classification at width ten remains open.</p>
+<p>The remaining low-growth cases are primitive-diagonal growth four and all
+growth-eight geometries; in particular, this paper does not yet prove
+<em>g</em>&nbsp;&ge;&nbsp;12.</p>
 <p><strong>Canonical files:</strong>
-<a href="paper.pdf">current 24-page PDF</a> &middot;
+<a href="paper.pdf">current PDF</a> &middot;
 <a href="../paper/main.tex">self-contained LaTeX source</a> &middot;
 <a href="../research-notes/proof_journal.md">research journal</a>.</p>
 <p>This page is an accessible summary, not an independent theorem rendering. Cite the

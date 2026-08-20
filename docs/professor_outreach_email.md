@@ -2,9 +2,8 @@
 
 **Nothing here has been sent.** Every address below was found published on an
 institutional or personal page and is marked with a confidence level. Read the
-"Before you send anything" section first — the arXiv endorsement rules changed in
-December 2025 and again in January 2026, and that changes the order you should
-approach people in.
+"Before you send anything" section first, especially the current arXiv endorsement
+requirements and the exact-version DOI check.
 
 Each letter is written to be short. Unsolicited mail to a mathematician competes with
 a full inbox; the ones that get answered ask **one** specific question that only that
@@ -14,13 +13,12 @@ person can answer, and make it easy to say "no, but try X".
 
 ## Before you send anything
 
-0. **Publish the width-four release FIRST — this is the hard blocker.** The live link
-   in every draft, `https://atharva12456.github.io/langtons-ant-highway/paper.pdf`,
-   still serves the *pre-width-four* paper until you commit and push the current
-   working tree. If a recipient clicks it before you push, they get a paper that does
-   not contain the results your letter describes — the worst possible first
-   impression. Commit, push `main`, wait for GitHub Pages to rebuild, and confirm the
-   live PDF is 24 pages with the width-four theorem, before sending anything.
+0. **Do not use the live link until the new version is released.** The local working
+   paper now includes the computer-assisted width-six and width-eight exclusions and
+   `W>=10`, but release v1.3 and the current GitHub Pages PDF predate those theorems. Before
+   sending, publish an authorized version and verify that the live copy contains
+   the width-four, width-six, and width-eight theorems and the width-six/width-eight
+   reproducibility artifacts in Appendix C.
 1. **Check your author details.** The paper lists Atharva Jillhewar as an independent
    researcher with the Gmail address `Atharvajil124@gmail.com`. Add an ORCID only if
    you have one and want it shown. Rebuild the PDFs, resync `docs/`, and rerun
@@ -38,18 +36,16 @@ person can answer, and make it easy to say "no, but try X".
 
 ### On arXiv endorsement (this is the binding constraint)
 
-arXiv tightened endorsement for Mathematics on 10 December 2025 and extended it to all
-archives on 21 January 2026. Verified against arXiv's own help page and policy
-announcement, the rule is now:
+arXiv's current help page says that an account may receive endorsement when the user
+has claimed ownership of a paper they contributed to and the account email meets the
+institutional-email criteria. Otherwise, a submitter can seek personal endorsement
+from an established arXiv author. The submission workflow supplies the endorsement
+request and code.
 
-> automatic endorsement requires "an institutional email address from an
-> academic/research institution **and** previous authorship on an existing paper which
-> has been accepted to the arXiv"
-
-**A GMU institutional address is necessary but not sufficient.** Both conditions must
-hold, and the second one — a prior arXiv-accepted paper — does not. So a **personal
-endorsement is still required**. Do not assume the `.edu` address alone will get the
-submission through; it will not.
+**Do not assume the GMU programme address alone settles endorsement.** This account
+currently requires personal endorsement, so follow the instructions shown by arXiv
+when starting the submission. The official help page is
+`https://info.arxiv.org/help/endorsement.html`; recheck it before contacting anyone.
 
 Note also what an *endorser* must be: someone who has authored enough papers **within
 the specific endorsement domain** (math.CO or math.DS) and is registered as an author
@@ -198,7 +194,7 @@ Use this at the foot of every letter:
 > With thanks,
 > Atharva Jillhewar
 > Independent researcher
-> [professional email] · [ORCID, if you have one]
+> atharvajil124@gmail.com
 
 ---
 
@@ -279,15 +275,17 @@ Use this at the foot of every letter:
 > flipping-mirror walk on Z, and a width-four strip has an exact one-column
 > crossing-sequence graph that turns out to be acyclic. At width six that local proof
 > fails sharply: an interior two-state rotor oscillator appears and already respects
-> same-cell alternation. Is there a rotor-router or abelian-network language that
-> couples adjacent columns strongly enough to rule out that recurrence globally?
+> same-cell alternation. Computer-assisted coupled-block arguments now rule out its
+> global embedding at widths six and eight, using six and eight untouched columns
+> respectively. Is there a rotor-router or abelian-network language that explains why
+> coupled columns stop such recurrences, rather than checking each width separately?
 >
 > I should say plainly that the paper does not prove the conjecture and does not claim
 > to; it proves necessary conditions and an exhaustive exclusion of periods up to 48.
 >
 > If the work looks sound to you, I would also be grateful for advice on submitting to
-> arXiv — as an independent researcher I now need a personal endorsement under the
-> policy that took effect this January, and math.CO would be the natural category.
+> arXiv — my account currently requires a personal endorsement, and math.CO would be
+> the natural category.
 
 ---
 
@@ -296,10 +294,10 @@ Use this at the foot of every letter:
 - **Universidad de Concepción, Depto de Ingeniería Matemática / CI²MA, Chile.**
   Her departmental listing gives her interests literally as "Discrete Dynamical
   Systems, Langton's ant".
-- `anahi@ing-mat.udec.cl` — published in anti-spam form on her page.
-  **Confidence: medium-high** — that page's publication list stops at 2018, so it may
-  be stale even though she is demonstrably active (2025 journal paper). Fallback:
-  the group address `discretemath@udec.cl`.
+- `angajardo@udec.cl` — listed in the university's current research directory.
+  **Confidence: high** (official UdeC directory, checked 28 July 2026). Her older
+  personal page still publishes `anahi@ing-mat.udec.cl`; use the current directory
+  address first.
 
 **Subject:** A decidable periodic-realisability criterion for the ant's trace subshift
 
@@ -365,9 +363,8 @@ Use this at the foot of every letter:
 > necessary conditions and an exhaustive exclusion of periods up to 48, and states the
 > two remaining obligations explicitly.
 >
-> If it looks worth posting, I would also be grateful for advice about arXiv: the
-> endorsement rules changed in December and I now need a personal endorsement to submit
-> to math.DS.
+> If it looks worth posting, I would also be grateful for advice about arXiv: my account
+> currently requires a personal endorsement to submit to math.DS.
 
 ---
 
@@ -530,9 +527,10 @@ Use this at the foot of every letter:
 > for a periodic highway with diagonal drift, the two extremal level lines transverse to
 > the drift consist of cells the ant enters exactly once and never revisits, every turn
 > on them is R, and the transverse width is even. That excludes transverse width two.
-> A computer-assisted 12-edge crossing-sequence graph also excludes width four at
-> every period, so diagonal width is at least six. What I cannot do is control widths
-> six and above, and so I still cannot turn local rigidity into a classification.
+> Computer-assisted exact classifiers also exclude widths four, six, and eight at
+> every period, so diagonal width is at least ten, attained by the standard highway.
+> What I cannot yet do is classify the surviving width-ten traces or control wider
+> strips, and so I still cannot turn local rigidity into a classification.
 >
 > **The question I would most like your view on: what plays the role of the
 > integer-superharmonic certificate for a non-abelian, single-particle system?** The
@@ -559,8 +557,8 @@ Use this at the foot of every letter:
 
 ## What could not be verified
 
-- No individual address is published on the UdeC group page; Gajardo's comes from her
-  own page, whose publication list stops at 2018.
+- Gajardo's current UdeC directory address is `angajardo@udec.cl`; her older personal
+  page still lists `anahi@ing-mat.udec.cl`.
 - Rao's contact sub-page returned a server error; his publications page is stale since
   2018.
 - Goles's address is confirmed only from a September 2025 arXiv author block.

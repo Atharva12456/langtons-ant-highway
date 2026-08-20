@@ -67,7 +67,7 @@ def main() -> None:
         "algorithm": "SHA-256",
         "repository": "https://github.com/Atharva12456/langtons-ant-highway",
         "concept_doi": "10.5281/zenodo.21381637",
-        "snapshot": "working revision 2026-07-21; not yet version-archived",
+        "snapshot": "working revision 2026-08-20; based on release v1.3",
         "coverage": (
             "all tracked and non-ignored untracked repository files, excluding "
             "this self-referential manifest"

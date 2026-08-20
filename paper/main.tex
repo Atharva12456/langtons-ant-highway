@@ -79,7 +79,7 @@
 \address{Independent researcher}
 \email{Atharvajil124@gmail.com}
 
-\date{21 July 2026}
+\date{17 August 2026}
 
 \keywords{Langton's ant, turmite, cellular automata, highway conjecture,
 symbolic dynamics, reversible dynamics, medial graph, Tait graph, interlacement}
@@ -96,20 +96,31 @@ decidable criterion for a finite word to have such a finite-support periodic
 realisation, together with an explicit seed. We prove that every resulting highway
 has strictly positive net black growth divisible by four, and derive a signed
 mod-four residue identity for its growing wake and the bound
-$\growth\ge2\max(|a|,|b|)$ for drift $(a,b)$. We also give an exact medial
+$\growth\ge2\max(|a|,|b|)$ for drift $(a,b)$.  Lifted-rank permutation identities
+then exclude, analytically and at every period, growth four with axis or even-diagonal
+drift. We also give an exact medial
 (Tait)-graph formulation and a two-endpoint collision-chain parity identity. For
 diagonal drift we prove a transverse rigidity theorem: the two extremal level lines
 of the trace are horizontal, carry only the turn $\turnR$, and every cell of them
 reached by the periodic tail is entered exactly once and never revisited within that
 tail, so the highway is bounded on
-both sides by guard rails of permanent wake; the transverse width is therefore even. From
-this we deduce that no such highway has transverse width two.  We then give a
-computer-assisted all-period exclusion of width four: exact crossing sequences at
+both sides by guard rails of permanent wake; the transverse width is therefore even.
+Line-parity identities constrain every transverse level and longitudinal
+cross-section; together with extremal-line rigidity, in the remaining
+primitive-diagonal growth-four family they force a $3$--$1$ wake split and period
+$N\equiv6\pmod8$. From
+this we deduce that no such highway has transverse width two.  We then give
+computer-assisted all-period exclusions of widths four, six, and eight.  At width four,
+exact crossing sequences at
 successive untouched five-cell columns belong to a twelve-edge directed graph, and
 every edge strictly lowers an explicit rank.  Two independently written local
 enumerators reproduce the complete edge table, while Lean checks its rank
-consequence.  Thus every diagonal periodic highway has transverse width at least
-six. A
+consequence.  At widths six and eight, separate pairs of exact reachability
+enumerators show that the ant cannot cross, respectively, six untouched
+seven-cell columns or eight untouched nine-cell columns while respecting
+extremal-line singleton rigidity, even when every exterior excursion is allowed an
+arbitrary geometrically possible return.  Thus every diagonal periodic highway has
+transverse width at least ten. A
 residue-theorem-free audited enumeration applies the realisability criterion
 to every positive-growth, nonzero-drift leaf and excludes all periods at most $48$.
 Selected finite algebraic kernels are checked in Lean~$4$; the geometric extraction
@@ -120,6 +131,7 @@ period-$104$ highway is the unique positive-growth periodic trace.
 \end{abstract}
 
 \maketitle
+\enlargethispage{2pt}
 
 %=======================================================================
 \section{Introduction}
@@ -188,6 +200,20 @@ Theorem~\ref{thm:residue}; Corollary~\ref{cor:P16} gives the lower bound
 \growth\ge2\max(|a|,|b|).
 \]
 
+\item \textbf{Growth-four drift exclusions} (Theorems~\ref{thm:axisg4}
+and~\ref{thm:evendiagg4}): lifted-rank permutation signs contradict the stabilised
+visit order, excluding every axis and even-diagonal case with $\growth=4$ at every
+period.  These are analytic theorems, not period searches.
+
+\item \textbf{Line-parity identities} (Theorem~\ref{thm:levelparity},
+Corollary~\ref{cor:mod4level}, and Theorem~\ref{thm:uparity}): exact parity laws
+hold on every transverse level and longitudinal cross-section of a diagonal
+periodic trace. For finite-support traces their mod-four form, together with
+extremal-line rigidity, implies in the remaining primitive-diagonal growth-four
+family a $3$--$1$ split of the four wake levels and $N\equiv6\pmod8$
+(Corollary~\ref{cor:primg4}). These are analytic
+all-period statements, not computations.
+
 \item \textbf{Tait-graph conjugacy} (Theorem~\ref{thm:conjugacy}) and the cycle-rank
 surgery identity $E+\Delta C=2\beta$ (Theorem~\ref{thm:cyclerank}), built on the
 checkerboard/HV partition of \cite{GaleProppSutnerTroubetzkoy1995}.
@@ -195,16 +221,21 @@ checkerboard/HV partition of \cite{GaleProppSutnerTroubetzkoy1995}.
 \item \textbf{Collision-chain parity} (Theorem~\ref{thm:collision}), a two-endpoint
 $\F_2$ boundary identity for colour defects.
 
-\item \textbf{Transverse rigidity and width-two/width-four exclusions}
-(Theorems~\ref{thm:extremal}, \ref{thm:width2}, and~\ref{thm:width4}). For diagonal drift the two
+\item \textbf{Transverse rigidity and width-two/width-four/width-six/width-eight exclusions}
+(Theorems~\ref{thm:extremal}, \ref{thm:width2}, \ref{thm:width4},
+\ref{thm:width6}, and~\ref{thm:width8}). For diagonal drift the two
 extremal level lines of a periodic highway are horizontal, every turn on them is
 $\turnR$, and each cell reached on them is visited exactly once by the periodic tail
 and is left black; the transverse width is even. No such highway has
-transverse widths two or four; hence its width is at least six. Unlike~(6), these
-statements are not bounded period searches.  The width-four theorem is
-computer-assisted: two independent exact local enumerators certify a finite
+transverse widths two, four, six, or eight; hence its width is at least ten. Unlike the
+small-period exclusion below,
+these statements are not bounded period searches.  The width-four, width-six, and
+width-eight theorems are computer-assisted.  For width four, two independent exact local
+enumerators certify a finite
 twelve-edge blank-column graph, and Lean certifies that every listed edge lowers
-rank.  The local enumeration's completeness is not yet formalised in Lean.  The
+rank.  For widths six and eight, separate pairs of exact enumerators certify finite
+six-column and eight-column reachability obstructions under arbitrary exterior
+returns.  Completeness of none of these local enumerations is yet formalised in Lean.  The
 proofs are independent of~(2).
 
 \item \textbf{Small-period exclusion} (Theorem~\ref{thm:periodexcl}): a rank-audited
@@ -229,8 +260,10 @@ highway, or an exact finite computation. None asserts that any orbit converges, 
 therefore none resolves Conjecture~\ref{conj:main}. What we prove is that any
 finite-support periodic highway must build a positive wake divisible by four and must
 satisfy the residue identities and the density bound $\growth\ge2\|\drift\|_\infty$,
+no growth-four highway can have axis or even-diagonal drift,
 and that no finite-support periodic highway has period at most $48$ (equivalently, any
-such highway has period at least $50$). Two logically separate gaps remain: an
+such highway has period at least $50$); a surviving primitive-diagonal growth-four
+trace would in fact have period at least $54$. Two logically separate gaps remain: an
 arbitrary finite-support orbit has not been shown to enter a translating periodic
 regime, and positive-growth finite-support periodic traces have not been classified.
 Section~\ref{sec:gap} states both problems explicitly.
@@ -1026,6 +1059,239 @@ $2\max(2,2)=4$. Determining which residue profiles can be realised by a single a
 tour is part of the chronology problem left open in Section~\ref{sec:gap}.
 \end{remark}
 
+\subsection{An all-period axis growth-four exclusion}
+
+The next result is the first use here of the \emph{order} of all visits in a
+translation class, rather than only their totals.  For a phase $i$ in a trace with
+$\drift=(2,0)$, write $p_i=(x_i,y_i)$ and
+\[
+\ell_i=\frac{x_i-(x_i\bmod2)}2,
+\qquad \tau_i=i-N\ell_i.
+\]
+Within a class $(x_i\bmod2,y_i)$, increasing $\tau_i$ is precisely the stabilised
+order of Remark~\ref{rem:onesort}: decreasing $x_i$, then increasing phase.  Denote
+the zero-based rank in that order by $r_i$.
+
+\begin{theorem}[Axis growth four is impossible]\label{thm:axisg4}
+No finite-support periodic highway with growth $\growth=4$ has axis drift.
+\end{theorem}
+
+\begin{proof}
+The density bound and checkerboard parity reduce a nonzero axis drift at growth four,
+after a quarter-turn rotation, to $\drift=(2,0)$.  Translate $p_0$ to the origin and
+cyclically choose a phase whose arrival heading is vertical.  Put $N=2M$ and group
+the moves into $M$ horizontal--vertical pairs.  The horizontal displacement is two,
+so $M$ is even.
+
+We first prove a kinematic rank identity requiring neither the
+periodic-realisability criterion nor growth four.  Set
+\begin{equation}\label{eq:rankK}
+K=\sum_{i:\,w_i=\turnL}r_i\pmod2.
+\end{equation}
+For every heading-reset single tour from the origin to $(2,0)$,
+\begin{equation}\label{eq:rankparity}
+K\equiv 1+\frac M2=1+\frac N4\pmod2.
+\end{equation}
+
+To prove \eqref{eq:rankparity}, the two-column quotient has on each used row $y$ a
+vertical-arrival class $Q_y$ and a horizontal-arrival class $C_y$.  At any one of
+these classes, list its $n$ occurrences in stable-rank order and let
+$\alpha_r,\beta_r\in\{0,1\}$ indicate respectively the positive incoming and
+outgoing ports.  Positive means north/east at $Q_y$ and east/north at $C_y$.  If
+$A=\sum_r\alpha_r$ and $I(\alpha)$ is the parity of pairs $r<s$ with
+$\alpha_r=1$, $\alpha_s=0$, then
+\begin{equation}\label{eq:binaryinv}
+I(\alpha)\equiv A(n-1)+\sum_r r\alpha_r+\binom A2\pmod2.
+\end{equation}
+At $Q_y$ a left turn means $\alpha_r\ne\beta_r$, whereas at $C_y$ it means
+$\alpha_r=\beta_r$.  Applying \eqref{eq:binaryinv} to both port lists and summing over
+all quotient classes, every binomial term is the same positive directed-edge count
+at its source and target, hence occurs twice and cancels.
+
+Write $h_y$ for the number of horizontal segments on row $y$, $e_y$ for the
+east-going ones, and $n_y$ for north segments from row $y$ to $y+1$.  Closed
+vertical flow gives $h_y=n_{y-1}+n_y$.  The remaining linear terms at $Q_y$ and
+$C_y$ have positive-port counts $(n_{y-1},e_y)$ and $(e_y,n_y)$, so together they
+are $h_y(h_y-1)=0$ modulo two.  Consequently
+\begin{equation}\label{eq:Klocal}
+K\equiv\sum_v\bigl(I(\alpha_v)+I(\beta_v)\bigr)
+       +\sum_y\binom{h_y}{2}\pmod2.
+\end{equation}
+
+It remains to evaluate the first sum.  Order the quotient vertices as
+$(Q_y,C_y)$ by increasing $y$, and put the negative port before the positive port.
+Sorting occurrences by outgoing port, following one ant edge, and unsorting by
+incoming port factors the phase-successor permutation.  Each directed edge block
+preserves stable order: along a fixed quotient edge the successor changes $\tau_i$
+by a constant.  This includes the cyclic edge from phase $N-1$ to phase zero, where
+$p_N=p_0+(2,0)$ supplies the extra level (so on that edge
+$\tau_0-\tau_{N-1}=1$ after using the translated endpoint).  The successor itself is one even-length
+cycle, hence has sign parity one.
+
+Let $E$ be the parity of the remaining edge-block permutation.  Its outgoing blocks
+on row $y$ are $[W_y,E_y,S_y,N_y]$, while its incoming blocks are
+$[S_{y+1},N_{y-1},W_y,E_y]$.  The only reversed block pairs are a horizontal block
+$H_y$ against $S_y,S_{y+1}$ and $N_y$ against $S_{y+1},S_{y+2}$.  If $s_y$ counts
+south segments from row $y$, then
+\[
+E\equiv\sum_y h_y(s_y+s_{y+1})+n_y(s_{y+1}+s_{y+2})\pmod2.
+\]
+Cut balance gives $s_{y+1}=n_y$ and $h_y=n_{y-1}+n_y$.  Since
+$M=\sum_yh_y=2\sum_yn_y$,
+\[
+E\equiv\sum_yn_y+\sum_yn_yn_{y+1},\qquad
+\sum_y\binom{h_y}{2}\equiv\sum_yn_yn_{y+1}\pmod2.
+\]
+The permutation factorisation says
+$\sum_v(I(\alpha_v)+I(\beta_v))+E\equiv1$.  Substitution in
+\eqref{eq:Klocal} proves \eqref{eq:rankparity}.
+
+We now restore the highway hypotheses.  Theorem~\ref{thm:residue} and
+$\growth=4$ put exactly two odd strand classes in each $x$-residue.  A fixed row
+contains at most one odd class of either $x$-residue, hence at most two bases.  The
+exact-row congruence for the zero $y$-component therefore forces every occupied row's
+signed sum to be literally zero.  Each such row contains the opposite-checker pair;
+there are exactly two rows.  Thus exactly $A_0=2$
+odd classes lie on even checkerboard cells.
+
+Let $u_j\in\{\pm1\}$ be the horizontal step and $v_j\in\{\pm1\}$ the incoming
+vertical direction of pair $j$.  The even-phase turn sign ($\turnR=+1$,
+$\turnL=-1$) is $u_jv_j$.  Theorem~\ref{thm:criterion} makes its sum equal to
+$A_0$: every stabilised class has excess one if odd and zero if even.  Heading reset
+and endpoint $(2,0)$ make the cyclic incoming vertical signs a reindexing of the
+outgoing vertical steps, so $\sum_jv_j=0$; hence
+\[
+M+2+0+A_0
+=\sum_j(1+u_j+v_j+u_jv_j)
+=\sum_j(1+u_j)(1+v_j)\equiv0\pmod4.
+\]
+Hence $M\equiv0\pmod4$, or $N\equiv0\pmod8$.  Theorem~\ref{thm:criterion} also makes every left turn occur
+at odd stable rank, so
+\[
+K\equiv\#\turnL=\frac{N-4}{2}\equiv0\pmod2.
+\]
+But \eqref{eq:rankparity} gives $K\equiv1$, a contradiction.  Quarter-turn rotations
+cover every axis direction.
+\end{proof}
+
+\subsection{An all-period even-diagonal growth-four exclusion}
+
+The same rank-sign method has a two-lane form.  Here \emph{even-diagonal} means
+that both drift components are nonzero and even.  At growth four,
+Corollary~\ref{cor:P16} forces both absolute values to be two, so a quarter-turn
+normalises the drift to $\drift=(2,-2)$.  Put $t=x+y$ and $r=x\bmod2$, and choose phase zero to be a
+vertical-arrival event at the origin.  Thus vertical-arrival quotient classes $Q$
+have even $t$, while horizontal-arrival classes $C$ have odd $t$.  For an event at
+$(x,y)$ define
+\[
+ \ell=\frac{x-r}{2},\qquad \tau=i-N\ell .
+\]
+Increasing $\tau$ is again the stabilised order within the translation class
+$(t,r)$; write $r_i$ for the zero-based rank of phase $i$ and retain the definition
+$K=\sum_{w_i=\turnL}r_i\pmod2$ from \eqref{eq:rankK}.
+
+\begin{theorem}[Even-diagonal growth four is impossible]\label{thm:evendiagg4}
+No finite-support periodic highway with growth $\growth=4$ has even-diagonal drift.
+\end{theorem}
+
+\begin{proof}
+At a quotient class $v$ of multiplicity $m_v$, list occurrences in stabilised
+order and use the same positive incoming and outgoing bits $\alpha,
+\beta$ as in the proof of Theorem~\ref{thm:axisg4}: north/east at $Q$, and
+east/north at $C$.  Put $p_v=\sum\alpha+\sum\beta\pmod2$, and let
+$D_v=\#\turnR-\#\turnL$ at $v$.  Theorem~\ref{thm:criterion} gives
+$D_v\in\{0,1\}$.
+
+Apply \eqref{eq:binaryinv} to the two port lists.  At $Q$ a left turn means that
+the bits differ, whereas at $C$ it means that they agree.  Since
+\[
+ D_Q\equiv m_v-2p_v\pmod4,
+ \qquad D_C\equiv2p_v-m_v\pmod4,
+\]
+the non-inversion correction to the local left-rank sum is
+\begin{equation}\label{eq:diaglocal}
+ p_v(D_v+1)\quad\hbox{at $Q$},
+ \qquad D_v(p_v+1)\quad\hbox{at $C$}.
+\end{equation}
+Here, as before, every positive-edge binomial occurs at both ends of its directed
+edge and cancels in the global sum.
+
+Order directed edge blocks lexicographically by $(t,r,\text{port})$, with the
+negative port first, and let $E$ be the parity of the induced edge-block
+permutation.  Occurrences within any one directed block preserve stabilised order:
+successor changes $\tau$ by a constant fixed by that quotient edge, including at
+the cyclic seam after using $p_N=p_0+(2,-2)$.  The phase successor is one even
+cycle, so the same port-sorting factorisation as above gives
+\begin{equation}\label{eq:diagK}
+ K\equiv1+E+L\pmod2,
+\end{equation}
+where $L$ is the sum of the corrections in \eqref{eq:diaglocal}.
+
+We evaluate $E+L$ by a two-lane lemma.  Write $w_{t,r},e_{t,r},s_{t,r},n_{t,r}$
+for the parities of the four directed block multiplicities.  Flow at even $Q$
+layers $t$ and odd $C$ layers $j$ is
+\begin{align}
+ w_{t,r}+e_{t,r}&=s_{t+1,r}+n_{t-1,r},\label{eq:diagflowQ}\\
+ s_{j,r}+n_{j,r}&=w_{j+1,1-r}+e_{j-1,1-r}.\label{eq:diagflowC}
+\end{align}
+Let $O=\{v:D_v=1\}$ and let $o_r$ count its vertices in lane $r$.
+Suppose first that $O$ lies on the $C$ layers.  Every $Q$ multiplicity is even, so
+$w_{t,r}=e_{t,r}=:a_{t,r}$ and $s_{j,r}=n_{j-2,r}$.  Equations
+\eqref{eq:diagflowQ}--\eqref{eq:diagflowC} imply
+\[
+ a_{t,r}+n_{t-1,1-r}=a_{t+2,r}+n_{t+1,1-r}.
+\]
+The sequences have finite support, hence this constant is zero and
+$a_{t,r}=n_{t-1,1-r}$.  It follows that $p_v=D_v$ at every $C$ vertex, while the
+two $Q$ values of $p_v$ on a fixed layer sum to zero.  Thus $L=0$.
+
+For each $n_{j,r}=1$, the odd directed blocks form the four-edge gadget
+\[
+ G^C_{j,r}=\{N_{j,r},S_{j+2,r},W_{j+1,1-r},E_{j+1,1-r}\}.
+\]
+Its source-block order is $[N,W,E,S]$ and its target-block order is
+$[W,S,N,E]$, so it has odd sign.  Comparing the eight source and target keys of
+two distinct gadgets shows that their cross-inversion parity is one exactly when
+they occupy the same lane and their layer indices differ by two; it is zero for
+opposite lanes and for larger separation.  Therefore
+\begin{equation}\label{eq:diagedgesign}
+ E\equiv\sum_{j,r}n_{j,r}+\sum_{j,r}n_{j,r}n_{j+2,r}\pmod2.
+\end{equation}
+For a fixed lane this is the parity of the number $k_r$ of runs of ones in the
+finite binary sequence $n_{j,r}$.  Its boundary is
+$D_{j,r}=n_{j-2,r}+n_{j,r}$, so $o_r=2k_r$ and
+\[
+ E+L\equiv\sum_r k_r\equiv\sum_r\binom{o_r}{2}\pmod2.
+\]
+
+If instead $O$ lies on the $Q$ layers, every $C$ multiplicity is even.  Then
+$s_{j,r}=n_{j,r}=:b_{j,r}$, $w_{t,r}=e_{t-2,r}$, and finite support in
+\eqref{eq:diagflowQ}--\eqref{eq:diagflowC} gives $e_{t,r}=b_{t+1,r}$.
+Now $p_v=D_v$ at $Q$, all local corrections vanish, and the gadgets are
+\[
+ G^Q_{j,r}=\{S_{j,r},N_{j,r},E_{j-1,r},W_{j+1,r}\}.
+\]
+Their source and target orders are $[E,S,N,W]$ and $[S,W,E,N]$; the identical
+self- and cross-inversion table proves the same formula.  We have therefore shown,
+whenever all odd classes have one checkerboard parity, that
+\begin{equation}\label{eq:diagladder}
+ E+L\equiv\sum_{r=0}^1\binom{o_r}{2}\pmod2.
+\end{equation}
+
+For $\growth=4$, Corollary~\ref{cor:P16} gives one of the two doubled perfect
+matching residue matrices, indexed by $(x\bmod2,y\bmod2)$.  Its support is either
+the diagonal or the off-diagonal, so all four odd classes have one checkerboard
+parity; each $x$-residue row has total two, giving $o_0=o_1=2$.
+Equations \eqref{eq:diagK} and \eqref{eq:diagladder} give
+$K\equiv1$.  On the other hand, the periodic-realisability criterion puts every
+left turn at odd stabilised rank, so $K\equiv\#\turnL$.  If $N=2M$, the $M$
+horizontal moves have displacement two, forcing $M$ even; consequently
+\[
+ \#\turnL=\frac{N-4}{2}=M-2\equiv0\pmod2,
+\]
+a contradiction.  Quarter-turn rotations cover all four even-diagonal directions.
+\end{proof}
+
 Unlike the even-winding argument, Theorem~\ref{thm:residue} uses neither axis
 alignment nor the clean-packet reduction; it applies to every repeating trace and
 additionally fixes the drift--growth arithmetic. Independent computation supports the
@@ -1090,11 +1356,12 @@ two-endpoint boundary identity above is the only result of this section used lat
 
 Every exclusion obtained so far is bounded: Theorem~\ref{thm:periodexcl} below rules
 out periods up to a fixed cutoff, and the residue identity constrains arithmetic
-rather than geometry. This section gives three statements that hold at \emph{every}
+rather than geometry. This section gives several statements that hold at \emph{every}
 period. Extremal rigidity and the width-two theorem use the ordering content of
 Theorem~\ref{thm:criterion}---condition (ii), that the stabilised word begins with
-$\turnR$, and condition (i), that it alternates.  The computer-assisted width-four
-theorem then combines extremal rigidity with exact local ant dynamics.  None uses
+$\turnR$, and condition (i), that it alternates.  The computer-assisted width-four,
+width-six, and width-eight theorems then combine extremal rigidity with exact local ant dynamics.
+None uses
 Section~\ref{sec:residue}.
 
 Throughout this section the drift is \emph{diagonal}: $\drift=(a,b)$ with
@@ -1211,6 +1478,153 @@ extremal lines with arrivals east and west; the same highway read from an east-f
 start---the same object, rotated---has $\drift=(-2,-2)$ and \emph{vertical} extremal
 lines with arrivals south and north. In both cases every extremal turn is $\turnR$.
 \end{remark}
+
+\subsection{Line-parity identities}\label{sec:lineparity}
+
+Extremal-line rigidity constrains the two boundary levels. The identities of this
+subsection constrain both diagonal line families. They are
+elementary, hold at every period, and are independent of
+Section~\ref{sec:residue}. After a half-turn if necessary, keep the normalisation
+$\drift=(m,-m)$ with $m\ge1$. Put $u(x,y)=x-y$, shift the level index so that
+horizontal level lines are odd, and write $m_{t,r}$ for the number of period phases
+in the translation class $(t,x\bmod m)$, $m_t=\sum_r m_{t,r}$, and $\omega_t$ for
+the number of those classes having odd multiplicity. Thus
+$\sum_t\omega_t=\growth$.
+
+\begin{lemma}[Reflect/continue rule]\label{lem:reflect}
+At an odd level $\turnR$ reverses the sense of $t$ and preserves the sense of $u$;
+at an even level $\turnR$ preserves the sense of $t$ and reverses the sense of $u$.
+In both cases $\turnL$ does the opposite.
+\end{lemma}
+
+\begin{proof}
+At an odd level the arrival is east or west and the departure north or south. East
+raises both $t$ and $u$, and its right turn south lowers $t$ and raises $u$; west
+lowers both, and its right turn north raises $t$ and lowers $u$. At an even level
+the right turn from north is east---both raise $t$ and have opposite effects on
+$u$---and the right turn from south is west. Every turn therefore reverses exactly
+one of the two diagonal senses.
+\end{proof}
+
+\begin{theorem}[Transverse level parity]\label{thm:levelparity}
+Let $w^\omega$ be a periodic highway with diagonal drift, normalised as above.
+Then in one period
+\[
+\#\turnL \text{ at every horizontal level is even},\qquad
+\#\turnR \text{ at every vertical level is even}.
+\]
+\end{theorem}
+
+\begin{proof}
+Project the period trace to its closed transverse walk $j\mapsto t(p_j)$. At level
+$t$ let $M_t$ and $n_t$ count its local maxima and minima, and let $f_t$ be the
+number of upward crossings of the cut $(t,t+1)$. Counting the four possible
+arrival/departure senses gives
+\[
+m_t=f_{t-1}+f_t,\qquad M_t-n_t=f_{t-1}-f_t .
+\]
+Hence the number $\rho_t=M_t+n_t$ of reversals satisfies
+$\rho_t\equiv m_t\pmod2$. By Lemma~\ref{lem:reflect}, these reversals are the right
+turns at an odd level and the left turns at an even one. Since
+$m_t=\#\turnR+\#\turnL$, the complementary turn count is even as claimed.
+\end{proof}
+
+The turn-counting theorem is purely kinematic. Its following mod-four form really
+does use finite support: closed heading-reset traces exist whose singleton class
+first turns left, and those traces violate the displayed congruence.
+
+\begin{corollary}[Transverse mod-four level law]\label{cor:mod4level}
+For a finite-support periodic highway, at every level
+\[
+m_t\equiv\omega_t \pmod4 \text{ if $t$ is horizontal},\qquad
+m_t\equiv-\omega_t \pmod4 \text{ if $t$ is vertical}.
+\]
+\end{corollary}
+
+\begin{proof}
+Fix the class $(t,r)$ and choose a sufficiently far-ahead cell in it, with
+longitudinal coordinate $X$. If its period phases have coordinates $(i_k,x_k)$,
+then its visits occur at times $i_k+(X-x_k)N/m$ and are ordered by the key
+$i_km-x_kN$. Finite support makes the cell initially white, so
+Theorem~\ref{thm:criterion} gives the word
+$\turnR,\turnL,\turnR,\turnL,\ldots$. The class therefore contributes
+$\lceil m_{t,r}/2\rceil$ right turns and $\lfloor m_{t,r}/2\rfloor$ left turns.
+Writing $m_{t,r}=2q_{t,r}+e_{t,r}$, Theorem~\ref{thm:levelparity} says
+ $\sum_r q_{t,r}$ is even at a horizontal level and
+$\sum_r(q_{t,r}+e_{t,r})$ is even at a vertical one. Since
+ $m_t=2\sum_r q_{t,r}+\omega_t$, these are exactly the two congruences.
+\end{proof}
+
+\begin{corollary}\label{cor:growth4chron}
+$\growth\equiv0\pmod4$.
+\end{corollary}
+
+\begin{proof}
+Corollary~\ref{cor:mod4level} gives
+$m_t\equiv(-1)^{t+1}\omega_t\pmod4$. Induction from the empty cut below the trace,
+using $m_t=f_{t-1}+f_t$, gives
+\[
+f_t\equiv(-1)^{t+1}\sum_{s\le t}\omega_s\pmod4.
+\]
+At the empty cut above the trace, the left side is zero and the sum is $\growth$.
+\end{proof}
+
+This is a chronological reproof of Corollary~\ref{cor:growth4}, not a strengthening:
+it uses the finite-support first-turn condition, whereas the cylinder argument of
+Section~\ref{sec:evenwinding} does not.
+
+\begin{theorem}[Longitudinal line parity]\label{thm:uparity}
+On every line $u=v$ of a periodic diagonal highway, the number of right turns over
+the bi-infinite trace is odd if its cells are horizontal, and the number of left
+turns is odd if they are vertical.
+\end{theorem}
+
+\begin{proof}
+The longitudinal walk also has unit steps and
+$u(p_{qN+i})=u(p_i)+2mq$. It is proper in the period index: every value is visited
+finitely often, and every exact cut has algebraic net crossing number one. The same
+four-way count as above therefore gives $\rho_v\equiv\nu_v+1\pmod2$, where
+$\rho_v$ is the number of reversals and $\nu_v$ the number of visits at $u=v$.
+All cells of one such line share one level parity. Lemma~\ref{lem:reflect} identifies
+the $u$-reversals with left turns on a horizontal line and right turns on a vertical
+line. Thus, in the horizontal case,
+$\#\turnL\equiv\#\turnR+\#\turnL+1$, so $\#\turnR$ is odd; the vertical case is
+the same calculation with the turns exchanged.
+\end{proof}
+
+\begin{corollary}\label{cor:wakesplit}
+Let $\alpha$ and $\beta$ count wake classes on horizontal and vertical levels.
+Then $\alpha\equiv\beta\equiv m\pmod2$.
+\end{corollary}
+
+\begin{proof}
+The $N/2$ horizontal moves have net displacement $m$, so
+$N\equiv2m\pmod4$. Summing Corollary~\ref{cor:mod4level} over the levels gives
+$N\equiv\alpha-\beta\pmod4$, while
+$\alpha+\beta=\growth\equiv0\pmod4$. The two equations give the claim.
+\end{proof}
+
+\begin{corollary}[Primitive diagonal at growth four]\label{cor:primg4}
+Let $w^\omega$ be a finite-support periodic highway with $\drift=(1,-1)$ and
+$\growth=4$. Every occupied level of even multiplicity has
+$m_t\equiv0\pmod4$, hence $m_t\ge4$; exactly three wake levels are horizontal and
+one is vertical; and $N\equiv6\pmod8$.
+\end{corollary}
+
+\begin{proof}
+For $m=1$ each level is one class, so Corollary~\ref{cor:mod4level} reads
+$m_t\equiv0,1\pmod4$ at horizontal levels and $m_t\equiv0,3\pmod4$ at vertical
+ones. This proves the first assertion. Corollary~\ref{cor:wakesplit} makes the two
+wake counts odd, and their sum is four. By Theorem~\ref{thm:extremal}(i),(iii),
+both extremal levels are horizontal singleton wake classes, so the horizontal count
+is at least two; the split is therefore $(3,1)$. Finally
+$N/2=\sum_{t\text{ horizontal}}m_t\equiv3\pmod4$.
+\end{proof}
+
+For the primitive-diagonal growth-four family, Corollary~\ref{cor:primg4} replaces
+the residue-theorem derivation of the $3$--$1$ wake split by level parity and
+extremal rigidity alone. The axis and even-diagonal exclusions of
+Section~\ref{sec:residue} still use the signed residue identity.
 
 The rigidity is strong enough to collapse a narrow strip to a one-dimensional system,
 which can then be refuted at all periods simultaneously.
@@ -1360,7 +1774,147 @@ excludes width four for bounded drift without the blank-column table
 width-four highway.
 \end{proof}
 
-\begin{remark}[why the same proof stops at width six]\label{rem:width4}
+The next case has recurrent one-column dynamics, so it cannot be settled by another
+finite edge table.  Coupling several columns gives a different finite obstruction.
+
+\begin{lemma}[six-column obstruction]\label{lem:width6block}
+Consider six consecutive initially white longitudinal columns in the strip
+$t\in\{0,1,\ldots,6\}$.  Suppose each of their twelve cells on the extremal lines
+$t=0,6$ may be entered at most once.  Start with an eastward entry through the left
+boundary, whose destination line is $2$, $4$, or $6$.  Between literal in-block
+segments, allow an exit through either outer boundary to be followed by an arbitrary
+return through that same boundary on any geometrically possible destination line:
+$2,4,6$ eastward through the left boundary, or $0,2,4$ westward through the right
+boundary.  Forget all other exterior history.  Then no right-boundary exit is
+reachable.
+\end{lemma}
+
+\begin{proof}[Exact finite verification]
+A boundary state retains the $42$ in-block colour bits, the once-visit status of the
+twelve in-block extremal cells, and the inward boundary pose.  From such a state the
+ant is simulated literally until it exits the block, attempts to revisit an
+extremal cell, or repeats a complete deterministic in-block state.  At a left exit
+all three eastward return lines $2,4,6$ are explored; at a right exit the event is
+recorded as a terminal and all three westward return lines $0,2,4$ are explored.
+Thus the forgotten exterior is an over-approximation: a return is permitted whether
+or not any actual outside colouring could produce it.
+
+The exact reachability graph has $357$ boundary states and $555$ return transitions.
+It rejects $172$ attempts to revisit an in-block extremal cell, has no trapped
+deterministic in-block cycle, and makes at most $58$ cell visits between outer
+crossings.  Its only exits are through the left boundary, with destination labels
+$0,2,4$ occurring respectively $38,78,69$ times; it has no right-exit terminal.
+As a positive control, the same relaxed classifier has $46$ right-exit terminals
+for five columns.
+
+Two separately written implementations reproduce every state, transition,
+rejection, exit, and terminal count.  The primary uses integer bitsets and numeric
+headings; the verifier uses immutable sets and compass-letter headings and imports
+no dynamics from the primary.  A deterministic cross-audit fails unless all counts
+agree with the released certificate.  This exhaustive local reachability claim is
+the computer-assisted premise of the lemma; it is not formalised in Lean.
+\end{proof}
+
+\begin{theorem}[No highway of transverse width six]\label{thm:width6}
+No finite-support periodic highway with diagonal drift has transverse width $W=6$.
+Consequently every such highway has even transverse width $W\ge8$.
+\end{theorem}
+
+\begin{proof}
+Suppose $W=6$.  Rotate by $180^\circ$ if necessary so that the normalised drift is
+$(m,-m)$ with $m>0$, shift the transverse coordinate so that
+$t=x+y\in\{0,1,\ldots,6\}$, and use $x$ as longitudinal coordinate.  Let $N$ be the
+ant period.  If $x_i$ is the longitudinal coordinate at phase $i$, then in translated
+period $q$ it is
+\[
+x_{qN+i}=qm+x_i.
+\]
+Hence $x$ tends to $+\infty$, with only finitely many phase offsets.
+
+At the beginning of the periodic tail both the initial black support and the past
+footprint are finite.  Choose six consecutive columns strictly to their right.  All
+$42$ cells are untouched and white, and the ant starts to the left of the block.
+Unit-step continuity makes its first entry eastward through the left boundary, on
+destination line $2$, $4$, or $6$.  Since $x$ tends to $+\infty$, at some finite
+later time it exits through the right boundary.
+
+Split the intervening history into maximal in-block segments.  An excursion that
+leaves through one outer boundary must return through that same boundary before the
+next in-block segment: within the full strip $t\in\{0,\ldots,6\}$ one cannot move
+from one longitudinal side of the block to the other without crossing an in-block
+column.  Every actual return is therefore among the arbitrary returns allowed in
+Lemma~\ref{lem:width6block}.  Theorem~\ref{thm:extremal}(iii) says that each of the
+twelve in-block cells on $t=0,6$ is entered at most once, which is the lemma's only
+history-sensitive restriction.  The actual history would consequently produce a
+right-exit terminal forbidden by Lemma~\ref{lem:width6block}, a contradiction.
+
+Theorem~\ref{thm:extremal}(iv) and Theorems~\ref{thm:width2} and~\ref{thm:width4}
+then give $W\ge8$.
+\end{proof}
+
+The same relaxation remains finite one width farther, although its state graph is
+larger.
+
+\begin{lemma}[eight-column obstruction]\label{lem:width8block}
+Consider eight consecutive initially white longitudinal columns in the strip
+$t\in\{0,1,\ldots,8\}$.  Suppose each of their sixteen cells on the extremal lines
+$t=0,8$ may be entered at most once.  Start with an eastward entry through the left
+boundary on destination line $2$, $4$, $6$, or $8$.  After an exit through either
+outer boundary, allow an arbitrary return through that same boundary on any
+geometrically possible destination line: $2,4,6,8$ eastward from the left, or
+$0,2,4,6$ westward from the right.  Forget all other exterior history.  Then no
+right-boundary exit is reachable.
+\end{lemma}
+
+\begin{proof}[Exact finite verification]
+A boundary state retains the $72$ in-block colour bits, the once-visit status of the
+sixteen in-block extremal cells, and the inward boundary pose.  Literal ant dynamics
+is run until an outer exit, a repeated extremal entry, or a repeated complete local
+state; after an exit all allowed same-boundary returns are explored.  As in
+Lemma~\ref{lem:width6block}, this forgetful exterior is an over-approximation.
+
+For eight columns the complete graph has $20{,}320$ reachable boundary states and
+$42{,}004$ return transitions.  It rejects $9{,}819$ repeated-extremal attempts, has
+no trapped local cycle, and makes at most $90$ cell visits between outer crossings.
+Its only exits are left exits, on labels $0,2,4,6$ with counts
+$1{,}586,3{,}090,3{,}114,2{,}711$; there is no right-exit terminal.  Seven columns
+have $1{,}188$ right-exit terminal events in the same relaxed model, a positive
+control.
+
+Two separately written implementations reproduce all certified counts for six,
+seven, and eight columns.  One uses integer bitsets, numeric headings, and
+breadth-first search; the other uses immutable cell sets, compass headings, and
+depth-first search and imports no dynamics from the first.  The released cross-audit
+checks both implementations, their source hashes, and the machine-readable
+certificate.  This finite reachability claim is computer-assisted and is not
+formalised in Lean.
+\end{proof}
+
+\begin{theorem}[No highway of transverse width eight]\label{thm:width8}
+No finite-support periodic highway with diagonal drift has transverse width $W=8$.
+Consequently every such highway has even transverse width $W\ge10$.
+\end{theorem}
+
+\begin{proof}
+Suppose $W=8$.  Normalise the drift to $(m,-m)$ with $m>0$, put
+$t=x+y\in\{0,\ldots,8\}$, and let $N$ be the ant period.  As in the proof of
+Theorem~\ref{thm:width6}, $x_{qN+i}=qm+x_i$, so the longitudinal coordinate tends to
+$+\infty$.  Choose eight consecutive columns strictly beyond the finite initial
+black support and the finite past footprint at the start of the periodic tail.
+They are untouched and white.  Continuity forces the first block entry eastward
+from the left, and longitudinal escape forces a later right exit.
+
+Between maximal in-block segments, an exterior excursion must return through the
+same outer boundary: it cannot change longitudinal sides within the full strip
+without first crossing an in-block column.  Every actual return is therefore allowed
+by Lemma~\ref{lem:width8block}, while Theorem~\ref{thm:extremal}(iii) supplies the
+lemma's only history-sensitive restriction, once-entry for the sixteen extremal
+cells.  The actual history would give a forbidden right-exit terminal.  Thus $W\ne8$;
+even width and Theorems~\ref{thm:width2}, \ref{thm:width4}, and~\ref{thm:width6}
+give $W\ge10$.
+\end{proof}
+
+\begin{remark}[why one-column acyclicity stops at width six]\label{rem:width4}
 The standard highway has $W=10$.  The blank-column recursion is acyclic at width
 four, but an extra interior horizontal line creates a reachable two-state local
 oscillator at widths six and eight.  In one state the black rows are $\{1,2\}$ and
@@ -1368,14 +1922,19 @@ the ant enters row $2$ eastward; two turns change the mask to $\{1,3\}$ and exit
 eastward.  A westward return on row $2$ restores the first state and exits westward.
 The two reused cells alternate their turns correctly, and neither extreme is reused.
 This is not a highway; it proves only that the acyclic one-column argument does not
-extend unchanged.  A wider-width proof must couple columns or exploit the order of
-whole translation classes.  In particular, a finite alphabet on an unbounded strip
-does not by itself make the highway question finite-state.
+extend unchanged.  Lemma~\ref{lem:width6block} shows that the oscillator cannot
+transmit the ant through six consecutive untouched columns, even though it can
+produce arbitrarily long one-column transcripts.  The oscillator also remains at
+width eight, but Lemma~\ref{lem:width8block} shows that it cannot cross eight
+untouched columns.  Thus neither exclusion follows from one-column acyclicity; each
+uses a separately certified coupled block.  Width ten is attained by the standard
+highway, but these obstructions do not classify its traces.
 \end{remark}
 
 The hypotheses of this section are exactly Proposition~\ref{prop:hv} and
 Theorem~\ref{thm:criterion}. In particular Theorems~\ref{thm:extremal},
-\ref{thm:width2}, and~\ref{thm:width4} are independent of Section~\ref{sec:residue} and of the
+\ref{thm:width2}, \ref{thm:width4}, \ref{thm:width6}, and~\ref{thm:width8} are independent of
+Section~\ref{sec:residue} and of the
 computations of Section~\ref{sec:computation}.
 
 %=======================================================================
@@ -1516,22 +2075,28 @@ translation, quarter-turn rotation, and cyclic phase shift, as in
 Definition~\ref{def:periodic}.
 \end{problem}
 
-At fixed growth $\growth=4$ the residue skeletons of Theorem~\ref{thm:residue} leave
-unbounded free parameters, and explicit heading-reset countermodels satisfy every
-incidence and residue condition yet
-fail the cross-period criterion. A resolution therefore needs chronological input
-valid for unbounded period---genuinely more than the incidence data used here.
-Section~\ref{sec:transverse} supplies the first such input in this paper:
-Theorems~\ref{thm:extremal} and~\ref{thm:width2} are proved from the ordering content
-of Theorem~\ref{thm:criterion}, and the computer-assisted
-Theorem~\ref{thm:width4} combines that rigidity with exact column dynamics.  All
-three hold at every period and are not consequences of the residue equations.  They
-pin the boundary of the strip and exclude widths two and four, but
+At fixed growth $\growth=4$ the diagonal residue skeletons of
+Theorem~\ref{thm:residue} still leave unbounded free parameters, and explicit
+heading-reset countermodels satisfy every incidence and residue condition yet fail
+the cross-period criterion.  Theorems~\ref{thm:axisg4} and~\ref{thm:evendiagg4}
+use chronological order to close the axis and even-diagonal families, but the
+primitive-diagonal family remains.
+A resolution therefore needs further chronological input valid for unbounded
+period---genuinely more than the incidence data used here.
+Section~\ref{sec:transverse} supplies such input for diagonal traces:
+Corollary~\ref{cor:mod4level} converts the finite-support visit order into a
+level-by-level congruence, Theorems~\ref{thm:extremal} and~\ref{thm:width2} are
+proved from the ordering content of Theorem~\ref{thm:criterion}, and the computer-assisted
+Theorems~\ref{thm:width4}, \ref{thm:width6}, and~\ref{thm:width8} combine that
+rigidity with exact local dynamics. These five rigidity and width results hold at every period and are not
+consequences of the residue equations.  They pin the boundary of the strip and
+exclude widths two, four, six, and eight, but
 Problem~\ref{prob:periodic} still requires control of all wider strips, non-diagonal
 periodic traces, and uniqueness within any surviving geometry.  Remark~\ref{rem:width4}
-also shows why ``fixed width is finite-state'' is not presently a theorem: at width
-six the local column dynamics already has recurrent interior memory.  Widths six and
-eight are concrete next targets, not claims of a completed decision procedure.
+also shows why ``fixed width is finite-state'' is not presently a theorem: at widths
+six and eight the local column dynamics has recurrent interior memory, although the
+coupled-block obstructions overcome it in both cases.  The surviving width-ten case
+includes the standard highway but is not classified by a completed decision procedure.
 A \emph{disproof} of Conjecture~\ref{conj:main} would
 instead exhibit an infinite certificate: a nonstandard periodic word passing
 Theorem~\ref{thm:criterion}, or a finite self-enlarging Tait gadget whose state recurs
@@ -1545,23 +2110,28 @@ We have developed a structural and arithmetic theory of the classical
 finite-support periodic highway: a decidable realisability criterion, an exact
 medial-graph conjugacy with surgery calculus, two independent proofs that no
 zero-growth clean translator exists (so every highway grows a wake of size
-$\in4\Z_{>0}$), the strand-density bound $\growth\ge2\|\drift\|_\infty$, a
-two-endpoint collision-chain parity theorem, a transverse rigidity theorem with the
-resulting all-period exclusions of diagonal transverse widths two and four, and an
+$\in4\Z_{>0}$), the strand-density bound $\growth\ge2\|\drift\|_\infty$,
+all-period analytic exclusions of axis and even-diagonal drift at growth four, a
+two-endpoint collision-chain parity theorem, transverse and longitudinal line-parity
+identities, a transverse rigidity theorem with the
+resulting all-period exclusions of diagonal transverse widths two, four, six, and eight, and an
 exhaustive exclusion of all periodic highways of period at most $48$. Selected
 algebraic kernels used in the even-winding and residue arguments are machine-checked
 in Lean~$4$.
 
-Three of these results are of a different character from the rest. The arithmetic
+Several of these results are of a different character from the rest. The arithmetic
 constraints are incidence statements: they count strands, edges and charges, and
 Section~\ref{sec:gap} records countermodels satisfying all of them. Theorems
-\ref{thm:extremal} and~\ref{thm:width2} instead use the order in which a cell is
-visited, while Theorem~\ref{thm:width4} turns that rigidity into an acyclic exact
-crossing-sequence graph.  They apply at every period rather than up to a search
-bound.  The width-six interior oscillator shows, however, that the one-column
-acyclicity mechanism ends sharply at width four.  Widths six and eight are concrete
-next targets, but their unbounded longitudinal memory has not been reduced to a
-finite decision problem.
+\ref{thm:axisg4}, \ref{thm:evendiagg4}, Corollary~\ref{cor:mod4level},
+Theorem~\ref{thm:extremal}, and~\ref{thm:width2}
+instead use the order in
+which a cell is visited.  Theorem~\ref{thm:width4} turns that rigidity into an acyclic exact
+crossing-sequence graph, while Theorems~\ref{thm:width6} and~\ref{thm:width8} use
+relaxed exact six-column and eight-column reachability obstructions.  They apply at every period rather than up to a
+search bound.  The width-six interior oscillator shows that one-column acyclicity
+ends sharply at width four, but coupled blocks rule it out globally at widths six and
+eight.  The standard highway attains the remaining lower bound $W=10$; proving that
+every width-ten periodic trace is standard remains open.
 
 One identified route to a full solution is a bounded-retreat or bounded-active-core
 lemma followed by a chronology theorem for unbounded period.  The arithmetic
@@ -1629,7 +2199,10 @@ monodromy $2\sum\alpha$ of Lemma~\ref{lem:diag}, translated-widget cancellation,
 the collision-chain endpoint parity of Theorem~\ref{thm:collision}.  It also checks
 the finite rank certificate for Lemma~\ref{lem:blankcolumn}: every one of the twelve
 listed edges lowers rank, so no four-edge chain exists.  Completeness of the local
-Python enumeration is explicitly outside the present Lean boundary.
+Python enumeration is explicitly outside the present Lean boundary.  The
+six-column and eight-column reachability enumerations of
+Lemmas~\ref{lem:width6block} and~\ref{lem:width8block}, and their global bridges, are
+likewise not formalised in Lean.
 
 The finite parity telescope \eqref{eq:telescope}---the combinatorial heart of the
 even-winding theorem---is checked in the following self-contained form
@@ -1789,6 +2362,19 @@ stabilised words, and \eqref{eq:seed} blackens cells below their class's maximal
 level precisely so that some first turns are $\turnL$. The argument given above uses
 no such assumption.
 
+The lifted-rank proofs have bounded regression scripts, although neither analytic
+theorem depends on a finite computation.  The script
+\texttt{axis\_rank\_parity\_audit.py} independently evaluates direct stable ranks,
+local port-sort signs, the complete sorted-port permutation, and the telescoping
+formula for every endpoint word through its configured period.  The script
+\texttt{even\_\allowbreak diagonal\_\allowbreak rank\_\allowbreak parity\_\allowbreak audit.py}
+checks the local mod-four reduction,
+both four-edge gadget permutations, their complete nearby cross-inversion table,
+and every two-lane finite binary chain through its configured length.  Both print
+\texttt{status=bounded\_evidence\_not\_proof}; they test the displayed
+factorisations but do not replace the unbounded arguments in
+Theorems~\ref{thm:axisg4} and~\ref{thm:evendiagg4}.
+
 For Lemma~\ref{lem:blankcolumn}, \texttt{width4\_crossing\_graph.py} supplies both
 the unbounded 22-state recursion and a pairwise cross-check over all $910$ admissible
 signatures through length $25$.  The independently written
@@ -1803,6 +2389,42 @@ periods for $m\le6$ and the upper ranges for $m=7,8,9$; the general and unrestri
 width-four searches supply their lower ranges.  The $m=10$ record is explicitly
 partial through $P=66$.  These searches are independent bounded cross-checks, not inputs to
 Theorem~\ref{thm:width4}.
+
+For Lemma~\ref{lem:width6block}, the primary width-six block classifier explores the
+complete boundary-compressed state graph using integer colour and visit bitsets:
+\begin{center}
+\texttt{width6\_block\_exclusion.py --relaxed}.
+\end{center}
+It forgets
+all exterior history after an outer exit and branches over every geometrically
+possible return, so its $357$ reachable six-column states form an over-approximation
+of physical exterior behaviour.  The separately written
+\texttt{verify\_\allowbreak width6\_\allowbreak block\_\allowbreak indep.py --relaxed}
+uses immutable cell sets and
+compass headings, imports no dynamics from the primary classifier, and reproduces
+all $555$ return transitions, $172$ extremal-repeat rejections, zero local loops,
+the left-exit counts $38,78,69$, and zero right exits.  The deterministic
+\texttt{audit\_\allowbreak width6\_\allowbreak block.py} checks both implementations
+against the machine-readable certificate
+\texttt{width6\_\allowbreak block\_\allowbreak certificate.json}.  Five
+columns have $46$ right-exit terminals in the same relaxed model, providing a
+positive control.  These are exact local reachability computations, not a period
+search and not an end-to-end Lean formalisation.
+
+For Lemma~\ref{lem:width8block}, the corresponding primary classifier is
+\begin{center}
+\texttt{width8\_block\_exclusion.py}.
+\end{center}
+It reaches $20{,}320$ eight-column boundary states, explores $42{,}004$ return
+transitions, rejects $9{,}819$ repeated-extremal attempts, and reaches no right
+exit.  The separately written set/compass verifier
+\texttt{verify\_\allowbreak width8\_\allowbreak block\_\allowbreak indep.py}
+reproduces every certified count for six through eight columns.  The cross-audit
+\texttt{audit\_\allowbreak width8\_\allowbreak block.py} checks both source hashes
+and \texttt{width8\_\allowbreak block\_\allowbreak certificate.json}.  Seven
+columns have $1{,}188$ right-exit events, while eight have zero.  This is again an
+exact local reachability computation and not a bounded-period search or an
+end-to-end Lean formalisation.
 
 One further assumption of the engines is worth isolating, since it is what makes the
 search exhaustive. The engines never test the heading directly; they test
@@ -1870,7 +2492,7 @@ has SHA-256
 
 Theorem~\ref{thm:width4} excludes every diagonal width-four highway using the
 completeness of the twelve-edge blank-column table (Lemma~\ref{lem:blankcolumn}),
-which is the one computer-assisted premise of Section~\ref{sec:transverse}. This
+which is the computer-assisted premise specific to Theorem~\ref{thm:width4}. This
 appendix records a logically independent arithmetic route that reaches the same
 conclusion for bounded drift without that premise, and along the way pins the exact
 odd-level structure of any hypothetical width-four highway. It rests only on the

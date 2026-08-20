@@ -1,0 +1,167 @@
+{
+  "schema": "langton-width6-six-column-v1",
+  "claim": "No diagonal finite-support periodic highway has transverse width six.",
+  "consequence": "Together with even transverse width and the width-two and width-four exclusions, every diagonal finite-support periodic highway has transverse width at least eight.",
+  "status": "computer-assisted",
+  "local_lemma": {
+    "columns": 6,
+    "transverse_lines": [0, 1, 2, 3, 4, 5, 6],
+    "initial_column_colours": "all white",
+    "retained_history": [
+      "all 42 in-block colour bits",
+      "once-visit status of the 12 in-block extremal cells",
+      "inward outer-boundary pose"
+    ],
+    "exterior_relaxation": "After every outer exit, forget all exterior history and permit every geometrically possible return through that same boundary.",
+    "left_boundary_entries": [2, 4, 6],
+    "right_boundary_entries": [0, 2, 4],
+    "reachable_boundary_states": 357,
+    "nondeterministic_return_transitions": 555,
+    "repeated_extremal_rejections": 172,
+    "confined_local_cycles": 0,
+    "maximum_cell_visits_between_outer_crossings": 58,
+    "exit_counts": {
+      "left:0": 38,
+      "left:2": 78,
+      "left:4": 69
+    },
+    "right_exit_terminals": 0
+  },
+  "positive_controls": {
+    "terminal_counts_by_columns": {
+      "1": 72,
+      "2": 1131,
+      "3": 1867,
+      "4": 102,
+      "5": 46,
+      "6": 0
+    },
+    "note": "The relaxed model remains passable through five columns, so the six-column zero is not caused by a generic inability to cross a blank strip."
+  },
+  "certified_rows": {
+    "1": {
+      "states": 192,
+      "transitions": 480,
+      "terminals": 72,
+      "rejected": 32,
+      "max_local_visits": 2,
+      "exits": {
+        "left:0": 26,
+        "left:2": 36,
+        "left:4": 26,
+        "right:2": 22,
+        "right:4": 28,
+        "right:6": 22
+      },
+      "local_loops": 0
+    },
+    "2": {
+      "states": 3453,
+      "transitions": 6951,
+      "terminals": 1131,
+      "rejected": 1136,
+      "max_local_visits": 24,
+      "exits": {
+        "left:0": 356,
+        "left:2": 465,
+        "left:4": 365,
+        "right:2": 396,
+        "right:4": 467,
+        "right:6": 268
+      },
+      "local_loops": 0
+    },
+    "3": {
+      "states": 5208,
+      "transitions": 7977,
+      "terminals": 1867,
+      "rejected": 2549,
+      "max_local_visits": 30,
+      "exits": {
+        "left:0": 286,
+        "left:2": 243,
+        "left:4": 263,
+        "right:2": 583,
+        "right:4": 740,
+        "right:6": 544
+      },
+      "local_loops": 0
+    },
+    "4": {
+      "states": 633,
+      "transitions": 900,
+      "terminals": 102,
+      "rejected": 333,
+      "max_local_visits": 40,
+      "exits": {
+        "left:0": 40,
+        "left:2": 86,
+        "left:4": 72,
+        "right:2": 18,
+        "right:4": 46,
+        "right:6": 38
+      },
+      "local_loops": 0
+    },
+    "5": {
+      "states": 555,
+      "transitions": 819,
+      "terminals": 46,
+      "rejected": 282,
+      "max_local_visits": 58,
+      "exits": {
+        "left:0": 58,
+        "left:2": 88,
+        "left:4": 81,
+        "right:2": 23,
+        "right:6": 23
+      },
+      "local_loops": 0
+    },
+    "6": {
+      "states": 357,
+      "transitions": 555,
+      "terminals": 0,
+      "rejected": 172,
+      "max_local_visits": 58,
+      "exits": {
+        "left:0": 38,
+        "left:2": 78,
+        "left:4": 69
+      },
+      "local_loops": 0
+    }
+  },
+  "independent_enumerators": [
+    {
+      "path": "code/python/width6_block_exclusion.py",
+      "representation": "integer colour and extremal-visit bitsets; numeric headings; boundary-compressed breadth-first exploration",
+      "sha256": "3f1c92c831e45bcc0e60a282e4652bf72a07da22a1dc7ef711de2172a78c24af"
+    },
+    {
+      "path": "code/python/verify_width6_block_indep.py",
+      "representation": "frozensets of cells; compass-letter headings; separately written depth-first exploration; imports no project dynamics or primary classifier",
+      "sha256": "7121555c44eb96eda955002136b8cda35ea8f9d2f979da3416f7e62fb422c65f"
+    }
+  ],
+  "cross_audit": {
+    "path": "code/python/audit_width6_block.py",
+    "sha256": "68aba194450ba05872fe37bbd20c260916c5718dc805e15b09be76d11a4c1908",
+    "command": "python code/python/audit_width6_block.py",
+    "all_checks_passed": true
+  },
+  "formalization_boundary": {
+    "computer_checked": "Exhaustive reachability in the relaxed six-column local state space, reproduced by two separately structured enumerators.",
+    "proved_on_paper": "Normalization, selection of six untouched far-ahead columns, finite crossing of fixed cuts, first-left-entry/final-right-exit reduction, and use of extremal-line rigidity.",
+    "not_formalized_in_lean": [
+      "completeness of either six-column reachability enumerator",
+      "the global reduction from a periodic highway to a relaxed block transcript"
+    ]
+  },
+  "scope_exclusions": [
+    "This does not prove universal entrance from every finite seed.",
+    "This does not classify width-eight or wider highways.",
+    "This does not address non-diagonal periodic translators.",
+    "This does not prove growth at least twelve or uniqueness of the standard period-104 highway."
+  ]
+}

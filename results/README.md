@@ -107,6 +107,27 @@ Explicitly partial fixed-drift search for `m=10`. Completed zero-hit rows run th
 macro period 66. Rows 68 and 70 were stopped unfinished and are not results; this
 file does not extend the fixed-drift exhaustive theorem beyond `m <= 9`.
 
+### `width6_block_certificate.json`
+Machine-readable certificate for the computer-assisted all-period exclusion of
+diagonal transverse width six. It records the flag-free relaxed six-column state
+graph, both separately written implementation hashes, exact state/transition/rejection
+and exit counts, the five-column positive control, and the formalization boundary.
+The six-column graph has 357 reachable boundary states, 555 return transitions, 172
+repeated-extremal rejections, zero local loops, and zero right-exit terminals. This is
+an exact finite reachability result, not a bounded-period search; completeness of the
+enumeration is not formalized in Lean.
+
+### `width8_block_certificate.json`
+Machine-readable certificate for the computer-assisted all-period exclusion of
+diagonal transverse width eight. The flag-free relaxed model stores 72 in-block
+colour bits, 16 in-block extremal once-entry bits, and the inward pose, while
+allowing arbitrary geometrically possible exterior returns. At eight columns it has
+20,320 reachable boundary states, 42,004 return transitions, 9,819
+repeated-extremal rejections, zero local loops, and zero right-exit terminals. Seven
+columns have 1,188 terminals as a positive control. Two separately written exact
+enumerators reproduce certified rows 6–8; the audit checks their hashes and every
+certificate headline. This is not formalized in Lean.
+
 ### `artifact_hashes.json`
 SHA-256 of every tracked file and every non-ignored untracked release file in the
 working snapshot, excluding the manifest itself. Regenerate it only after all source,

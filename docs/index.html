@@ -39,15 +39,15 @@
 <div class="status">
 <strong>Status.</strong> The highway conjecture is <strong>open</strong>. This project
 does not prove or disprove it; it establishes necessary conditions on any
-finite-support periodic highway, excludes diagonal transverse widths two and four
+finite-support periodic highway, excludes diagonal transverse widths two, four, six, and eight
 at every period, and excludes short-period ones exhaustively.
 </div>
 
-<h2>Read the papers</h2>
+<h2>Read the paper</h2>
 <div class="cards">
 <a class="card" href="paper.pdf">
   <div class="t">📄 Paper (PDF) &rarr;</div>
-  <div class="d">The current main paper, 24 pages, with proofs and explicit computer-assisted boundaries. Compiled from <code>paper/main.tex</code>.</div>
+  <div class="d">The current main paper, 31 pages, with proofs and explicit computer-assisted boundaries. Compiled from <code>paper/main.tex</code>.</div>
 </a>
 <a class="card" href="paper.html">
   <div class="t">Accessible paper summary &rarr;</div>
@@ -72,11 +72,20 @@ highway must satisfy strong constraints: it cannot be a zero-growth glider (the
 <strong>even-winding theorem</strong>), so it always grows a wake of net size a positive
 multiple of four; its checker-signed wake bases obey an exact <strong>mod-four residue
 identity</strong>, giving the bound <em>g</em> &ge; 2&nbsp;max(|a|,|b|) between
-growth and drift; the dynamics is exactly conjugate to <strong>edge-toggling on a Tait
+growth and drift; one- and two-lane lifted-rank permutation identities analytically
+exclude growth four with axis or even-diagonal drift at every period; exact
+<strong>line-parity identities</strong> constrain every transverse level and longitudinal
+cross-section and, together with extremal-line rigidity, force a primitive-diagonal growth-four candidate to have a 3&ndash;1
+wake split and period <em>N</em>&nbsp;&equiv;&nbsp;6 (mod&nbsp;8); the dynamics is exactly conjugate to <strong>edge-toggling on a Tait
 graph</strong> with a cycle-rank surgery law. For diagonal drift, extremal-line
-rigidity gives permanent guard rails; transverse widths two and four are impossible
-at every period. The width-four theorem uses a 12-edge blank-column graph certified
-by two independent exact enumerators, with its rank consequence checked in Lean.
+rigidity gives permanent guard rails; transverse widths two, four, six, and eight are impossible
+at every period, so diagonal highway width is at least ten. The width-four theorem
+uses a 12-edge blank-column graph certified by two independent exact enumerators,
+with its rank consequence checked in Lean. The width-six and width-eight theorems use
+separate pairs of exact enumerators to certify that relaxed models allowing arbitrary
+exterior returns still cannot cross, respectively, six and eight consecutive untouched
+columns under the extremal once-visit constraint; these enumerations are not formalized
+in Lean.
 Finally, an exhaustive residue-theorem-free,
 rank-audited computation shows there is <strong>no finite-support periodic highway of
 nonzero drift and period &le; 48</strong>. Selected algebraic kernels are machine-checked
@@ -97,7 +106,9 @@ in Lean&nbsp;4; the complete geometric theorems are not formalized end to end.</
 contain the ant and every cell or Tait-boundary component capable of influencing the
 future; everything outside it must be permanently inert.</li>
 <li>A <strong>single-tour chronology theorem</strong> classifying positive-growth periodic
-traces for unbounded period, including widths six and eight and non-diagonal drift.</li>
+traces for unbounded period, including the remaining primitive-diagonal growth-four
+case, all growth-eight cases, classification at width ten, and non-diagonal drift.
+In particular, the bound <em>g</em>&nbsp;&ge;&nbsp;12 is not yet proved.</li>
 </ul>
 <p>These, and not the arithmetic constraints proved here, are what a full solution of the
 conjecture must still supply.</p>

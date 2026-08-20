@@ -1,0 +1,1413 @@
+<title>Parity Laws for Langton's Ant</title>
+<style>
+
+/* start css.sty */
+.cmr-17x-x-120{font-size:170%;}
+.cmr-12x-x-120{font-size:120%;}
+.cmr-10x-x-109{font-size:90%;}
+.cmbx-10x-x-109{font-size:90%; font-weight: bold;}
+.cmbx-10x-x-109{ font-weight: bold;}
+.cmr-8{font-size:66%;}
+.cmmi-10x-x-109{font-size:90%;font-style: italic;}
+.cmmi-8{font-size:66%;font-style: italic;}
+.cmmi-6{font-size:50%;font-style: italic;}
+.cmsy-10x-x-109{font-size:90%;}
+.cmsy-8{font-size:66%;}
+.cmsy-6{font-size:50%;}
+.msbm-10x-x-109{font-size:90%;}
+.cmti-10x-x-109{font-size:90%; font-style: italic;}
+.cmtt-12{font-family: monospace,monospace;}
+.cmmi-12{font-style: italic;}
+.cmbx-12{ font-weight: bold;}
+.cmbx-12{ font-weight: bold;}
+.cmti-12{ font-style: italic;}
+p{margin-top:0;margin-bottom:0}
+p.indent{text-indent:0;}
+p + p{margin-top:1em;}
+p + div, p + pre {margin-top:1em;}
+div + p, pre + p {margin-top:1em;}
+a { overflow-wrap: break-word; word-wrap: break-word; word-break: break-word; hyphens: auto; }
+@media print {div.crosslinks {visibility:hidden;}}
+table.tabular{border-collapse: collapse; border-spacing: 0;}
+a img { border-top: 0; border-left: 0; border-right: 0; }
+center { margin-top:1em; margin-bottom:1em; }
+td center { margin-top:0em; margin-bottom:0em; }
+.Canvas { position:relative; }
+img.math{vertical-align:middle;}
+div.par-math-display, div.math-display{text-align:center;}
+body{ margin:1em auto; max-width:80ch; padding:0 .62em; }
+h1,h2,h3,h4,h5 { line-height:1.2; }
+@media print{ body{ max-width:none } }
+.partHead, .likepartHead { font-size: 2em; }
+.chapterHead, .likechapterHead { font-size: 1.7411em; }
+.sectionHead, .likesectionHead { font-size: 1.5157em; }
+.subsectionHead, .likesubsectionHead { font-size: 1.3195em; }
+.subsubsectionHead, .likesubsubsectionHead { font-size: 1.1487em; }
+ @media (prefers-color-scheme: dark) { img[src^="sts_report"]{filter: invert(1); } }
+li p.indent { text-indent: 0em }
+li p:first-child{ margin-top:0em; }
+li p:last-child, li div:last-child { margin-bottom:0.5em; }
+li p:first-child{ margin-bottom:0; }
+li p~ul:last-child, li p~ol:last-child{ margin-bottom:0.5em; }
+.enumerate1 {list-style-type:decimal;}
+.enumerate2 {list-style-type:lower-alpha;}
+.enumerate3 {list-style-type:lower-roman;}
+.enumerate4 {list-style-type:upper-alpha;}
+div.newtheorem { margin-bottom: 2em; margin-top: 2em;}
+div.newtheorem .head{font-weight: bold;}
+.obeylines-h,.obeylines-v {white-space: nowrap; }
+div.obeylines-v p { margin-top:0; margin-bottom:0; }
+.overline{ text-decoration:overline; }
+.overline img{ border-top: 1px solid black; }
+td.displaylines {text-align:center; white-space:nowrap;}
+.centerline {text-align:center;}
+.rightline {text-align:right;}
+pre.verbatim {font-family: monospace,monospace; text-align:left; clear:both; }
+.fbox {padding-left:3.0pt; padding-right:3.0pt; text-indent:0pt; border:solid black 0.4pt; }
+div.fbox {display:table}
+div.center div.fbox {text-align:center; clear:both; padding-left:3.0pt; padding-right:3.0pt; text-indent:0pt; border:solid black 0.4pt; }
+div.minipage{width:100%;}
+div.center, div.center div.center {text-align: center; margin-left:1em; margin-right:1em;}
+div.center div {text-align: left;}
+div.flushright, div.flushright div.flushright {text-align: right;}
+div.flushright div {text-align: left;}
+div.flushleft {text-align: left;}
+.underline{ text-decoration:underline; }
+.underline img{ border-bottom: 1px solid black; margin-bottom:1pt; }
+.framebox-c, .framebox-l, .framebox-r { padding-left:3.0pt; padding-right:3.0pt; text-indent:0pt; border:solid black 0.4pt; }
+.framebox-c {text-align:center;}
+.framebox-l {text-align:left;}
+.framebox-r {text-align:right;}
+span.thank-mark{ vertical-align: super }
+span.footnote-mark sup.textsuperscript, span.footnote-mark a sup.textsuperscript{ font-size:80%; }
+div.tabular, div.center div.tabular {text-align: center; margin-top:0.5em; margin-bottom:0.5em; }
+table.tabular td p{margin-top:0em;}
+table.tabular {margin-left: auto; margin-right: auto;}
+td p:first-child{ margin-top:0em; }
+td p:last-child{ margin-bottom:0em; }
+div.td00{ margin-left:0pt; margin-right:0pt; }
+div.td01{ margin-left:0pt; margin-right:5pt; }
+div.td10{ margin-left:5pt; margin-right:0pt; }
+div.td11{ margin-left:5pt; margin-right:5pt; }
+table[rules] {border-left:solid black 0.4pt; border-right:solid black 0.4pt; }
+td.td00{ padding-left:0pt; padding-right:0pt; }
+td.td01{ padding-left:0pt; padding-right:5pt; }
+td.td10{ padding-left:5pt; padding-right:0pt; }
+td.td11{ padding-left:5pt; padding-right:5pt; }
+table[rules] {border-left:solid black 0.4pt; border-right:solid black 0.4pt; }
+.hline hr, .cline hr{ height : 0px; margin:0px; }
+.hline td, .cline td{ padding: 0; }
+.hline hr, .cline hr{border:none;border-top:1px solid black;}
+.hline {border-top: 1px solid black;}
+.hline + .vspace:last-child{display:none;}
+.hline:first-child{border-bottom:1px solid black;border-top:none;}
+.tabbing-right {text-align:right;}
+div.float, div.figure {margin-left: auto; margin-right: auto;}
+div.float img {text-align:center;}
+div.figure img {text-align:center;}
+.marginpar,.reversemarginpar {width:20%; float:right; text-align:left; margin-left:auto; margin-top:0.5em; font-size:85%; text-decoration:underline;}
+.marginpar p,.reversemarginpar p{margin-top:0.4em; margin-bottom:0.4em;}
+.reversemarginpar{float:left;}
+table.equation {width:100%;}
+.equation td{text-align:center; }
+td.equation { margin-top:1em; margin-bottom:1em; }
+td.equation-label { width:5%; text-align:center; }
+td.eqnarray4 { width:5%; white-space: normal; }
+td.eqnarray2 { width:5%; }
+table.eqnarray-star, table.eqnarray {width:100%;}
+div.eqnarray{text-align:center;}
+div.array {text-align:center;}
+div.pmatrix {text-align:center;}
+table.pmatrix {width:100%;}
+span.pmatrix img{vertical-align:middle;}
+div.pmatrix {text-align:center;}
+table.pmatrix {width:100%;}
+span.bar-css {text-decoration:overline;}
+img.cdots{vertical-align:middle;}
+.partToc a, .partToc, .likepartToc a, .likepartToc {line-height: 200%; font-weight:bold; font-size:110%;}
+.index-item, .index-subitem, .index-subsubitem {display:block}
+div.caption {text-indent:-2em; margin-left:3em; margin-right:1em; text-align:left;}
+div.caption span.id{font-weight: bold; white-space: nowrap; }
+h1.partHead{text-align: center}
+p.bibitem { text-indent: -2em; margin-left: 2em; margin-top:0.6em; margin-bottom:0.6em; }
+p.bibitem-p { text-indent: 0em; margin-left: 2em; margin-top:0.6em; margin-bottom:0.6em; }
+.subsubsectionHead, .likesubsubsectionHead { font-size: 1em; }
+.paragraphHead, .likeparagraphHead { margin-top:2em; font-weight: bold;}
+.subparagraphHead, .likesubparagraphHead { font-weight: bold;}
+.verse{white-space:nowrap; margin-left:2em}
+div.maketitle {text-align:center;}
+h2.titleHead{text-align:center;}
+div.maketitle{ margin-bottom: 2em; }
+div.author, div.date {text-align:center;}
+div.thanks{text-align:left; margin-left:10%; font-size:85%; font-style:italic; }
+div.author{white-space: nowrap;}
+div.abstract p {margin-left:5%; margin-right:5%;}
+div.abstract {width:100%;}
+.abstracttitle{text-align:center;margin-bottom:1em;}
+.subsectionToc, .likesubsectionToc {margin-left:1em;}
+.subsubsectionToc, .likesubsubsectionToc {margin-left:2em;}
+.paragraphToc, .likeparagraphToc {margin-left:3em;}
+.subparagraphToc, .likesubparagraphToc {margin-left:4em;}
+figure.float, div.figure {margin-left: auto; margin-right: auto;}
+figure.figure {text-align:center;}
+figcaption.caption {text-indent:-2em; margin-left:3em; margin-right:1em; text-align:center;}
+figcaption.caption span.id{font-weight: bold; white-space: nowrap; }
+p + figcaption, img + figcaption{margin-top: 1em;}
+.abstract{margin:1em;}
+.equation td{text-align:center; }
+.equation-star td{text-align:center; }
+table.equation-star { width:100%; }
+table.equation { width:100%; }
+table.align, table.alignat, table.xalignat, table.xxalignat, table.flalign {width:95%; margin-left:5%; white-space: nowrap;}
+table.align-star, table.alignat-star, table.xalignat-star, table.flalign-star {margin-left:auto; margin-right:auto; white-space: nowrap;}
+td.align-label { width:5%; text-align:center; }
+td.align-odd { text-align:right; padding-right:0.3em;}
+td.align-even { text-align:left; padding-right:0.6em;}
+table.multline, table.multline-star {width:100%;}
+td.gather {text-align:center; }
+table.gather {width:100%;}
+div.gather-star {text-align:center;}
+dl.enumerate-enumitem{display:grid; grid-template-columns: 3ch 1fr; align-items: top; row-gap:1ch;}
+tr#TBL-2-1- {border-top:0.13159em solid #000;}
+tr#TBL-2-1- {border-bottom:0.08224em solid #000}
+tr#TBL-2-12- {border-bottom:0.08224em solid #000}
+tr#TBL-2-13- {border-bottom:0.13159em solid #000}
+tr#TBL-3-1- {border-top:0.13159em solid #000;}
+tr#TBL-3-1- {border-bottom:0.08224em solid #000}
+tr#TBL-3-5- {border-bottom:0.13159em solid #000}
+/* end css.sty */
+
+
+
+:root{--bg:#fdfcfa;--fg:#1a1a1a;--mut:#5a5a5a;--rule:#d8d4cc;--accent:#7a3b12;}
+:root:not([data-theme=light]){}
+@media (prefers-color-scheme: dark){:root:not([data-theme=light]){--bg:#16161a;--fg:#e8e6e1;--mut:#a5a19a;--rule:#33323a;--accent:#d99a5b;}}
+:root[data-theme=dark]{--bg:#16161a;--fg:#e8e6e1;--mut:#a5a19a;--rule:#33323a;--accent:#d99a5b;}
+body{background:var(--bg);color:var(--fg);font-family:Charter,Georgia,"Times New Roman",serif;
+ line-height:1.62;max-width:44rem;margin:0 auto;padding:3rem 1.4rem 6rem;font-size:1.02rem;}
+h1,h2,h3{font-weight:600;line-height:1.25;letter-spacing:-0.01em;}
+h1{font-size:1.85rem;margin:0 0 .3rem;}
+h2{font-size:1.3rem;margin:2.6rem 0 .8rem;padding-bottom:.3rem;border-bottom:1px solid var(--rule);}
+h3{font-size:1.08rem;margin:1.8rem 0 .5rem;color:var(--mut);}
+a{color:var(--accent);}
+img{max-width:100%;vertical-align:middle;}
+@media (prefers-color-scheme: dark){:root:not([data-theme=light]) img{filter:invert(1) hue-rotate(180deg);}}
+:root[data-theme=dark] img{filter:invert(1) hue-rotate(180deg);}
+table{border-collapse:collapse;margin:1.2rem 0;font-size:.93rem;}
+td,th{padding:.28rem .7rem;border:0;}
+.longtable,.tabular{overflow-x:auto;display:block;}
+div.abstract{font-size:.96rem;color:var(--mut);border-left:2px solid var(--rule);padding-left:1.1rem;margin:1.6rem 0 2.4rem;}
+.theorem,.lemma,.corollary,.proposition,.definition,.remark{margin:1.1rem 0;}
+
+</style>
+
+   <div class='maketitle'>
+
+
+
+
+
+<h2 class='titleHead'>Parity Laws for the Periodic Highways of Langton’s Ant</h2>
+<div class='author'><span class='cmr-12x-x-120'>Atharva Jillhewar</span></div><br />
+<div class='date'></div>
+   </div>
+   <section class='abstract' role='doc-abstract'>
+<h3 class='abstracttitle'>
+<span class='cmbx-10x-x-109'>Abstract</span>
+</h3>
+      <!-- l. 36 --><p class='noindent'><span class='cmr-10x-x-109'>Langton’s ant is a two-state cellular automaton on </span><span class='msbm-10x-x-109'>ℤ</span><sup><span class='cmr-8'>2</span></sup>  <span class='cmr-10x-x-109'>whose long-run behaviour is
+      not understood. Started on the empty plane it wanders for 9977 steps and then locks
+      into a period-104 pattern, the </span><span class='cmti-10x-x-109'>highway</span><span class='cmr-10x-x-109'>, which repeats forever while drifting diagonally.
+      Whether  every  finite  starting  configuration  eventually  builds  such  a  highway  has
+      been open since 1986, and even the weaker question of which periodic patterns are
+      arithmetically possible is unsettled.</span>
+      </p><!-- l. 43 --><p class='indent'>   <span class='cmr-10x-x-109'>Since the conjecture itself is out of reach, I study what a periodic counterexample
+      would have to look like, and report a programme of necessary conditions on one. The
+      earlier conditions are of three kinds. Incidence conditions, which see only how often
+      each square is visited, yield the even-winding theorem and so force the growth —
+      the number of black squares gained per period — to be a positive multiple of four.
+      Arithmetic conditions, tracking where the permanent black squares sit modulo the
+      drift, yield a signed mod-four residue identity and the density bound </span><span class='cmmi-10x-x-109'>g </span><span class='cmsy-10x-x-109'>≥ </span><span class='cmr-10x-x-109'>2max(</span><span class='cmsy-10x-x-109'>|</span><span class='cmmi-10x-x-109'>a</span><span class='cmsy-10x-x-109'>|</span><span class='cmmi-10x-x-109'>,</span><span class='cmsy-10x-x-109'>|</span><span class='cmmi-10x-x-109'>b</span><span class='cmsy-10x-x-109'>|</span><span class='cmr-10x-x-109'>),
+      which confines the drift once the growth is fixed. Chronological conditions, which use
+      the order in which a square is visited, are the strongest: they exclude growth four for
+      axis and for even-diagonal drift at every period, force the transverse width to be even
+      and at least ten, and rule out every period up to 48.</span>
+      </p><!-- l. 56 --><p class='indent'>   <span class='cmr-10x-x-109'>The new contribution is a pair of parity laws that every finite-support periodic
+      highway with diagonal drift must obey. The first says that at each line transverse to
+      the drift, the number of turns of one handedness made in a single period is even, with
+      the handedness determined by whether the ant arrives at that line horizontally or
+      vertically. The second is the corresponding statement along the drift direction, where
+      the count is odd rather than even. Both follow from a single observation: for a diagonal
+      drift there are exactly four linear coordinates that change by </span><span class='cmsy-10x-x-109'>±</span><span class='cmr-10x-x-109'>1 at every step, each
+      turns the trajectory into a signed walk on </span><span class='msbm-10x-x-109'>ℤ</span><span class='cmr-10x-x-109'>, and the turns of one handedness are
+      exactly the reversals of that walk.</span>
+
+
+      </p><!-- l. 66 --><p class='indent'>   <span class='cmr-10x-x-109'>The laws have concrete consequences. They rederive the multiple-of-four growth
+      theorem from the order in which squares are visited rather than from a homological
+      argument.  They  force  the  multiplicity  of  every  transverse  line  to  be  congruent  to
+      </span><span class='cmsy-10x-x-109'>±</span><span class='cmmi-10x-x-109'>ω </span><span class='cmr-10x-x-109'>(mod 4), where </span><span class='cmmi-10x-x-109'>ω </span><span class='cmr-10x-x-109'>counts the permanent black squares on that line; in particular
+      every line that ends up entirely white is visited a multiple of four times. For the one
+      drift geometry where growth four is still not excluded they pin the arithmetic of the
+      wake without any appeal to the residue identity previously needed for it, and they
+      pin the entire arrival pattern of the line adjacent to each boundary of the strip. An
+      exact search over the chronological data the laws leave free reproduces three known
+      computer-assisted exclusions by an unrelated route, which is what makes it worth
+      trusting, and rules out transverse width ten under a bound on the crossing numbers
+      — a case no previous argument reaches, though the bound is a real restriction and I
+      say so.</span>
+      </p><!-- l. 80 --><p class='indent'>   <span class='cmr-10x-x-109'>I am explicit about what is not proved. The growth of a periodic highway is still
+      only known to be at least four, not at least twelve, and the highway conjecture itself
+      remains open.</span>
+</p>
+</section>
+   <h3 class='sectionHead' id='the-problem'><span class='titlemark'>1   </span> <a id='x1-10001'></a>The problem</h3>
+<!-- l. 87 --><p class='noindent'>An ant walks on the squares of <span class='msbm-10x-x-120'>ℤ</span><sup><span class='cmr-8'>2</span></sup>. Each square is white or black. At each step the ant looks at the
+square it occupies: if the square is white it turns a quarter turn right, blackens the square, and
+steps forward one square; if the square is black it turns a quarter turn left, whitens the square, and
+steps forward. Nothing else happens. The rule is due to Langton <span class='cite'>[<a href='#XLangton1986'>1</a>]</span>, and it is about
+as simple as a rule on a lattice can be while still being irreversible in appearance and
+chiral.
+</p><!-- l. 95 --><p class='indent'>   Run it on the all-white plane. For roughly the first five hundred steps the trajectory is
+symmetric and dull. Then it becomes disordered, and stays disordered for a long time. At step
+9977 something abrupt happens: the ant enters a cycle of 104 steps which, when it
+finishes, has translated the ant and the relevant part of the pattern by (2<span class='cmmi-12'>,</span><span class='cmsy-10x-x-120'>−</span>2). The
+cycle then repeats, and repeats, forever. The ant lays down a diagonal corridor of black
+squares, two squares wide, and travels along it. This object is called the highway, and it
+is the only long-run behaviour anyone has ever observed for this rule from any finite
+start.
+</p>
+   <div class='newtheorem'>
+<!-- l. 104 --><p class='noindent'><span class='head'>
+<a id='x1-1001r1'></a>
+<span class='cmbx-12'>Definition 1.1 </span>(Highway conjecture)<span class='cmbx-12'>.</span>  </span>For every finite set of initially black squares, the ant’s
+future path and turn sequence eventually agree with a translated, quarter-turn-rotated,
+phase-shifted copy of the period-104 highway.
+
+
+</p>
+   </div>
+<!-- l. 108 --><p class='indent'>
+</p><!-- l. 110 --><p class='indent'>   Stationary debris left behind, away from the future path, is permitted; equality
+of the whole colouring is not claimed. The conjecture has resisted proof since 1986.
+What is known is thin. Bunimovich and Troubetzkoy <span class='cite'>[<a href='#XBunimovichTroubetzkoy1992'>2</a>]</span> proved that the trajectory is
+unbounded, so the ant cannot be trapped in a finite region. Gale, Propp, Sutner and
+Troubetzkoy <span class='cite'>[<a href='#XGaleProppSutnerTroubetzkoy1995'>3</a>]</span> recorded the elementary invariants: the parity of <span class='cmmi-12'>x </span>+ <span class='cmmi-12'>y </span>alternates at every
+step, so the ant’s heading axis alternates between horizontal and vertical, and each
+square’s turn sequence alternates between right and left. Beyond that the record is mostly
+experimental.
+</p><!-- l. 120 --><p class='indent'>   Since proving the conjecture outright is out of reach, one can ask what a counterexample would
+have to look like. A counterexample that is periodic — a pattern that reproduces itself translated,
+but is not the standard highway — is the case one can attack arithmetically, because periodicity
+turns the dynamics into a finite combinatorial object. That is the programme this report
+contributes to.
+</p><!-- l. 126 --><p class='noindent'>
+</p>
+   <h4 class='subsectionHead' id='the-programme-and-how-this-report-is-organised'><span class='titlemark'>1.1   </span> <a id='x1-20001.1'></a>The programme, and how this report is organised</h4>
+<!-- l. 128 --><p class='noindent'>Let <span class='cmmi-12'>g </span>denote the number of black squares a periodic highway gains per period; the standard
+highway has <span class='cmmi-12'>g </span>= 12. The strategy is to accumulate necessary conditions on a hypothetical periodic
+highway until the surviving possibilities can be enumerated. Three families of condition have
+proved useful, and they enter in increasing order of how much dynamical information they
+consume.
+</p><!-- l. 134 --><p class='indent'>   <span class='cmti-12'>Incidence conditions </span>(Section <a href='#incidence-obstructions-and-the-evenwinding-theorem'>5<!-- tex4ht:ref: sec:evenwinding  --></a>) look only at which squares are visited how often. They give
+the even-winding theorem, hence <span class='cmmi-12'>g </span><span class='cmsy-10x-x-120'>∈ </span>4<span class='msbm-10x-x-120'>ℤ</span><sub><span class='cmmi-8'>&gt;</span><span class='cmr-8'>0</span></sub>. <span class='cmti-12'>Arithmetic conditions </span>(Section <a href='#the-signed-modfour-wakeresidue-theorem'>6<!-- tex4ht:ref: sec:residue  --></a>) track where the
+permanent black squares sit modulo the drift; they give the signed mod-four residue identity and
+the density bound <span class='cmmi-12'>g </span><span class='cmsy-10x-x-120'>≥ </span>2 max(<span class='cmsy-10x-x-120'>|</span><span class='cmmi-12'>a</span><span class='cmsy-10x-x-120'>|</span><span class='cmmi-12'>,</span><span class='cmsy-10x-x-120'>|</span><span class='cmmi-12'>b</span><span class='cmsy-10x-x-120'>|</span>), which confines the drift once the growth is fixed.
+<span class='cmti-12'>Chronological conditions </span>use the order in which a square is visited. These are the strongest, and
+they give the all-period exclusions of growth four for axis and even-diagonal drift (Section <a href='#allperiod-exclusions-at-growth-four'>7<!-- tex4ht:ref: sec:g4  --></a>),
+extremal-line rigidity and the width theorems (Section <a href='#transverse-rigidity-and-the-width-theorems'>8<!-- tex4ht:ref: sec:width  --></a>), and the exhaustive exclusion of periods
+up to 48 (Section <a href='#exhaustive-exclusion-of-short-periods'>9<!-- tex4ht:ref: sec:period48  --></a>).
+</p><!-- l. 146 --><p class='indent'>   That is the state of the programme before this report: <span class='cmmi-12'>g </span><span class='cmsy-10x-x-120'>≥ </span>4; at growth four only
+primitive-diagonal drift survives; transverse width is even and at least ten; period is at least 50.
+The natural target <span class='cmmi-12'>g </span><span class='cmsy-10x-x-120'>≥ </span>12 is not reached, and the remaining gap is described precisely in
+Section <a href='#what-is-not-proved'>16<!-- tex4ht:ref: sec:open  --></a>.
+</p><!-- l. 151 --><p class='indent'>   Sections <a href='#three-inputs'>10<!-- tex4ht:ref: sec:inputs  --></a>–<a href='#an-exact-search-over-the-remaining-data'>15<!-- tex4ht:ref: sec:search  --></a> are this report’s new contribution. Section <a href='#three-inputs'>10<!-- tex4ht:ref: sec:inputs  --></a> isolates the three ingredients;
+Section <a href='#the-parity-laws'>11<!-- tex4ht:ref: sec:main  --></a> proves two parity laws, Theorems <a href='#x1-21001r1'>11.1<!-- tex4ht:ref: thm:t1  --></a> and <a href='#x1-21003r3'>11.3<!-- tex4ht:ref: thm:t2  --></a>, holding at every period for diagonal
+drift. Section <a href='#consequences'>12<!-- tex4ht:ref: sec:cons  --></a> draws out the consequences, the sharpest being Corollary <a href='#x1-21002r2'>11.2<!-- tex4ht:ref: cor:mod4  --></a>: the multiplicity of
+a transverse line is determined modulo four by the number of permanent black squares on it. It
+also rederives <span class='cmmi-12'>g </span><span class='cmsy-10x-x-120'>∈ </span>4<span class='msbm-10x-x-120'>ℤ</span><sub><span class='cmmi-8'>&gt;</span><span class='cmr-8'>0</span></sub> from chronology instead of homology, and removes the appeal to the
+residue identity in the one growth-four geometry still open. Section <a href='#rigidity-one-line-inside-the-boundary'>13<!-- tex4ht:ref: sec:rigid  --></a> extends extremal-line
+
+
+rigidity one line inward. Section <a href='#the-standard-highway-checked-line-by-line'>14<!-- tex4ht:ref: sec:example  --></a> checks every claim against the standard highway line
+by line, and Section <a href='#an-exact-search-over-the-remaining-data'>15<!-- tex4ht:ref: sec:search  --></a> reports an exact search over the data the parity laws leave
+free.
+</p><!-- l. 164 --><p class='indent'>   The earlier results are stated with proofs or proof sketches according to length; where a proof is
+only sketched, or where the argument is computer-assisted, the full development is in the preprint
+<span class='cite'>[<a href='#XJillhewar2026'>4</a>]</span> and I say so at that point. Sections <a href='#three-inputs'>10<!-- tex4ht:ref: sec:inputs  --></a> through <a href='#an-exact-search-over-the-remaining-data'>15<!-- tex4ht:ref: sec:search  --></a> are self-contained.
+</p><!-- l. 169 --><p class='noindent'>
+</p>
+   <h3 class='sectionHead' id='prior-art'><span class='titlemark'>2   </span> <a id='x1-30002'></a>Prior art</h3>
+<!-- l. 171 --><p class='noindent'>Langton introduced the ant in 1986 as a minimal model of emergent order <span class='cite'>[<a href='#XLangton1986'>1</a>]</span>. The one theorem
+known about it in general is that the trajectory is unbounded: the ant cannot stay forever inside a
+finite region <span class='cite'>[<a href='#XBunimovichTroubetzkoy1992'>2</a>]</span>. The proof is a counting argument on the boundary of the visited region and says
+nothing about what the ant does once it escapes.
+</p><!-- l. 177 --><p class='indent'>   Gale, Propp, Sutner and Troubetzkoy established the elementary structure this report uses
+throughout <span class='cite'>[<a href='#XGaleProppSutnerTroubetzkoy1995'>3</a>]</span>. Two facts matter. First, the checkerboard colouring is preserved: the parity of <span class='cmmi-12'>x </span>+ <span class='cmmi-12'>y</span>
+at the ant’s position alternates at every step, so a cell is always entered along the same axis, and
+cells split into <span class='cmti-12'>horizontal </span>and <span class='cmti-12'>vertical </span>according to that axis. Second, the turns at a fixed cell
+alternate: a cell is blackened by a right turn and whitened by a left turn, so consecutive visits to
+one cell read R<span class='cmmi-12'>, </span>L<span class='cmmi-12'>, </span>R<span class='cmmi-12'>, </span>L<span class='cmmi-12'>,…</span> once the cell’s initial colour is fixed. Both are used at every stage
+below.
+</p><!-- l. 187 --><p class='indent'>   Experimentally the highway is extraordinarily robust. Every finite starting configuration anyone
+has run eventually produces it, in one of the four rotations, and no second periodic pattern has
+ever been observed. That empirical fact is the content of the highway conjecture, and it is what
+makes the classification question sharp: it is not merely that some periodic pattern must appear,
+but that the one that appears is always the same one.
+</p><!-- l. 194 --><p class='indent'>   What is missing is any general mechanism forcing periodicity. The results in this report do
+not supply one. They constrain what a periodic pattern could look like if it existed,
+which is a different and more tractable question, and one where genuine progress is
+possible.
+</p><!-- l. 200 --><p class='noindent'>
+</p>
+   <h3 class='sectionHead' id='setup'><span class='titlemark'>3   </span> <a id='x1-40003'></a>Setup</h3>
+<!-- l. 202 --><p class='noindent'>Write the four headings as <span class='cmmi-12'>E </span>= (1<span class='cmmi-12'>, </span>0), <span class='cmmi-12'>S </span>= (0<span class='cmmi-12'>,</span><span class='cmsy-10x-x-120'>−</span>1), <span class='cmmi-12'>W </span>= (<span class='cmsy-10x-x-120'>−</span>1<span class='cmmi-12'>, </span>0), <span class='cmmi-12'>N </span>= (0<span class='cmmi-12'>, </span>1), so a right turn
+advances the heading index by one modulo four. Let <span class='cmmi-12'>p</span><sub><span class='cmmi-8'>i</span></sub> be the square the ant occupies at time <span class='cmmi-12'>i</span>
+and <span class='cmmi-12'>w</span><sub><span class='cmmi-8'>i</span></sub> <span class='cmsy-10x-x-120'>∈{</span>R<span class='cmmi-12'>, </span>L<span class='cmsy-10x-x-120'>} </span>the turn it makes there.
+</p>
+   <div class='newtheorem'>
+<!-- l. 206 --><p class='noindent'><span class='head'>
+<a id='x1-4001r1'></a>
+
+
+<span class='cmbx-12'>Definition 3.1 </span>(Periodic highway)<span class='cmbx-12'>.</span>  </span>A  <span class='cmti-12'>periodic  highway  </span>of  period  <span class='cmmi-12'>N  </span>and  drift  <span class='cmmi-12'>d≠</span>0  is  a
+bi-infinite trajectory with <span class='cmmi-12'>p</span><sub><span class='cmmi-8'>i</span><span class='cmr-8'>+</span><span class='cmmi-8'>N</span></sub> = <span class='cmmi-12'>p</span><sub><span class='cmmi-8'>i</span></sub> + <span class='cmmi-12'>d </span>and <span class='cmmi-12'>w</span><sub><span class='cmmi-8'>i</span><span class='cmr-8'>+</span><span class='cmmi-8'>N</span></sub> = <span class='cmmi-12'>w</span><sub><span class='cmmi-8'>i</span></sub> for all <span class='cmmi-12'>i</span>, arising as the eventual
+behaviour of the ant started from a finite set of black squares.
+</p>
+   </div>
+<!-- l. 210 --><p class='indent'>
+</p><!-- l. 212 --><p class='indent'>   The words “arising as the eventual behaviour of the ant started from a finite set of black
+squares” are load-bearing, and Section <a href='#classes-and-cells'>10.1<!-- tex4ht:ref: sec:hyp  --></a> shows exactly where.
+</p><!-- l. 215 --><p class='indent'>   Two elementary facts are used throughout <span class='cite'>[<a href='#XGaleProppSutnerTroubetzkoy1995'>3</a>]</span>. A quarter turn is taken at every step, so the
+heading axis alternates: consecutive horizontal moves are separated by exactly one vertical move,
+and consecutive vertical moves by exactly one horizontal move. And since <span class='cmmi-12'>x </span>+ <span class='cmmi-12'>y </span>changes parity at
+every step, whether the ant arrives at a square horizontally or vertically is determined by the
+parity of <span class='cmmi-12'>x </span>+ <span class='cmmi-12'>y </span>at that square. Call a square <span class='cmti-12'>horizontal </span>or <span class='cmti-12'>vertical </span>accordingly. Finally, growth is
+the excess of right turns over left turns,
+</p>
+   <table class='equation'><tr><td>
+   <div class='math-display'>
+<img alt='g =  #R  − #L,
+' class='math-display' src='sts_report0x.png' /><a id='x1-4002r1'></a></div>
+   </td><td class='equation-label'>(1)</td></tr></table>
+<!-- l. 225 --><p class='nopar'>because a right turn blackens a white square and a left turn whitens a black one. Heading reset
+forces #R <span class='cmsy-10x-x-120'>− </span>#L <span class='cmsy-10x-x-120'>≡ </span>0 (mod 4), so <span class='cmmi-12'>g </span>is a multiple of four before any further argument.
+</p><!-- l. 230 --><p class='noindent'>
+</p>
+   <h4 class='subsectionHead' id='the-transverse-frame'><span class='titlemark'>3.1   </span> <a id='x1-50003.1'></a>The transverse frame</h4>
+<!-- l. 232 --><p class='noindent'>Assume from now on that the drift is <span class='cmti-12'>diagonal</span>: <span class='cmmi-12'>d </span>= (<span class='cmmi-12'>a,b</span>) with <span class='cmsy-10x-x-120'>|</span><span class='cmmi-12'>a</span><span class='cmsy-10x-x-120'>| </span>= <span class='cmsy-10x-x-120'>|</span><span class='cmmi-12'>b</span><span class='cmsy-10x-x-120'>| </span>= <span class='cmmi-12'>m </span><span class='cmsy-10x-x-120'>≥ </span>1. A
+quarter-turn rotation sends (<span class='cmmi-12'>a,b</span>) to (<span class='cmsy-10x-x-120'>−</span><span class='cmmi-12'>b,a</span>) and commutes with the ant’s rule, and the four
+diagonal directions form a single rotation orbit, so we may and do normalise <span class='cmmi-12'>ab &lt; </span>0 and
+set
+</p>
+   <table class='equation'><tr><td>
+
+
+   <div class='math-display'>
+<img alt='t(x,y) = x + y,     u(x,y) = x − y.
+' class='math-display' src='sts_report1x.png' /><a id='x1-5001r2'></a></div>
+   </td><td class='equation-label'>(2)</td></tr></table>
+<!-- l. 238 --><p class='nopar'>Then t(<span class='cmmi-12'>d</span>) = 0, so t is constant on translation classes, and <span class='cmmi-12'>u</span>(<span class='cmmi-12'>d</span>) = 2<span class='cmmi-12'>m</span>. The point of diagonality is
+that <span class='cmti-12'>every </span>unit step changes both t and <span class='cmmi-12'>u </span>by exactly <span class='cmsy-10x-x-120'>±</span>1: east raises both, west lowers both, north
+raises t and lowers <span class='cmmi-12'>u</span>, south lowers t and raises <span class='cmmi-12'>u</span>. For an axis drift the transverse coordinate
+would be <span class='cmmi-12'>x </span>or <span class='cmmi-12'>y</span>, which two of the four moves leave fixed, and nothing below would
+work.
+</p><!-- l. 246 --><p class='indent'>   Reflections are not available: the ant’s rule is chiral, so a mirror image of a trajectory is a
+trajectory of the opposite-handed rule. Only the four rotations may be used, and the normalisation
+above uses only those.
+</p><!-- l. 250 --><p class='indent'>   Call t = <span class='cmmi-12'>c </span>a <span class='cmti-12'>level line</span>. All its squares share the parity of <span class='cmmi-12'>c</span>, so each level line is entirely
+horizontal or entirely vertical. Shift the level index once and for all so that
+</p>
+   <table class='equation'><tr><td>
+   <div class='math-display'>
+<img alt='horizontal level line ⇐ ⇒  t odd.
+' class='math-display' src='sts_report2x.png' /><a id='x1-5002r3'></a></div>
+   </td><td class='equation-label'>(3)</td></tr></table>
+<!-- l. 255 --><p class='nopar'>This is a relabelling of an index, not a change of frame, but it must be done consistently: several
+statements below name a parity, and reversing the shift exchanges them.
+</p><!-- l. 260 --><p class='indent'>   Let <span class='cmmi-12'>T </span>= max <sub><span class='cmmi-8'>i</span></sub> t(<span class='cmmi-12'>p</span><sub><span class='cmmi-8'>i</span></sub>) and <span class='cmmi-12'>T</span><span class='cmsy-10x-x-120'>′ </span>= min <sub><span class='cmmi-8'>i</span></sub> t(<span class='cmmi-12'>p</span><sub><span class='cmmi-8'>i</span></sub>), and call <span class='cmmi-12'>W </span>= <span class='cmmi-12'>T </span><span class='cmsy-10x-x-120'>−</span><span class='cmmi-12'>T</span><span class='cmsy-10x-x-120'>′ </span>the <span class='cmti-12'>transverse width</span>. For a level
+t = <span class='cmmi-12'>c </span>write <span class='cmmi-12'>m</span><sub><span class='cmmi-8'>c,r</span></sub> for the number of phases of one period in the translation class (<span class='cmmi-12'>c, x</span> mod <span class='cmmi-12'>m</span>), put
+<span class='cmmi-12'>m</span><sub><span class='cmmi-8'>c</span></sub> = <span class='cmex-10x-x-120'>∑</span>
+  <sub><span class='cmmi-8'>r</span></sub><span class='cmmi-12'>m</span><sub><span class='cmmi-8'>c,r</span></sub>, and let <span class='cmmi-12'>ω</span><sub><span class='cmmi-8'>c</span></sub> be the number of classes at level <span class='cmmi-12'>c </span>of odd multiplicity. Finally let
+<span class='cmmi-12'>f</span><sub><span class='cmmi-8'>c</span></sub> be the number of steps of one period crossing the cut between levels <span class='cmmi-12'>c </span>and <span class='cmmi-12'>c </span>+ 1
+upward.
+</p><!-- l. 267 --><p class='noindent'>
+</p>
+
+
+   <h3 class='sectionHead' id='a-decidable-criterion-for-periodic-realisability'><span class='titlemark'>4   </span> <a id='x1-60004'></a>A decidable criterion for periodic realisability</h3>
+<!-- l. 269 --><p class='noindent'>Before anything can be excluded, one needs to know which turn words are realisable at all. A word
+does not determine a trajectory by itself: the same sequence of turns is consistent with many
+colourings, and most sequences are consistent with none. The following criterion settles the
+question completely.
+</p><!-- l. 274 --><p class='indent'>   Given an infinite periodic word <span class='cmmi-12'>w</span><sup><span class='cmmi-8'>ω</span></sup>, replay it formally to obtain positions <span class='cmmi-12'>p</span><sub>
+<span class='cmmi-8'>i</span></sub> and headings.
+Group the phases by the cell they occupy, and within each such class list the turns in the
+order the ant actually visits that cell. Call the resulting word the <span class='cmti-12'>stabilised word </span>of the
+class.
+</p>
+   <div class='newtheorem'>
+<!-- l. 279 --><p class='noindent'><span class='head'>
+<a id='x1-6001r1'></a>
+<span class='cmbx-12'>Theorem 4.1 </span>(Realisability criterion)<span class='cmbx-12'>.</span>  </span> <span class='cmti-12'>The word </span><span class='cmmi-12'>w</span><sup><span class='cmmi-8'>ω</span></sup> <span class='cmti-12'>is the trace of Langton’s ant from some
+finite-support colouring if and only if, for every class, the stabilised word</span>
+      </p><dl class='enumerate-enumitem'><dt class='enumerate-enumitem'>
+  (i) </dt><dd class='enumerate-enumitem'><span class='cmti-12'>alternates strictly between </span>R <span class='cmti-12'>and </span>L<span class='cmti-12'>, and</span>
+      </dd><dt class='enumerate-enumitem'>
+ (ii) </dt><dd class='enumerate-enumitem'><span class='cmti-12'>begins with </span>R<span class='cmti-12'>.</span></dd></dl>
+<!-- l. 286 --><p class='noindent'><span class='cmti-12'>The colouring is then determined on the visited cells, and an explicit finite seed realises
+it.</span>
+</p>
+   </div>
+<!-- l. 288 --><p class='indent'>
+</p><!-- l. 290 --><p class='indent'>   Condition (i) is the alternation of Gale et al.; condition (ii) is the statement that every cell is
+white when the ant first reaches it, which is what finite support buys. The criterion is decidable
+because both conditions are checkable on a single period once the class structure is known. Every
+exclusion in this report is, at bottom, a proof that some class of words fails one of these two
+conditions.
+</p><!-- l. 296 --><p class='indent'>   Condition (ii) is the hypothesis that Section <a href='#three-inputs'>10<!-- tex4ht:ref: sec:inputs  --></a> will show is genuinely load-bearing, and it is
+worth being explicit now about why: without it the mod-four statements below are false, and
+Section <a href='#three-inputs'>10<!-- tex4ht:ref: sec:inputs  --></a> exhibits period-ten words that satisfy every other constraint and violate
+them.
+</p><!-- l. 301 --><p class='noindent'>
+</p>
+   <h3 class='sectionHead' id='incidence-obstructions-and-the-evenwinding-theorem'><span class='titlemark'>5   </span> <a id='x1-70005'></a>Incidence obstructions and the even-winding theorem</h3>
+<!-- l. 303 --><p class='noindent'>The first family of obstructions ignores chronology entirely and looks only at which cells are visited
+how often. Two tools organise it.
+
+
+</p><!-- l. 306 --><p class='noindent'>
+</p>
+   <h4 class='subsectionHead' id='the-tait-graph'><span class='titlemark'>5.1   </span> <a id='x1-80005.1'></a>The Tait graph</h4>
+<!-- l. 308 --><p class='noindent'>Encode a black configuration <span class='cmmi-12'>B </span>as a graph <span class='cmmi-12'>H</span><sub><span class='cmmi-8'>B</span></sub> on the black cells and translate the
+ant’s rule into a smoothing operation on the associated Tait graph. Each cell carries a
+Tait edge, and the two colours are the two smoothings of a directed crossing at that
+edge.
+</p>
+   <div class='newtheorem'>
+<!-- l. 313 --><p class='noindent'><span class='head'>
+<a id='x1-8001r1'></a>
+<span class='cmbx-12'>Theorem 5.1 </span>(Boundary-loop conjugacy)<span class='cmbx-12'>.</span>  </span>  <span class='cmti-12'>White  and  black  at  a  cell  are  the  two
+smoothings of the directed crossing at its Tait edge. Consequently the frozen routing loops are
+exactly the boundary components of a regular neighbourhood of </span><span class='cmmi-12'>H</span><sub><span class='cmmi-8'>B</span></sub><span class='cmti-12'>, and the ant’s dynamics
+is conjugate to a surgery on that neighbourhood.</span>
+</p>
+   </div>
+<!-- l. 318 --><p class='indent'>
+</p>
+   <div class='newtheorem'>
+<!-- l. 320 --><p class='noindent'><span class='head'>
+<a id='x1-8002r2'></a>
+<span class='cmbx-12'>Theorem 5.2 </span>(Cycle-rank surgery identity)<span class='cmbx-12'>.</span>  </span>  <span class='cmti-12'>A  regular  neighbourhood  of  </span><span class='cmmi-12'>H</span><sub><span class='cmmi-8'>B</span></sub>   <span class='cmti-12'>with  </span><span class='cmmi-12'>V
+</span><span class='cmti-12'>vertices, </span><span class='cmmi-12'>E </span><span class='cmti-12'>edges, </span><span class='cmmi-12'>k </span><span class='cmti-12'>components and cycle rank </span><span class='cmmi-12'>β </span><span class='cmti-12'>has </span><span class='cmmi-12'>k </span>+ <span class='cmmi-12'>β </span><span class='cmti-12'>boundary components. Writing</span>
+Δ<span class='cmmi-12'>C </span><span class='cmti-12'>for the change in loop count relative to the </span><span class='cmmi-12'>V </span><span class='cmti-12'>trivial plaquette loops,</span>
+</p>
+   <div class='math-display'>
+<img alt='ΔC  =  E − 2V  + 2k,     E + ΔC   = 2β.
+' class='math-display' src='sts_report3x.png' /></div>
+   </div>
+<!-- l. 327 --><p class='indent'>
+
+
+</p><!-- l. 329 --><p class='indent'>   The identity is what converts a statement about how many loops the surgery creates into a
+statement about the cycle rank of the black configuration, which is a purely combinatorial
+quantity.
+</p><!-- l. 333 --><p class='noindent'>
+</p>
+   <h4 class='subsectionHead' id='clean-translators-and-even-winding'><span class='titlemark'>5.2   </span> <a id='x1-90005.2'></a>Clean translators and even winding</h4>
+<!-- l. 335 --><p class='noindent'>Call a finite-support configuration a <span class='cmti-12'>clean translator </span>if the ant returns it to an exact translate of
+itself with no net change in the number of black cells. Such an object would be a periodic highway
+of growth zero. It does not exist.
+</p>
+   <div class='newtheorem'>
+<!-- l. 339 --><p class='noindent'><span class='head'>
+<a id='x1-9001r3'></a>
+<span class='cmbx-12'>Theorem 5.3 </span>(Even-winding theorem)<span class='cmbx-12'>.</span>  </span> <span class='cmti-12'>No  finite-support  clean  translator  with  nonzero
+drift exists.</span>
+</p>
+   </div>
+<!-- l. 341 --><p class='indent'>
+</p><!-- l. 343 --><p class='indent'>   The proof quotients the bi-infinite trace by the drift to obtain a closed walk on a cylinder, and
+shows the resulting edge-parity chain has a boundary that cannot be realised. The argument needs
+a local parity identity relating the turn count at a cell to the parity of its horizontal edges; that
+step, which earlier accounts left as a sketch, is proved in full in the underlying preprint
+<span class='cite'>[<a href='#XJillhewar2026'>4</a>]</span>.
+</p>
+   <div class='newtheorem'>
+<!-- l. 349 --><p class='noindent'><span class='head'>
+<a id='x1-9002r4'></a>
+<span class='cmbx-12'>Corollary 5.4.</span>  </span> <span class='cmti-12'>Every finite-support periodic highway has net black growth </span><span class='cmmi-12'>g </span><span class='cmsy-10x-x-120'>∈ </span>4<span class='msbm-10x-x-120'>ℤ</span><sub><span class='cmmi-8'>&gt;</span><span class='cmr-8'>0</span></sub><span class='cmti-12'>.</span>
+</p>
+   </div>
+<!-- l. 351 --><p class='indent'>
+</p><!-- l. 353 --><p class='indent'>   Growth is positive by Theorem <a href='#x1-9001r3'>5.3<!-- tex4ht:ref: thm:evenwinding  --></a> and divisible by four because the heading must return to
+itself, which forces #R <span class='cmsy-10x-x-120'>− </span>#L <span class='cmsy-10x-x-120'>≡ </span>0 (mod 4). Section <a href='#consequences'>12<!-- tex4ht:ref: sec:cons  --></a> rederives this corollary a second time, from
+chronology rather than from cylinder homology, and Section <a href='#three-inputs'>10<!-- tex4ht:ref: sec:inputs  --></a> explains why the two proofs are
+not interchangeable.
+
+
+</p><!-- l. 359 --><p class='noindent'>
+</p>
+   <h3 class='sectionHead' id='the-signed-modfour-wakeresidue-theorem'><span class='titlemark'>6   </span> <a id='x1-100006'></a>The signed mod-four wake-residue theorem</h3>
+<!-- l. 361 --><p class='noindent'>The second family of obstructions is arithmetic. Decompose the black set at the end of a period
+into strands, each carrying a checkerboard sign, and track how the strand bases distribute across
+residue classes of the drift.
+</p>
+   <div class='newtheorem'>
+<!-- l. 365 --><p class='noindent'><span class='head'>
+<a id='x1-10001r1'></a>
+<span class='cmbx-12'>Theorem 6.1 </span>(Signed mod-four wake residue)<span class='cmbx-12'>.</span>  </span> <span class='cmti-12'>Let a finite-support repeating trace have
+restored heading, nonzero drift </span><span class='cmmi-12'>d </span>= (<span class='cmmi-12'>a,b</span>) <span class='cmti-12'>and growth </span><span class='cmmi-12'>g</span><span class='cmti-12'>. If </span><span class='cmmi-12'>a≠</span>0 <span class='cmti-12'>then for every residue </span><span class='cmmi-12'>r </span><span class='cmti-12'>modulo
+</span><span class='cmsy-10x-x-120'>|</span><span class='cmmi-12'>a</span><span class='cmsy-10x-x-120'>|</span><span class='cmti-12'>, the checker-signed sum of the strand bases in that residue class is </span><span class='cmsy-10x-x-120'>≡ </span>2 (mod 4)<span class='cmti-12'>, and
+symmetrically for </span><span class='cmmi-12'>b</span><span class='cmti-12'>.</span>
+</p>
+   </div>
+<!-- l. 370 --><p class='indent'>
+</p><!-- l. 372 --><p class='indent'>   The identity is rigid enough to bound the growth directly.
+</p>
+   <div class='newtheorem'>
+<!-- l. 374 --><p class='noindent'><span class='head'>
+<a id='x1-10002r2'></a>
+<span class='cmbx-12'>Corollary 6.2 </span>(Strand-density bound)<span class='cmbx-12'>.</span>  </span> <span class='cmti-12'>Every finite-support repeating trace with drift </span><span class='cmmi-12'>d </span>=
+(<span class='cmmi-12'>a,b</span>) <span class='cmti-12'>has </span><span class='cmmi-12'>g  </span><span class='cmsy-10x-x-120'>≥</span><span class='cmmi-12'> </span>2 max(<span class='cmsy-10x-x-120'>|</span><span class='cmmi-12'>a</span><span class='cmsy-10x-x-120'>|</span><span class='cmmi-12'>,</span><span class='cmsy-10x-x-120'>|</span><span class='cmmi-12'>b</span><span class='cmsy-10x-x-120'>|</span>)<span class='cmti-12'>.</span>
+</p>
+   </div>
+<!-- l. 377 --><p class='indent'>
+</p><!-- l. 379 --><p class='indent'>   This is a lower bound, not an attained value: the standard highway has <span class='cmmi-12'>g </span>= 12 against a bound
+of 4. Its force is in the other direction. Fixing <span class='cmmi-12'>g </span>bounds the drift, so at growth four the drift is
+confined to (<span class='cmsy-10x-x-120'>±</span>1<span class='cmmi-12'>,</span><span class='cmsy-10x-x-120'>±</span>1), (<span class='cmsy-10x-x-120'>±</span>2<span class='cmmi-12'>, </span>0), (0<span class='cmmi-12'>,</span><span class='cmsy-10x-x-120'>±</span>2) and (<span class='cmsy-10x-x-120'>±</span>2<span class='cmmi-12'>,</span><span class='cmsy-10x-x-120'>±</span>2), and at growth eight to drifts of magnitude at
+most four. Without it there would be infinitely many geometries to exclude at each
+growth.
+</p><!-- l. 386 --><p class='noindent'>
+</p>
+   <h3 class='sectionHead' id='allperiod-exclusions-at-growth-four'><span class='titlemark'>7   </span> <a id='x1-110007'></a>All-period exclusions at growth four</h3>
+<!-- l. 388 --><p class='noindent'>Corollary <a href='#x1-10002r2'>6.2<!-- tex4ht:ref: cor:P16  --></a> reduces growth four to three geometries: axis drift, even-diagonal drift and
+primitive-diagonal drift. Two of the three are excluded, at every period, by lifted-rank sign
+identities. These are analytic theorems, not bounded computations.
+
+
+</p><!-- l. 393 --><p class='noindent'>
+</p>
+   <h4 class='subsectionHead' id='axis-drift'><span class='titlemark'>7.1   </span> <a id='x1-120007.1'></a>Axis drift</h4>
+<!-- l. 395 --><p class='noindent'>Normalise an axis candidate to <span class='cmmi-12'>d </span>= (2<span class='cmmi-12'>, </span>0) and order the phases in each translation class by the
+stabilised key. Let <span class='cmmi-12'>K </span>be the sum modulo two of the ranks of all left turns. The engine of the proof
+is a sign identity that holds for every heading-reset single tour with endpoint (2<span class='cmmi-12'>, </span>0), independently
+of growth or of any realisability condition:
+</p>
+   <div class='math-display'>
+<img alt='K ≡  1 + N ∕4  (mod  2).
+' class='math-display' src='sts_report4x.png' /></div>
+<!-- l. 403 --><p class='indent'>   It is obtained by pairing the moves into horizontal-then-vertical macros, expressing <span class='cmmi-12'>K </span>through
+the inversion parities of the incoming and outgoing port bits at each quotient vertex, and factoring
+the phase successor permutation into those local sorts and an edge-block permutation whose parity
+telescopes.
+</p><!-- l. 408 --><p class='indent'>   Against this, realisability forces every left turn to occur at odd rank, so <span class='cmmi-12'>K </span><span class='cmsy-10x-x-120'>≡ </span>#L, and at growth
+four #L = (<span class='cmmi-12'>N </span><span class='cmsy-10x-x-120'>− </span>4)<span class='cmmi-12'>∕</span>2. A separate checker-parity count forces <span class='cmmi-12'>N </span><span class='cmsy-10x-x-120'>≡ </span>0 (mod 8), which makes #L
+even and <span class='cmmi-12'>K </span>= 0, contradicting <span class='cmmi-12'>K </span>= 1.
+</p>
+   <div class='newtheorem'>
+<!-- l. 412 --><p class='noindent'><span class='head'>
+<a id='x1-12001r1'></a>
+<span class='cmbx-12'>Theorem 7.1.</span>  </span> <span class='cmti-12'>No finite-support periodic highway with growth </span><span class='cmmi-12'>g </span>= 4 <span class='cmti-12'>has axis drift.</span>
+</p>
+   </div>
+<!-- l. 414 --><p class='indent'>
+</p><!-- l. 416 --><p class='noindent'>
+</p>
+   <h4 class='subsectionHead' id='evendiagonal-drift'><span class='titlemark'>7.2   </span> <a id='x1-130007.2'></a>Even-diagonal drift</h4>
+
+
+<!-- l. 418 --><p class='noindent'>At growth four the density bound reduces an even diagonal drift to <span class='cmmi-12'>d </span>= (2<span class='cmmi-12'>,</span><span class='cmsy-10x-x-120'>−</span>2), where the quotient
+carries two lanes rather than one. The same rank sign now reads <span class='cmmi-12'>K </span><span class='cmsy-10x-x-120'>≡ </span>1 + <span class='cmmi-12'>E </span>+ <span class='cmmi-12'>L</span>, with <span class='cmmi-12'>E </span>the
+edge-block permutation parity and <span class='cmmi-12'>L </span>a sum of local corrections. The needed lemma is
+that
+</p>
+   <div class='math-display'>
+<img alt='         ∑   (   )
+E +  L ≡       or    (mod  2 ),
+           r   2
+' class='math-display' src='sts_report5x.png' /></div>
+<!-- l. 425 --><p class='indent'>   where <span class='cmmi-12'>o</span><sub><span class='cmmi-8'>r</span></sub> counts the excess-one classes in lane <span class='cmmi-12'>r</span>. It has a direct finite-support proof: the parity
+edge set decomposes into four-edge gadgets, each gadget contributes an odd sign, and two gadgets
+interact only when adjacent in the same lane, so <span class='cmmi-12'>E </span>counts runs of ones in each lane
+modulo two. The residue theorem forces the four odd classes into a doubled perfect
+matching, giving <span class='cmmi-12'>o</span><sub><span class='cmr-8'>0</span></sub> = <span class='cmmi-12'>o</span><sub><span class='cmr-8'>1</span></sub> = 2 and <span class='cmmi-12'>E </span>+ <span class='cmmi-12'>L </span>= 0, hence <span class='cmmi-12'>K </span>= 1; realisability again gives
+<span class='cmmi-12'>K </span>= 0.
+</p>
+   <div class='newtheorem'>
+<!-- l. 432 --><p class='noindent'><span class='head'>
+<a id='x1-13001r2'></a>
+<span class='cmbx-12'>Theorem 7.2.</span>  </span> <span class='cmti-12'>No finite-support periodic highway with growth </span><span class='cmmi-12'>g </span>= 4 <span class='cmti-12'>has even-diagonal
+drift.</span>
+</p>
+   </div>
+<!-- l. 434 --><p class='indent'>
+</p><!-- l. 436 --><p class='indent'>   Primitive-diagonal drift is the one geometry these methods do not reach, and it is the case
+Sections <a href='#rigidity-one-line-inside-the-boundary'>13<!-- tex4ht:ref: sec:rigid  --></a> and <a href='#an-exact-search-over-the-remaining-data'>15<!-- tex4ht:ref: sec:search  --></a> return to.
+</p><!-- l. 439 --><p class='noindent'>
+</p>
+   <h4 class='subsectionHead' id='collision-chains'><span class='titlemark'>7.3   </span> <a id='x1-140007.3'></a>Collision chains</h4>
+<!-- l. 441 --><p class='noindent'>A related incidence result controls how colour defects can propagate between two times. Over <span class='msbm-10x-x-120'>𝔽</span><sub><span class='cmr-8'>2</span></sub>,
+the boundary of the row–column incidence graph of the symmetric difference <span class='cmmi-12'>B</span><sub><span class='cmmi-8'>s</span></sub><span class='cmsy-10x-x-120'>△</span><span class='cmmi-12'>B</span><sub><span class='cmmi-8'>t</span></sub> equals a sum
+of two endpoint tokens, and intermediate tokens telescope across any checkpoints in
+between.
+
+
+</p>
+   <div class='newtheorem'>
+<!-- l. 446 --><p class='noindent'><span class='head'>
+<a id='x1-14001r3'></a>
+<span class='cmbx-12'>Theorem 7.3 </span>(Two-endpoint collision-chain parity)<span class='cmbx-12'>.</span>  </span>  <span class='cmti-12'>At  most  one  defect  component  of
+</span><span class='cmmi-12'>B</span><sub><span class='cmmi-8'>s</span></sub><span class='cmsy-10x-x-120'>△</span><span class='cmmi-12'>B</span><sub><span class='cmmi-8'>t</span></sub> <span class='cmti-12'>is non-Eulerian, and its boundary is determined by the two endpoints alone.</span>
+</p>
+   </div>
+<!-- l. 449 --><p class='indent'>
+</p><!-- l. 451 --><p class='noindent'>
+</p>
+   <h3 class='sectionHead' id='transverse-rigidity-and-the-width-theorems'><span class='titlemark'>8   </span> <a id='x1-150008'></a>Transverse rigidity and the width theorems</h3>
+<!-- l. 453 --><p class='noindent'>The third family is geometric, and it is where chronology first enters. Throughout this section the
+drift is diagonal and normalised as in Section <a href='#setup'>3<!-- tex4ht:ref: sec:setup  --></a>, so that t = <span class='cmmi-12'>x </span>+ <span class='cmmi-12'>y </span>is constant along the drift and
+every step changes it by <span class='cmsy-10x-x-120'>±</span>1.
+</p>
+   <div class='newtheorem'>
+<!-- l. 457 --><p class='noindent'><span class='head'>
+<a id='x1-15001r1'></a>
+<span class='cmbx-12'>Theorem 8.1 </span>(Extremal-line rigidity)<span class='cmbx-12'>.</span>  </span> <span class='cmti-12'>Let </span><span class='cmmi-12'>w</span><sup><span class='cmmi-8'>ω</span></sup> <span class='cmti-12'>be a finite-support periodic highway with diagonal
+drift. Then</span>
+      </p><dl class='enumerate-enumitem'><dt class='enumerate-enumitem'>
+  (i) </dt><dd class='enumerate-enumitem'><span class='cmti-12'>both extremal level lines are horizontal;</span>
+      </dd><dt class='enumerate-enumitem'>
+ (ii) </dt><dd class='enumerate-enumitem'><span class='cmti-12'>every turn on those two lines is </span>R<span class='cmti-12'>, the arrival heading being east on the upper line and
+      west on the lower;</span>
+      </dd><dt class='enumerate-enumitem'>
+ (iii) </dt><dd class='enumerate-enumitem'><span class='cmti-12'>every cell of those lines that the trace visits is visited exactly once, so every translation
+      class meeting an extremal line is a singleton;</span>
+      </dd><dt class='enumerate-enumitem'>
+ (iv) </dt><dd class='enumerate-enumitem'><span class='cmti-12'>the transverse width </span><span class='cmmi-12'>W </span><span class='cmti-12'>is even.</span></dd></dl>
+
+
+   </div>
+<!-- l. 467 --><p class='indent'>
+</p><!-- l. 469 --><p class='indent'>   The proof uses the ordering content of Theorem <a href='#x1-6001r1'>4.1<!-- tex4ht:ref: thm:criterion  --></a> directly: a cell on an extremal line cannot
+be revisited, because a second visit would have to arrive from outside the strip. The highway
+therefore runs between two guard rails of permanent wake, and this is the structural fact every
+width theorem builds on.
+</p><!-- l. 474 --><p class='indent'>   Collapsing the strip to a one-dimensional walk then excludes the narrowest case
+outright.
+</p>
+   <div class='newtheorem'>
+<!-- l. 477 --><p class='noindent'><span class='head'>
+<a id='x1-15006r2'></a>
+<span class='cmbx-12'>Theorem 8.2.</span>  </span> <span class='cmti-12'>No finite-support periodic highway with diagonal drift has transverse width
+</span><span class='cmmi-12'>W </span>= 2<span class='cmti-12'>. Combined with Theorem </span><a href='#x1-15001r1'><span class='cmti-12'>8.1</span><!-- tex4ht:ref: thm:extremal  --></a><span class='cmti-12'>(iv), every such highway has </span><span class='cmmi-12'>W </span><span class='cmsy-10x-x-120'>≥ </span>4<span class='cmti-12'>.</span>
+</p>
+   </div>
+<!-- l. 480 --><p class='indent'>
+</p><!-- l. 482 --><p class='indent'>   The next three widths are excluded by exact local computation rather than by hand. The
+model is a relaxed one: it permits every geometrically possible exterior return and imposes only the
+once-visit restriction supplied by Theorem <a href='#x1-15001r1'>8.1<!-- tex4ht:ref: thm:extremal  --></a>(iii). Because the relaxation over-approximates, an
+emptiness result in the relaxed model is a genuine exclusion.
+</p>
+   <div class='newtheorem'>
+<!-- l. 488 --><p class='noindent'><span class='head'>
+<a id='x1-15007r3'></a>
+<span class='cmbx-12'>Theorem 8.3.</span>  </span> <span class='cmti-12'>No finite-support periodic highway with diagonal drift has transverse width
+</span><span class='cmmi-12'>W </span>= 4<span class='cmti-12'>.</span>
+</p>
+   </div>
+<!-- l. 490 --><p class='indent'>
+</p>
+   <div class='newtheorem'>
+<!-- l. 492 --><p class='noindent'><span class='head'>
+<a id='x1-15008r4'></a>
+<span class='cmbx-12'>Theorem 8.4.</span>  </span> <span class='cmti-12'>No finite-support periodic highway with diagonal drift has transverse width
+</span><span class='cmmi-12'>W </span>= 6<span class='cmti-12'>.</span>
+
+
+</p>
+   </div>
+<!-- l. 494 --><p class='indent'>
+</p>
+   <div class='newtheorem'>
+<!-- l. 496 --><p class='noindent'><span class='head'>
+<a id='x1-15009r5'></a>
+<span class='cmbx-12'>Theorem 8.5.</span>  </span> <span class='cmti-12'>No finite-support periodic highway with diagonal drift has transverse width
+</span><span class='cmmi-12'>W </span>= 8<span class='cmti-12'>. Consequently every such highway has even transverse width </span><span class='cmmi-12'>W </span><span class='cmsy-10x-x-120'>≥ </span>10<span class='cmti-12'>, attained by the
+standard highway.</span>
+</p>
+   </div>
+<!-- l. 500 --><p class='indent'>
+</p><!-- l. 502 --><p class='indent'>   At width four the crossing sequences through untouched five-cell columns form a twelve-edge
+acyclic graph; two independently written enumerators certify the complete local table,
+and a machine-checked Lean development certifies the rank consequence. At widths
+six and eight the analogous models cannot cross six consecutive seven-cell columns,
+respectively eight consecutive nine-cell columns: seven columns admit 1<span class='cmmi-12'>,</span>188 terminal
+events, eight admit none. Separate pairs of exact enumerators agree on all certified
+counts. These three theorems are explicitly computer-assisted, and the boundary between
+the paper proof of the reduction and the machine enumeration is stated precisely in
+<span class='cite'>[<a href='#XJillhewar2026'>4</a>]</span>.
+</p><!-- l. 512 --><p class='noindent'>
+</p>
+   <h3 class='sectionHead' id='exhaustive-exclusion-of-short-periods'><span class='titlemark'>9   </span> <a id='x1-160009'></a>Exhaustive exclusion of short periods</h3>
+<!-- l. 514 --><p class='noindent'>Independently of geometry, every short period can be ruled out by direct search over turn words,
+applying Theorem <a href='#x1-6001r1'>4.1<!-- tex4ht:ref: thm:criterion  --></a> to every positive-growth, nonzero-drift leaf.
+</p>
+   <div class='newtheorem'>
+<!-- l. 518 --><p class='noindent'><span class='head'>
+<a id='x1-16001r1'></a>
+<span class='cmbx-12'>Theorem 9.1.</span>  </span> <span class='cmti-12'>No finite-support periodic highway of nonzero drift has period at most </span>48<span class='cmti-12'>.
+Consequently any nonstandard finite-support periodic highway has even period at least </span>50<span class='cmti-12'>.</span>
+</p>
+   </div>
+<!-- l. 522 --><p class='indent'>
+
+
+</p><!-- l. 524 --><p class='indent'>   The certifying engine assumes no consequence of Theorem <a href='#x1-10001r1'>6.1<!-- tex4ht:ref: thm:residue  --></a>, so the result is unconditional;
+two faster variants that do assume it are retained as cross-checks, and because they prune at the
+node level their counters are not expected to agree with the certifying run. The period-48
+certificate records 51<span class='cmmi-12'>,</span>856 aggregate shard-seconds, about 14<span class='cmmi-12'>.</span>4 shard-hours, on a single workstation.
+Completeness is checked by requiring that every rank interval be covered exactly once, every shard
+report termination without hitting a node cap, every hit list be empty, and every per-rank counter
+sum to its shard aggregate.
+</p><!-- l. 534 --><p class='noindent'>
+</p>
+   <h3 class='sectionHead' id='three-inputs'><span class='titlemark'>10   </span> <a id='x1-1700010'></a>Three inputs</h3>
+<!-- l. 536 --><p class='noindent'>
+</p>
+   <h4 class='subsectionHead' id='classes-and-cells'><span class='titlemark'>10.1   </span> <a id='x1-1800010.1'></a>Classes and cells</h4>
+   <div class='newtheorem'>
+<!-- l. 538 --><p class='noindent'><span class='head'>
+<a id='x1-18001r1'></a>
+<span class='cmbx-12'>Lemma 10.1.</span>  </span> <span class='cmti-12'>Every square of the class </span>(<span class='cmmi-12'>c,r</span>) <span class='cmti-12'>is visited exactly </span><span class='cmmi-12'>m</span><sub><span class='cmmi-8'>c,r</span></sub> <span class='cmti-12'>times over the whole
+trajectory, and the phases of the class correspond bijectively to the visits to any one of its
+squares. All squares of the class carry the same turn word.</span>
+</p>
+   </div>
+<!-- l. 542 --><p class='indent'>
+</p>
+   <div class='proof'>
+<!-- l. 545 --><p class='indent'>   <span class='head'>
+<span class='cmti-12'>Proof.</span> </span>The class (<span class='cmmi-12'>c,r</span>) is a single orbit of the group generated by <span class='cmmi-12'>d</span>, so any two of its squares
+differ by an integer multiple of <span class='cmmi-12'>d</span>. Let the phases of the class be (<span class='cmmi-12'>i</span><sub><span class='cmmi-8'>k</span></sub><span class='cmmi-12'>,x</span><sub><span class='cmmi-8'>k</span></sub>) for <span class='cmmi-12'>k </span>= 1<span class='cmmi-12'>,…,m</span><sub><span class='cmmi-8'>c,r</span></sub>.
+The square of the class with longitudinal coordinate <span class='cmmi-12'>X </span>satisfies <span class='cmmi-12'>m</span><span class='cmsy-10x-x-120'>∣</span><span class='cmmi-12'>X </span><span class='cmsy-10x-x-120'>−</span><span class='cmmi-12'>x</span><sub><span class='cmmi-8'>k</span></sub>, and it is occupied
+exactly at the times <span class='cmmi-12'>i</span><sub><span class='cmmi-8'>k</span></sub> + <img align='middle' alt='X-−xk
+  m' class='frac' src='sts_report6x.png' /><span class='cmmi-12'>N</span>, one for each <span class='cmmi-12'>k</span>. Those times are distinct because the <span class='cmmi-12'>i</span><sub><span class='cmmi-8'>k</span></sub>
+are distinct modulo <span class='cmmi-12'>N</span>. Their order is the order of the quantities <span class='cmmi-12'>i</span><sub><span class='cmmi-8'>k</span></sub><span class='cmmi-12'>m </span><span class='cmsy-10x-x-120'>−</span><span class='cmmi-12'>x</span><sub><span class='cmmi-8'>k</span></sub><span class='cmmi-12'>N</span>, which do not
+involve <span class='cmmi-12'>X</span>; hence the order is the same for every square of the class.                             □
+</p>
+   </div>
+
+
+<!-- l. 555 --><p class='noindent'>The turn word of a class is therefore well defined. What we want is that it reads R<span class='cmmi-12'>, </span>L<span class='cmmi-12'>, </span>R<span class='cmmi-12'>, </span>L<span class='cmmi-12'>,…</span> , and
+that requires the square to be white when first visited. For a bi-infinite periodic trajectory
+considered in isolation this is <span class='cmti-12'>false</span>. It is a boundary condition at <span class='cmsy-10x-x-120'>−∞</span>, not a consequence of
+periodicity. The following two turn words are genuine closed trajectories of period ten
+with drift (1<span class='cmmi-12'>,</span><span class='cmsy-10x-x-120'>−</span>1) and heading reset — to check one, apply its turns in order from any
+starting heading and confirm that the ant returns to that heading having moved by
+(1<span class='cmmi-12'>,</span><span class='cmsy-10x-x-120'>−</span>1):
+</p>
+   <table class='equation'><tr><td>
+   <div class='math-display'>
+<img alt='RLLLLRLRRR,          RRLRLLLLRR.
+' class='math-display' src='sts_report7x.png' /><a id='x1-18002r4'></a></div>
+   </td><td class='equation-label'>(4)</td></tr></table>
+<!-- l. 567 --><p class='nopar'>In each, one level line is a singleton class whose only turn is L: that square is black the first time
+the ant reaches it. Every mod-four statement below fails on these words.
+</p>
+   <div class='newtheorem'>
+<!-- l. 572 --><p class='noindent'><span class='head'>
+<a id='x1-18003r2'></a>
+<span class='cmbx-12'>Lemma 10.2 </span>(Split)<span class='cmbx-12'>.</span>  </span> <span class='cmti-12'>For  a  finite-support  periodic  highway  the  class  </span>(<span class='cmmi-12'>c,r</span>)  <span class='cmti-12'>contributes
+exactly </span><span class='cmsy-10x-x-120'>⌈</span><span class='cmmi-12'>m</span><sub><span class='cmmi-8'>c,r</span></sub><span class='cmmi-12'>∕</span>2<span class='cmsy-10x-x-120'>⌉</span><span class='cmti-12'>right turns and </span><span class='cmsy-10x-x-120'>⌊</span><span class='cmmi-12'>m</span><sub><span class='cmmi-8'>c,r</span></sub><span class='cmmi-12'>∕</span>2<span class='cmsy-10x-x-120'>⌋</span><span class='cmti-12'>left turns to one period.</span>
+</p>
+   </div>
+<!-- l. 576 --><p class='indent'>
+</p>
+   <div class='proof'>
+<!-- l. 579 --><p class='indent'>   <span class='head'>
+<span class='cmti-12'>Proof.</span> </span>Finite support is what supplies the missing initial condition. If the black pattern
+is finite at some time, then every square far enough ahead of the ant along the drift is
+untouched, hence white. By Lemma <a href='#x1-18001r1'>10.1<!-- tex4ht:ref: lem:bij  --></a> all squares of the class carry one turn word, so it
+is enough to read that word off such a square: it begins with R, and it alternates, because a
+square is blackened by a right turn and whitened by a left one. A word of length <span class='cmmi-12'>m</span><sub><span class='cmmi-8'>c,r</span></sub> that
+
+
+alternates starting from R has <span class='cmsy-10x-x-120'>⌈</span><span class='cmmi-12'>m</span><sub><span class='cmmi-8'>c,r</span></sub><span class='cmmi-12'>∕</span>2<span class='cmsy-10x-x-120'>⌉ </span>right turns. By Lemma <a href='#x1-18001r1'>10.1<!-- tex4ht:ref: lem:bij  --></a> again, the phases of the
+class in one period are in bijection with the visits to that square.                                 □
+</p>
+   </div>
+<!-- l. 589 --><p class='indent'>   I flag the dependence because it is easy to lose. Of the 8532 closed diagonal-drift heading-reset
+turn words of even length at most 14, exactly 8096 violate the mod-four statement of
+Corollary <a href='#x1-21002r2'>11.2<!-- tex4ht:ref: cor:mod4  --></a> while none violates the turn-counting statement of Theorem <a href='#x1-21001r1'>11.1<!-- tex4ht:ref: thm:t1  --></a>. The hypothesis
+is doing real work in precisely one of the two.
+</p><!-- l. 595 --><p class='noindent'>
+</p>
+   <h4 class='subsectionHead' id='which-turn-reverses-which-coordinate'><span class='titlemark'>10.2   </span> <a id='x1-1900010.2'></a>Which turn reverses which coordinate</h4>
+   <div class='newtheorem'>
+<!-- l. 597 --><p class='noindent'><span class='head'>
+<a id='x1-19001r3'></a>
+<span class='cmbx-12'>Lemma 10.3 </span>(Reflect/continue)<span class='cmbx-12'>.</span>  </span> <span class='cmti-12'>In the frame of Section </span><a href='#the-transverse-frame'><span class='cmti-12'>3.1</span><!-- tex4ht:ref: sec:frame  --></a><span class='cmti-12'>, at an odd level a right turn
+reverses the sense of</span> t <span class='cmti-12'>and preserves the sense of </span><span class='cmmi-12'>u</span><span class='cmti-12'>; at an even level a right turn preserves
+the sense of</span> t <span class='cmti-12'>and reverses the sense of </span><span class='cmmi-12'>u</span><span class='cmti-12'>. Left turns do the opposite. In particular every
+turn reverses exactly one of the two senses.</span>
+</p>
+   </div>
+<!-- l. 602 --><p class='indent'>
+</p>
+   <div class='proof'>
+<!-- l. 605 --><p class='indent'>   <span class='head'>
+<span class='cmti-12'>Proof.</span> </span>At an odd level the arrival heading is <span class='cmmi-12'>E </span>or <span class='cmmi-12'>W </span>and the departure is <span class='cmmi-12'>N </span>or <span class='cmmi-12'>S</span>. From <span class='cmmi-12'>E</span>,
+which raises t and raises <span class='cmmi-12'>u</span>, the right turn is <span class='cmmi-12'>S</span>, which lowers t and raises <span class='cmmi-12'>u</span>: the sense of t
+reverses, that of <span class='cmmi-12'>u </span>does not. From <span class='cmmi-12'>W</span>, which lowers both, the right turn is <span class='cmmi-12'>N</span>, which raises
+t and lowers <span class='cmmi-12'>u</span>: again t reverses and <span class='cmmi-12'>u </span>continues. At an even level the arrival is <span class='cmmi-12'>N </span>or <span class='cmmi-12'>S </span>and
+the departure is <span class='cmmi-12'>E </span>or <span class='cmmi-12'>W</span>. From <span class='cmmi-12'>N </span>the right turn is <span class='cmmi-12'>E</span>, and both raise t while <span class='cmmi-12'>N </span>lowers <span class='cmmi-12'>u</span>
+and <span class='cmmi-12'>E </span>raises it; from <span class='cmmi-12'>S </span>the right turn is <span class='cmmi-12'>W</span>, and both lower t while <span class='cmmi-12'>S </span>raises <span class='cmmi-12'>u </span>and <span class='cmmi-12'>W </span>lowers
+it.                                                                                                                    □
+</p>
+   </div>
+
+
+<!-- l. 615 --><p class='noindent'>
+</p>
+   <h4 class='subsectionHead' id='reversals-against-flow'><span class='titlemark'>10.3   </span> <a id='x1-2000010.3'></a>Reversals against flow</h4>
+<!-- l. 617 --><p class='noindent'>Let <span class='cmmi-12'>φ </span>be an integer coordinate whose value along the trajectory changes by <span class='cmsy-10x-x-120'>±</span>1 at each step of
+some subsequence of steps, so that the trajectory projects to a walk on <span class='msbm-10x-x-120'>ℤ</span>. At the value <span class='cmmi-12'>v </span>let <span class='cmmi-12'>ν</span><sub><span class='cmmi-8'>v</span></sub> be
+the number of visits, <span class='cmmi-12'>U</span><sub><span class='cmmi-8'>v</span></sub> and <span class='cmmi-12'>D</span><sub><span class='cmmi-8'>v</span></sub> the numbers of upward and downward crossings of the cut
+(<span class='cmmi-12'>v,v </span>+ 1), and <span class='cmmi-12'>ρ</span><sub><span class='cmmi-8'>v</span></sub> the number of visits at which the walk reverses. Splitting the visits at <span class='cmmi-12'>v </span>by arrival
+and departure sense into four classes and counting each class twice, once at its arrival and once at
+its departure, gives
+</p>
+   <table class='equation'><tr><td>
+   <div class='math-display'>
+<img alt='νv = Uv −1 + Dv,     (maxima  at v) − (minima  at v) = Uv−1 − Uv.
+' class='math-display' src='sts_report8x.png' /><a id='x1-20001r5'></a></div>
+   </td><td class='equation-label'>(5)</td></tr></table>
+<!-- l. 627 --><p class='nopar'>Since <span class='cmmi-12'>ρ</span><sub><span class='cmmi-8'>v</span></sub> is the sum of the two extremum counts and their difference is <span class='cmmi-12'>U</span><sub><span class='cmmi-8'>v</span><span class='cmsy-8'>−</span><span class='cmr-8'>1</span></sub> <span class='cmsy-10x-x-120'>−</span><span class='cmmi-12'>U</span><sub><span class='cmmi-8'>v</span></sub>, and since
+<span class='cmmi-12'>U</span><sub><span class='cmmi-8'>v</span></sub> <span class='cmsy-10x-x-120'>−</span><span class='cmmi-12'>D</span><sub><span class='cmmi-8'>v</span></sub> is the net crossing number <span class='cmmi-12'>F</span><sub><span class='cmmi-8'>v</span></sub>,
+</p>
+   <table class='equation'><tr><td>
+   <div class='math-display'>
+<img alt='ρv ≡ νv + Fv   (mod  2).
+' class='math-display' src='sts_report9x.png' /><a id='x1-20002r6'></a></div>
+   </td><td class='equation-label'>(6)</td></tr></table>
+<!-- l. 632 --><p class='nopar'>
+</p><!-- l. 634 --><p class='indent'>   Two regimes occur. The t-walk is bounded and <span class='cmmi-12'>N</span>-periodic, so it visits every level infinitely
+often; the object to use is the closed one-period walk obtained by quotienting by <span class='cmmi-12'>d</span>, for which
+<span class='cmmi-12'>ν</span><sub><span class='cmmi-8'>c</span></sub> = <span class='cmmi-12'>m</span><sub><span class='cmmi-8'>c</span></sub> and <span class='cmmi-12'>F</span><sub><span class='cmmi-8'>c</span></sub> = 0, the latter because a closed walk crosses each cut equally often in each
+direction. The <span class='cmmi-12'>u</span>-, <span class='cmmi-12'>x</span>- and <span class='cmmi-12'>y</span>-walks run monotonically to infinity, so each value is visited finitely
+often over the whole trajectory and each cut has finite net crossing number, namely <span class='cmsy-10x-x-120'>±</span>1. Only <span class='cmmi-12'>F</span><sub><span class='cmmi-8'>v</span></sub>
+modulo two is used, so its sign is irrelevant.
+
+
+</p><!-- l. 642 --><p class='noindent'>
+</p>
+   <h3 class='sectionHead' id='the-parity-laws'><span class='titlemark'>11   </span> <a id='x1-2100011'></a>The parity laws</h3>
+   <div class='newtheorem'>
+<!-- l. 644 --><p class='noindent'><span class='head'>
+<a id='x1-21001r1'></a>
+<span class='cmbx-12'>Theorem 11.1 </span>(Transverse level parity)<span class='cmbx-12'>.</span>  </span>  <span class='cmti-12'>Let  a  periodic  highway  have  diagonal  drift,
+normalised as in Section </span><a href='#the-transverse-frame'><span class='cmti-12'>3.1</span><!-- tex4ht:ref: sec:frame  --></a><span class='cmti-12'>. Then in one period the number of left turns at every horizontal
+level line is even, and the number of right turns at every vertical level line is even.</span>
+</p>
+   </div>
+<!-- l. 649 --><p class='indent'>
+</p>
+   <div class='proof'>
+<!-- l. 652 --><p class='indent'>   <span class='head'>
+<span class='cmti-12'>Proof.</span> </span>Project one period to the closed quotient walk of t. By (<a href='#x1-20002r6'>6<!-- tex4ht:ref: eq:parity  --></a>) with <span class='cmmi-12'>F </span>= 0, the number
+<span class='cmmi-12'>ρ</span><sub><span class='cmmi-8'>c</span></sub> of phases at which t reverses satisfies <span class='cmmi-12'>ρ</span><sub><span class='cmmi-8'>c</span></sub> <span class='cmsy-10x-x-120'>≡</span><span class='cmmi-12'>m</span><sub><span class='cmmi-8'>c</span></sub>  (mod 2). By Lemma <a href='#x1-19001r3'>10.3<!-- tex4ht:ref: lem:reflect  --></a> the phases at
+which t reverses are exactly the right turns when <span class='cmmi-12'>c </span>is odd and exactly the left turns when <span class='cmmi-12'>c</span>
+is even. Since <span class='cmmi-12'>m</span><sub><span class='cmmi-8'>c</span></sub> is the total number of turns at level <span class='cmmi-12'>c</span>, in the odd case #R <span class='cmsy-10x-x-120'>≡ </span>#R + #L,
+and in the even case #L <span class='cmsy-10x-x-120'>≡ </span>#R + #L.                                                                     □
+</p>
+   </div>
+<!-- l. 660 --><p class='noindent'>Theorem <a href='#x1-21001r1'>11.1<!-- tex4ht:ref: thm:t1  --></a> uses neither Lemma <a href='#x1-18003r2'>10.2<!-- tex4ht:ref: lem:split  --></a> nor finite support; it is a consequence of Lemma <a href='#x1-19001r3'>10.3<!-- tex4ht:ref: lem:reflect  --></a> and
+the closure of the transverse walk alone. The next statement is where the hypothesis
+enters.
+</p>
+   <div class='newtheorem'>
+<!-- l. 664 --><p class='noindent'><span class='head'>
+<a id='x1-21002r2'></a>
+<span class='cmbx-12'>Corollary 11.2 </span>(Level multiplicity modulo four)<span class='cmbx-12'>.</span>  </span>  <span class='cmti-12'>For  a  finite-support  periodic  highway
+with diagonal drift, at every level</span>
+
+
+</p>
+   <div class='math-display'>
+<img alt='mc  ≡ ωc  (mod  4 ) if c is horizontal,   mc ≡ − ωc   (mod  4) if c is vertical.
+' class='math-display' src='sts_report10x.png' /></div>
+   </div>
+<!-- l. 671 --><p class='indent'>
+</p>
+   <div class='proof'>
+<!-- l. 674 --><p class='indent'>   <span class='head'>
+<span class='cmti-12'>Proof.</span> </span>Write <span class='cmmi-12'>m</span><sub><span class='cmmi-8'>c,r</span></sub> = 2<span class='cmmi-12'>q</span><sub><span class='cmmi-8'>c,r</span></sub>+<span class='cmmi-12'>e</span><sub><span class='cmmi-8'>c,r</span></sub> with <span class='cmmi-12'>e</span><sub><span class='cmmi-8'>c,r</span></sub> <span class='cmsy-10x-x-120'>∈{</span>0<span class='cmmi-12'>, </span>1<span class='cmsy-10x-x-120'>}</span>, so that <span class='cmex-10x-x-120'>∑</span>
+  <sub><span class='cmmi-8'>r</span></sub><span class='cmmi-12'>e</span><sub><span class='cmmi-8'>c,r</span></sub> = <span class='cmmi-12'>ω</span><sub><span class='cmmi-8'>c</span></sub> and <span class='cmmi-12'>m</span><sub><span class='cmmi-8'>c</span></sub> = 2 <span class='cmex-10x-x-120'>∑</span>
+  <sub><span class='cmmi-8'>r</span></sub><span class='cmmi-12'>q</span><sub><span class='cmmi-8'>c,r</span></sub>+<span class='cmmi-12'>ω</span><sub><span class='cmmi-8'>c</span></sub>.
+By  Lemma <a href='#x1-18003r2'>10.2<!-- tex4ht:ref: lem:split  --></a>  the  left  turns  at  level  <span class='cmmi-12'>c </span>number  <span class='cmex-10x-x-120'>∑</span>
+   <sub><span class='cmmi-8'>r</span></sub><span class='cmmi-12'>q</span><sub><span class='cmmi-8'>c,r</span></sub>  and  the  right  turns  number
+<span class='cmex-10x-x-120'>∑</span>
+   <sub><span class='cmmi-8'>r</span></sub>(<span class='cmmi-12'>q</span><sub><span class='cmmi-8'>c,r</span></sub> + <span class='cmmi-12'>e</span><sub><span class='cmmi-8'>c,r</span></sub>). Theorem <a href='#x1-21001r1'>11.1<!-- tex4ht:ref: thm:t1  --></a> makes the first even at a horizontal level and the second even
+at a vertical one, and substituting into <span class='cmmi-12'>m</span><sub><span class='cmmi-8'>c</span></sub> = 2 <span class='cmex-10x-x-120'>∑</span>
+  <sub><span class='cmmi-8'>r</span></sub><span class='cmmi-12'>q</span><sub><span class='cmmi-8'>c,r</span></sub> + <span class='cmmi-12'>ω</span><sub><span class='cmmi-8'>c</span></sub> gives the two congruences.     □
+</p>
+   </div>
+<!-- l. 682 --><p class='indent'>   The permanent black squares of the wake are exactly the classes of odd multiplicity, so
+<span class='cmex-10x-x-120'>∑</span>
+   <sub><span class='cmmi-8'>c</span></sub><span class='cmmi-12'>ω</span><sub><span class='cmmi-8'>c</span></sub> = <span class='cmmi-12'>g</span>. Corollary <a href='#x1-21002r2'>11.2<!-- tex4ht:ref: cor:mod4  --></a> therefore says, in particular, that any level line which ends up entirely
+white is visited a multiple of four times.
+</p>
+   <div class='newtheorem'>
+<!-- l. 687 --><p class='noindent'><span class='head'>
+<a id='x1-21003r3'></a>
+<span class='cmbx-12'>Theorem 11.3 </span>(Longitudinal line parity)<span class='cmbx-12'>.</span>  </span>  <span class='cmti-12'>For  a  finite-support  periodic  highway  with
+diagonal drift, on every line </span><span class='cmmi-12'>u </span>= <span class='cmmi-12'>v </span><span class='cmti-12'>the number of right turns over the whole trajectory is
+odd if the squares of that line are horizontal, and the number of left turns is odd if they are
+vertical.</span>
+</p>
+   </div>
+<!-- l. 691 --><p class='indent'>
+</p>
+   <div class='proof'>
+<!-- l. 694 --><p class='indent'>   <span class='head'>
+
+
+<span class='cmti-12'>Proof.</span> </span>The <span class='cmmi-12'>u</span>-walk has unit steps and <span class='cmmi-12'>u</span>(<span class='cmmi-12'>d</span>) = 2<span class='cmmi-12'>m &gt; </span>0, so it is eventually monotone in both
+directions of time: each value is visited finitely often and each cut is crossed a net one time.
+Apply (<a href='#x1-20002r6'>6<!-- tex4ht:ref: eq:parity  --></a>) with <span class='cmmi-12'>F </span>= 1 to get <span class='cmmi-12'>ρ</span><sub><span class='cmmi-8'>v</span></sub> <span class='cmsy-10x-x-120'>≡</span><span class='cmmi-12'>ν</span><sub><span class='cmmi-8'>v</span></sub> + 1 (mod 2), where <span class='cmmi-12'>ν</span><sub><span class='cmmi-8'>v</span></sub> is the total number of turns
+on the line <span class='cmmi-12'>u </span>= <span class='cmmi-12'>v</span>. Before the shift (<a href='#x1-5002r3'>3<!-- tex4ht:ref: eq:norm  --></a>) one has t <span class='cmsy-10x-x-120'>≡</span><span class='cmmi-12'>u </span>(mod 2), so all squares of a line share
+one level parity; with the shift <span class='cmmi-12'>s </span>used in (<a href='#x1-5002r3'>3<!-- tex4ht:ref: eq:norm  --></a>) the line <span class='cmmi-12'>u </span>= <span class='cmmi-12'>v </span>carries levels of parity <span class='cmmi-12'>v </span>+ <span class='cmmi-12'>s</span>. By
+Lemma <a href='#x1-19001r3'>10.3<!-- tex4ht:ref: lem:reflect  --></a> the phases at which <span class='cmmi-12'>u </span>reverses are the left turns at a horizontal square and the
+right turns at a vertical one.                                                                                 □
+</p>
+   </div>
+   <div class='newtheorem'>
+<!-- l. 705 --><p class='noindent'><span class='head'>
+<a id='x1-21004r4'></a>
+<span class='cmbx-12'>Remark 11.4.</span>  </span>The pairing of <span class='cmmi-12'>u</span>-parity with level parity must be taken through the shift <span class='cmmi-12'>s</span>.
+Using the unshifted parity of <span class='cmmi-12'>x </span>+ <span class='cmmi-12'>y </span>instead reverses the two clauses of Theorem <a href='#x1-21003r3'>11.3<!-- tex4ht:ref: thm:t2  --></a>, and
+the standard highway needs <span class='cmmi-12'>s </span>= 1, so the error shows up immediately on the one example
+everybody checks.
+</p>
+   </div>
+<!-- l. 710 --><p class='indent'>
+</p><!-- l. 712 --><p class='indent'>   The same argument applied to <span class='cmmi-12'>x </span>and to <span class='cmmi-12'>y </span>gives two further laws. The <span class='cmmi-12'>x</span>-walk advances only on
+horizontal moves, and since consecutive horizontal moves are separated by exactly one vertical
+move, “the two turns between them” is a well-defined pair; over all four headings and all four such
+pairs, the second horizontal heading equals the first exactly when the two turns differ. So a reversal
+of <span class='cmmi-12'>x </span>is a vertical move whose flanking turns are equal, and (<a href='#x1-20002r6'>6<!-- tex4ht:ref: eq:parity  --></a>) gives that the number of such
+moves in a column is congruent to <span class='cmmi-12'>ν </span>+ 1 modulo two, where <span class='cmmi-12'>ν </span>counts the horizontal
+moves landing in that column. The count must be taken per residue class of <span class='cmmi-12'>x </span>modulo <span class='cmmi-12'>m</span>
+over one period; translation by <span class='cmmi-12'>d </span>identifies column <span class='cmmi-12'>v </span>with column <span class='cmmi-12'>v </span>+ <span class='cmmi-12'>m</span>, so this agrees
+with counting per actual column over the whole trajectory, but the identity is false
+on the transient columns behind the start, where the net flow across the cut is zero
+rather than one. The row statement is symmetric. I do not know whether these two laws
+are independent of Theorems <a href='#x1-21001r1'>11.1<!-- tex4ht:ref: thm:t1  --></a> and <a href='#x1-21003r3'>11.3<!-- tex4ht:ref: thm:t2  --></a> when <span class='cmmi-12'>m </span><span class='cmsy-10x-x-120'>≥ </span>2, and I make no claim either
+way.
+</p><!-- l. 728 --><p class='noindent'>
+</p>
+   <h3 class='sectionHead' id='consequences'><span class='titlemark'>12   </span> <a id='x1-2200012'></a>Consequences</h3>
+<!-- l. 730 --><p class='noindent'>Throughout this section the highway has finite support and diagonal drift.
+</p>
+   <div class='newtheorem'>
+
+
+<!-- l. 732 --><p class='noindent'><span class='head'>
+<a id='x1-22001r1'></a>
+<span class='cmbx-12'>Corollary 12.1 </span>(Growth is a multiple of four)<span class='cmbx-12'>.</span>  </span> <span class='cmmi-12'>g </span><span class='cmsy-10x-x-120'>≡ </span>0 (mod 4)<span class='cmti-12'>.</span>
+</p>
+   </div>
+<!-- l. 734 --><p class='indent'>
+</p>
+   <div class='proof'>
+<!-- l. 737 --><p class='indent'>   <span class='head'>
+<span class='cmti-12'>Proof.</span> </span>By Corollary <a href='#x1-21002r2'>11.2<!-- tex4ht:ref: cor:mod4  --></a>, <span class='cmmi-12'>m</span><sub><span class='cmmi-8'>c</span></sub> <span class='cmsy-10x-x-120'>≡ </span>(<span class='cmsy-10x-x-120'>−</span>1)<sup><span class='cmmi-8'>c</span><span class='cmr-8'>+1</span></sup><span class='cmmi-12'>ω</span><sub>
+<span class='cmmi-8'>c</span></sub>  (mod 4). Since <span class='cmmi-12'>m</span><sub><span class='cmmi-8'>c</span></sub> = <span class='cmmi-12'>f</span><sub><span class='cmmi-8'>c</span><span class='cmsy-8'>−</span><span class='cmr-8'>1</span></sub> + <span class='cmmi-12'>f</span><sub><span class='cmmi-8'>c</span></sub> and <span class='cmmi-12'>f</span><sub><span class='cmmi-8'>T</span><span class='cmsy-8'>′−</span><span class='cmr-8'>1</span></sub> = 0,
+induction on <span class='cmmi-12'>c </span>gives
+</p>
+   <div class='math-display'>
+<img alt='         c+1 ∑
+fc ≡ (− 1 )     ωs   (mod  4).
+             s≤c
+' class='math-display' src='sts_report11x.png' /></div>
+<!-- l. 742 --><p class='indent'>   At the top cut <span class='cmmi-12'>f</span><sub><span class='cmmi-8'>T</span> </sub> = 0 while <span class='cmex-10x-x-120'>∑</span>
+  <sub><span class='cmmi-8'>s</span><span class='cmsy-8'>≤</span><span class='cmmi-8'>T</span> </sub><span class='cmmi-12'>ω</span><sub><span class='cmmi-8'>s</span></sub> = <span class='cmmi-12'>g</span>.                                                          □
+</p>
+   </div>
+<!-- l. 745 --><p class='indent'>   This is not a strengthening of the known statement. It is a second route to it, and it assumes
+more: Section <a href='#classes-and-cells'>10.1<!-- tex4ht:ref: sec:hyp  --></a> needs the trajectory to come from a finite start, whereas the standard
+argument does not. The words (<a href='#x1-18002r4'>4<!-- tex4ht:ref: eq:cex  --></a>) are exactly the objects that separate the two proofs. What the
+new route does supply is the intermediate formula for <span class='cmmi-12'>f</span><sub><span class='cmmi-8'>c</span></sub> modulo four, which is used
+below.
+</p>
+   <div class='newtheorem'>
+<!-- l. 751 --><p class='noindent'><span class='head'>
+<a id='x1-22002r2'></a>
+<span class='cmbx-12'>Corollary 12.2.</span>  </span> <span class='cmti-12'>Let </span><span class='cmmi-12'>α </span><span class='cmti-12'>and </span><span class='cmmi-12'>β </span><span class='cmti-12'>count the wake classes lying on horizontal and on vertical
+level lines, so that </span><span class='cmmi-12'>α </span>+ <span class='cmmi-12'>β </span>= <span class='cmmi-12'>g</span><span class='cmti-12'>. Then </span><span class='cmmi-12'>α </span><span class='cmsy-10x-x-120'>≡</span><span class='cmmi-12'>β </span><span class='cmsy-10x-x-120'>≡</span><span class='cmmi-12'>m </span>(mod 2)<span class='cmti-12'>.</span>
+
+
+</p>
+   </div>
+<!-- l. 755 --><p class='indent'>
+</p>
+   <div class='proof'>
+<!-- l. 758 --><p class='indent'>   <span class='head'>
+<span class='cmti-12'>Proof.</span> </span>Exactly <span class='cmmi-12'>N∕</span>2 of the moves are horizontal and their signed sum is the first coordinate
+of <span class='cmmi-12'>d</span>, namely <span class='cmmi-12'>m</span>, so <span class='cmmi-12'>N∕</span>2 <span class='cmsy-10x-x-120'>≡</span><span class='cmmi-12'>m </span>(mod 2) and <span class='cmmi-12'>N </span><span class='cmsy-10x-x-120'>≡ </span>2<span class='cmmi-12'>m </span>(mod 4). Summing Corollary <a href='#x1-21002r2'>11.2<!-- tex4ht:ref: cor:mod4  --></a> over
+all levels gives <span class='cmmi-12'>N </span><span class='cmsy-10x-x-120'>≡</span><span class='cmmi-12'>α</span><span class='cmsy-10x-x-120'>−</span><span class='cmmi-12'>β </span>(mod 4). Combining with <span class='cmmi-12'>α</span>+<span class='cmmi-12'>β </span><span class='cmsy-10x-x-120'>≡ </span>0 (mod 4) from Corollary <a href='#x1-22001r1'>12.1<!-- tex4ht:ref: cor:growth4  --></a>
+gives 2<span class='cmmi-12'>α </span><span class='cmsy-10x-x-120'>≡ </span>2<span class='cmmi-12'>m </span>(mod 4).                                                                                       □
+</p>
+   </div>
+<!-- l. 765 --><p class='indent'>   It is worth recording what Corollary <a href='#x1-22002r2'>12.2<!-- tex4ht:ref: cor:split  --></a> recovers. The two extremal level lines of a periodic
+highway with diagonal drift are horizontal, and every translation class meeting one of them is a
+singleton, so each extremal line contributes <span class='cmmi-12'>m </span>to <span class='cmmi-12'>α</span>; this is Theorem  efthm:extremal. Hence
+<span class='cmmi-12'>α </span><span class='cmsy-10x-x-120'>≥ </span>2<span class='cmmi-12'>m</span>, and for odd <span class='cmmi-12'>m </span>Corollary <a href='#x1-22002r2'>12.2<!-- tex4ht:ref: cor:split  --></a> improves this to <span class='cmmi-12'>α </span><span class='cmsy-10x-x-120'>≥ </span>2<span class='cmmi-12'>m </span>+ 1, and forces <span class='cmmi-12'>β </span><span class='cmsy-10x-x-120'>≥ </span>1, so
+<span class='cmmi-12'>g </span><span class='cmsy-10x-x-120'>≥ </span>2<span class='cmmi-12'>m </span>+ 2. Rounding up to a multiple of four, that agrees with the density bound <span class='cmmi-12'>g </span><span class='cmsy-10x-x-120'>≥ </span>2<span class='cmmi-12'>m </span>for
+every <span class='cmmi-12'>m</span>, so Corollary <a href='#x1-22002r2'>12.2<!-- tex4ht:ref: cor:split  --></a> does not improve the standing growth bound; what it contributes is the
+<span class='cmti-12'>parity </span>of <span class='cmmi-12'>α </span>and <span class='cmmi-12'>β </span>separately, which the density bound does not see and which is what
+Corollary <a href='#x1-22003r3'>12.3<!-- tex4ht:ref: cor:prim  --></a> needs.
+</p><!-- l. 777 --><p class='indent'>   The case that matters is the one still open at growth four.
+</p>
+   <div class='newtheorem'>
+<!-- l. 779 --><p class='noindent'><span class='head'>
+<a id='x1-22003r3'></a>
+<span class='cmbx-12'>Corollary 12.3 </span>(Primitive diagonal at growth four)<span class='cmbx-12'>.</span>  </span> <span class='cmti-12'>Let a finite-support periodic highway have
+</span><span class='cmmi-12'>d </span>= (1<span class='cmmi-12'>,</span><span class='cmsy-10x-x-120'>−</span>1) <span class='cmti-12'>and </span><span class='cmmi-12'>g </span>= 4<span class='cmti-12'>. Then</span>
+      </p><dl class='enumerate-enumitem'><dt class='enumerate-enumitem'>
+  (i) </dt><dd class='enumerate-enumitem'><span class='cmti-12'>every level line of even multiplicity has </span><span class='cmmi-12'>m</span><sub><span class='cmmi-8'>c</span></sub> <span class='cmsy-10x-x-120'>≡ </span>0 (mod 4)<span class='cmti-12'>, hence </span><span class='cmmi-12'>m</span><sub><span class='cmmi-8'>c</span></sub> <span class='cmsy-10x-x-120'>≥ </span>4<span class='cmti-12'>;</span>
+      </dd><dt class='enumerate-enumitem'>
+  (ii) </dt><dd class='enumerate-enumitem'><span class='cmti-12'>exactly three of the four wake lines are horizontal and one is vertical;</span>
+      </dd><dt class='enumerate-enumitem'>
+ (iii) </dt><dd class='enumerate-enumitem'><span class='cmmi-12'>N </span><span class='cmsy-10x-x-120'>≡ </span>6 (mod 8)<span class='cmti-12'>;</span>
+      </dd><dt class='enumerate-enumitem'>
+ (iv) </dt><dd class='enumerate-enumitem'><span class='cmmi-12'>f</span><sub><span class='cmmi-8'>c</span></sub>≢0 (mod 4) <span class='cmti-12'>at every interior cut.</span></dd></dl>
+
+
+   </div>
+<!-- l. 788 --><p class='indent'>
+</p>
+   <div class='proof'>
+<!-- l. 791 --><p class='indent'>   <span class='head'>
+<span class='cmti-12'>Proof.</span> </span>For <span class='cmmi-12'>m </span>= 1 each level is a single class, so <span class='cmmi-12'>ω</span><sub><span class='cmmi-8'>c</span></sub> = <span class='cmmi-12'>m</span><sub><span class='cmmi-8'>c</span></sub> mod 2 and Corollary <a href='#x1-21002r2'>11.2<!-- tex4ht:ref: cor:mod4  --></a> reads
+<span class='cmmi-12'>m</span><sub><span class='cmmi-8'>c</span></sub>  <span class='cmsy-10x-x-120'>≡ </span>0<span class='cmmi-12'>, </span>1 (mod 4) at horizontal levels and <span class='cmmi-12'>m</span><sub><span class='cmmi-8'>c</span></sub>  <span class='cmsy-10x-x-120'>≡ </span>0<span class='cmmi-12'>, </span>3 (mod 4) at vertical ones; part (i)
+is  the  case  <span class='cmmi-12'>ω</span><sub><span class='cmmi-8'>c</span></sub>  =  0.  By  Corollary <a href='#x1-22002r2'>12.2<!-- tex4ht:ref: cor:split  --></a>  both  <span class='cmmi-12'>α </span>and  <span class='cmmi-12'>β </span>are  odd,  and  <span class='cmmi-12'>α </span>+ <span class='cmmi-12'>β  </span>=  4  leaves
+(<span class='cmmi-12'>α,β</span>) <span class='cmsy-10x-x-120'>∈{</span>(3<span class='cmmi-12'>, </span>1)<span class='cmmi-12'>, </span>(1<span class='cmmi-12'>, </span>3)<span class='cmsy-10x-x-120'>}</span>; extremal rigidity puts both extremal lines among the horizontal wake
+lines, so <span class='cmmi-12'>α </span><span class='cmsy-10x-x-120'>≥ </span>2 and (ii) follows. For (iii), <span class='cmex-10x-x-120'>∑</span>
+  <sub><span class='cmmi-8'>c</span> odd</sub><span class='cmmi-12'>m</span><sub><span class='cmmi-8'>c</span></sub> = <span class='cmmi-12'>N∕</span>2 counts horizontal arrivals and is
+congruent to <span class='cmmi-12'>α </span>= 3 modulo four. For (iv), extremal rigidity gives <span class='cmmi-12'>m</span><sub><span class='cmmi-8'>T</span><span class='cmsy-8'>′</span></sub> = <span class='cmmi-12'>m</span><sub><span class='cmmi-8'>T</span> </sub> = 1 and hence
+<span class='cmmi-12'>f</span><sub><span class='cmmi-8'>T</span><span class='cmsy-8'>′</span></sub> = <span class='cmmi-12'>f</span><sub><span class='cmmi-8'>T</span><span class='cmsy-8'>−</span><span class='cmr-8'>1</span></sub> = 1, so the partial sums <span class='cmex-10x-x-120'>∑</span>
+  <sub><span class='cmmi-8'>s</span><span class='cmsy-8'>≤</span><span class='cmmi-8'>c</span></sub><span class='cmmi-12'>ω</span><sub><span class='cmmi-8'>s</span></sub> lie in <span class='cmsy-10x-x-120'>{</span>1<span class='cmmi-12'>, </span>2<span class='cmmi-12'>, </span>3<span class='cmsy-10x-x-120'>} </span>on interior cuts, and the formula
+in the proof of Corollary <a href='#x1-22001r1'>12.1<!-- tex4ht:ref: cor:growth4  --></a> applies.                                                                    □
+</p>
+   </div>
+<!-- l. 804 --><p class='indent'>   Part (ii) is the point of this section. That split was previously obtained from the signed
+mod-four wake-residue identity; Corollary <a href='#x1-22003r3'>12.3<!-- tex4ht:ref: cor:prim  --></a> gets it from level parity and extremal rigidity
+alone, so the growth-four case analysis no longer depends on the residue identity at
+all.
+</p><!-- l. 809 --><p class='noindent'>
+</p>
+   <h3 class='sectionHead' id='rigidity-one-line-inside-the-boundary'><span class='titlemark'>13   </span> <a id='x1-2300013'></a>Rigidity one line inside the boundary</h3>
+<!-- l. 811 --><p class='noindent'>Extremal rigidity constrains the two boundary level lines. For primitive diagonal drift the parity
+laws constrain the next line completely. Normalise <span class='cmmi-12'>T</span><span class='cmsy-10x-x-120'>′ </span>= 1, so level 1 is the lower boundary:
+it carries one phase per period, at longitudinal coordinate <span class='cmmi-12'>X </span>say, arriving from the
+level-2 square at <span class='cmmi-12'>X </span>+ 1 by a west move and leaving to the level-2 square at <span class='cmmi-12'>X </span>by a north
+move.
+</p><!-- l. 817 --><p class='indent'>   Before the theorem, one counting lemma. It is stated for <span class='cmmi-12'>m </span>= 1, which is the only case used,
+and it defines the two quantities the proof needs.
+</p>
+   <div class='newtheorem'>
+<!-- l. 820 --><p class='noindent'><span class='head'>
+<a id='x1-23001r1'></a>
+<span class='cmbx-12'>Lemma 13.1 </span>(Rank parity of arrivals)<span class='cmbx-12'>.</span>  </span> <span class='cmti-12'>Let </span><span class='cmmi-12'>d </span>= (1<span class='cmmi-12'>,</span><span class='cmsy-10x-x-120'>−</span>1) <span class='cmti-12'>and fix a level </span><span class='cmmi-12'>c</span><span class='cmti-12'>. Order its phases
+in stabilised order and let </span><span class='cmmi-12'>A</span><sub><span class='cmr-8'>0</span></sub>  <span class='cmti-12'>and </span><span class='cmmi-12'>A</span><sub><span class='cmr-8'>1</span></sub>  <span class='cmti-12'>count those arriving from below at even and at odd
+rank, so that </span><span class='cmmi-12'>A</span><sub><span class='cmr-8'>0</span></sub> + <span class='cmmi-12'>A</span><sub><span class='cmr-8'>1</span></sub> = <span class='cmmi-12'>f</span><sub><span class='cmmi-8'>c</span><span class='cmsy-8'>−</span><span class='cmr-8'>1</span></sub><span class='cmti-12'>. Then</span>
+
+
+</p>
+   <div class='math-display'>
+<img alt='      1                                  1
+A0 =  2⌈mc∕2 ⌉  if c is vertical,    A1 =  2⌊mc∕2 ⌋  if c is horizontal.
+' class='math-display' src='sts_report12x.png' /></div>
+   </div>
+<!-- l. 829 --><p class='indent'>
+</p>
+   <div class='proof'>
+<!-- l. 832 --><p class='indent'>   <span class='head'>
+<span class='cmti-12'>Proof.</span> </span>Take <span class='cmmi-12'>c </span>vertical. By Lemma <a href='#x1-19001r3'>10.3<!-- tex4ht:ref: lem:reflect  --></a> a right turn preserves the sense of t and a left turn
+reverses it, and by the alternation of turns at a square the right turns are exactly the even
+ranks. So a phase departs upward precisely when it has even rank and arrives from below,
+or odd rank and arrives from above. Counting the upward departures,
+</p>
+   <div class='math-display'>
+<img alt='f =  A  + (⌊m  ∕2⌋ − A  ).
+ c     0      c        1
+' class='math-display' src='sts_report13x.png' /></div>
+<!-- l. 840 --><p class='indent'>   Substituting <span class='cmmi-12'>A</span><sub><span class='cmr-8'>1</span></sub> = <span class='cmmi-12'>f</span><sub><span class='cmmi-8'>c</span><span class='cmsy-8'>−</span><span class='cmr-8'>1</span></sub><span class='cmsy-10x-x-120'>−</span><span class='cmmi-12'>A</span><sub><span class='cmr-8'>0</span></sub> and <span class='cmmi-12'>m</span><sub><span class='cmmi-8'>c</span></sub> = <span class='cmmi-12'>f</span><sub><span class='cmmi-8'>c</span><span class='cmsy-8'>−</span><span class='cmr-8'>1</span></sub>+<span class='cmmi-12'>f</span><sub><span class='cmmi-8'>c</span></sub> gives 2<span class='cmmi-12'>A</span><sub><span class='cmr-8'>0</span></sub> = <span class='cmmi-12'>m</span><sub><span class='cmmi-8'>c</span></sub><span class='cmsy-10x-x-120'>−⌊</span><span class='cmmi-12'>m</span><sub><span class='cmmi-8'>c</span></sub><span class='cmmi-12'>∕</span>2<span class='cmsy-10x-x-120'>⌋ </span>= <span class='cmsy-10x-x-120'>⌈</span><span class='cmmi-12'>m</span><sub><span class='cmmi-8'>c</span></sub><span class='cmmi-12'>∕</span>2<span class='cmsy-10x-x-120'>⌉</span>. The
+horizontal case is the same computation with the roles of the two rank parities exchanged.   □
+</p>
+   </div>
+<!-- l. 845 --><p class='indent'>   Since <span class='cmmi-12'>A</span><sub><span class='cmr-8'>0</span></sub> is an integer, Lemma <a href='#x1-23001r1'>13.1<!-- tex4ht:ref: lem:A0  --></a> forces <span class='cmsy-10x-x-120'>⌈</span><span class='cmmi-12'>m</span><sub><span class='cmmi-8'>c</span></sub><span class='cmmi-12'>∕</span>2<span class='cmsy-10x-x-120'>⌉ </span>to be even at a vertical level, which is
+Theorem <a href='#x1-21001r1'>11.1<!-- tex4ht:ref: thm:t1  --></a> for <span class='cmmi-12'>m </span>= 1. So the lemma is an independent route to that case, and the two
+agree.
+</p>
+   <div class='newtheorem'>
+<!-- l. 849 --><p class='noindent'><span class='head'>
+<a id='x1-23002r2'></a>
+
+
+<span class='cmbx-12'>Theorem 13.2 </span>(Second-line rigidity)<span class='cmbx-12'>.</span>  </span>  <span class='cmti-12'>Let  a  finite-support  periodic  highway  have  </span><span class='cmmi-12'>d  </span>=
+(1<span class='cmmi-12'>,</span><span class='cmsy-10x-x-120'>−</span>1)<span class='cmti-12'>. Then </span><span class='cmmi-12'>m</span><sub><span class='cmr-8'>2</span></sub> <span class='cmsy-10x-x-120'>∈{</span>3<span class='cmmi-12'>, </span>4<span class='cmsy-10x-x-120'>}</span><span class='cmti-12'>, and in stabilised order the arrival pattern of level </span>2 <span class='cmti-12'>is</span>
+</p>
+   <div class='math-display'>
+<img alt='(0,0,1)  if m2 = 3,     (0,0,1,0)   if m2 =  4,
+' class='math-display' src='sts_report14x.png' /></div>
+<!-- l. 857 --><p class='indent'>   <span class='cmti-12'>where entry </span><span class='cmmi-12'>r </span><span class='cmti-12'>is </span>1 <span class='cmti-12'>if the phase of rank </span><span class='cmmi-12'>r </span><span class='cmti-12'>arrives from below. Rank </span>0 <span class='cmti-12'>is the departure
+downward, rank </span>2 <span class='cmti-12'>the arrival from below, and the remaining ranks are local minima of</span> t<span class='cmti-12'>.</span>
+</p>
+   </div>
+<!-- l. 860 --><p class='indent'>
+</p>
+   <div class='proof'>
+<!-- l. 863 --><p class='indent'>   <span class='head'>
+<span class='cmti-12'>Proof.</span> </span>Level 2 is vertical, so Theorem <a href='#x1-21001r1'>11.1<!-- tex4ht:ref: thm:t1  --></a> gives <span class='cmmi-12'>ρ</span><sub><span class='cmr-8'>2</span></sub>  = <span class='cmsy-10x-x-120'>⌊</span><span class='cmmi-12'>m</span><sub><span class='cmr-8'>2</span></sub><span class='cmmi-12'>∕</span>2<span class='cmsy-10x-x-120'>⌋ </span>and the number of phases
+at which t does not reverse is <span class='cmmi-12'>m</span><sub><span class='cmr-8'>2</span></sub> <span class='cmsy-10x-x-120'>−</span><span class='cmmi-12'>ρ</span><sub><span class='cmr-8'>2</span></sub>  = <span class='cmsy-10x-x-120'>⌈</span><span class='cmmi-12'>m</span><sub><span class='cmr-8'>2</span></sub><span class='cmmi-12'>∕</span>2<span class='cmsy-10x-x-120'>⌉</span>. Those phases pass through, upward or
+downward, and by the description of level 1 there is exactly one of each, so <span class='cmsy-10x-x-120'>⌈</span><span class='cmmi-12'>m</span><sub><span class='cmr-8'>2</span></sub><span class='cmmi-12'>∕</span>2<span class='cmsy-10x-x-120'>⌉ </span>= 2 and
+<span class='cmmi-12'>m</span><sub><span class='cmr-8'>2</span></sub> <span class='cmsy-10x-x-120'>∈{</span>3<span class='cmmi-12'>, </span>4<span class='cmsy-10x-x-120'>}</span>.
+</p><!-- l. 869 --><p class='indent'>   Level 2 is vertical with <span class='cmmi-12'>m</span><sub><span class='cmr-8'>2</span></sub> <span class='cmsy-10x-x-120'>∈{</span>3<span class='cmmi-12'>, </span>4<span class='cmsy-10x-x-120'>}</span>, so <span class='cmsy-10x-x-120'>⌈</span><span class='cmmi-12'>m</span><sub><span class='cmr-8'>2</span></sub><span class='cmmi-12'>∕</span>2<span class='cmsy-10x-x-120'>⌉ </span>= 2 and Lemma <a href='#x1-23001r1'>13.1<!-- tex4ht:ref: lem:A0  --></a> gives <span class='cmmi-12'>A</span><sub><span class='cmr-8'>0</span></sub> = 1; since
+exactly one phase in all arrives from below, <span class='cmmi-12'>A</span><sub><span class='cmr-8'>1</span></sub> = 0. By Lemma <a href='#x1-19001r3'>10.3<!-- tex4ht:ref: lem:reflect  --></a> a departure downward
+at a vertical level occurs either at an even rank arriving from above or at an odd rank
+arriving from below, and the second possibility is empty because <span class='cmmi-12'>A</span><sub><span class='cmr-8'>1</span></sub>  = 0. For <span class='cmmi-12'>m</span><sub><span class='cmr-8'>2</span></sub>  <span class='cmsy-10x-x-120'>∈{</span>3<span class='cmmi-12'>, </span>4<span class='cmsy-10x-x-120'>}</span>
+the even ranks are exactly 0 and 2; one of them carries the arrival from below and the other
+the departure downward.
+</p><!-- l. 877 --><p class='indent'>   Which is which is decided by longitudinal position. By Lemma <a href='#x1-18001r1'>10.1<!-- tex4ht:ref: lem:bij  --></a> the stabilised order is
+by the key <span class='cmmi-12'>i</span><span class='cmsy-10x-x-120'>−</span><span class='cmmi-12'>Nx</span>, so a larger <span class='cmmi-12'>x </span>gives a smaller key and hence an earlier visit. The predecessor
+of the boundary phase sits at <span class='cmmi-12'>x </span>= <span class='cmmi-12'>X </span>+ 1 with key <span class='cmmi-12'>i </span><span class='cmsy-10x-x-120'>− </span>1 <span class='cmsy-10x-x-120'>−</span><span class='cmmi-12'>N</span>(<span class='cmmi-12'>X </span>+ 1), and the successor at
+<span class='cmmi-12'>x </span>= <span class='cmmi-12'>X </span>with key <span class='cmmi-12'>i</span>+1<span class='cmsy-10x-x-120'>−</span><span class='cmmi-12'>NX</span>; the difference is <span class='cmsy-10x-x-120'>−</span>(<span class='cmmi-12'>N </span>+2) <span class='cmmi-12'>&lt; </span>0, so the predecessor comes strictly
+first and takes rank 0, and a tie is impossible. The remaining ranks arrive from above and
+lie at odd rank, so by Lemma <a href='#x1-19001r3'>10.3<!-- tex4ht:ref: lem:reflect  --></a> they reverse and are local minima.                          □
+</p>
+   </div>
+
+
+<!-- l. 886 --><p class='indent'>   The upper boundary gives the strings (0<span class='cmmi-12'>, </span>1<span class='cmmi-12'>, </span>1) and (0<span class='cmmi-12'>, </span>1<span class='cmmi-12'>, </span>1<span class='cmmi-12'>, </span>1), but not by mechanically
+mirroring the last paragraph: there the ant arrives from the east at <span class='cmmi-12'>x </span>= <span class='cmmi-12'>X </span><span class='cmsy-10x-x-120'>− </span>1 and
+departs south to <span class='cmmi-12'>x </span>= <span class='cmmi-12'>X</span>, so the predecessor sits at the <span class='cmti-12'>smaller </span><span class='cmmi-12'>x </span>and takes the <span class='cmti-12'>larger</span>
+rank.
+</p><!-- l. 891 --><p class='noindent'>
+</p>
+   <h3 class='sectionHead' id='the-standard-highway-checked-line-by-line'><span class='titlemark'>14   </span> <a id='x1-2400014'></a>The standard highway, checked line by line</h3>
+<!-- l. 893 --><p class='noindent'>It is worth seeing the two laws on the one example that certainly exists. Rotating the
+period-104 highway into the frame of Section <a href='#the-transverse-frame'>3.1<!-- tex4ht:ref: sec:frame  --></a> gives drift (2<span class='cmmi-12'>,</span><span class='cmsy-10x-x-120'>−</span>2), so <span class='cmmi-12'>m </span>= 2, and eleven
+level lines. Table <a href='#the-eleven-level-lines-of-the-standard-highway-type-h-means-horizontalarrival-v-vertical-theoremref-thmt-requires-l-even-on-every-h-line-and-r-even-on-every-v-line-both-hold-the-totals-recover-n-and-g'>1<!-- tex4ht:ref: tab:std  --></a> lists them, with the levels renumbered so the lower boundary is
+1.
+</p>
+   <div class='table'>
+
+
+<!-- l. 898 --><p class='indent' id='the-eleven-level-lines-of-the-standard-highway-type-h-means-horizontalarrival-v-vertical-theoremref-thmt-requires-l-even-on-every-h-line-and-r-even-on-every-v-line-both-hold-the-totals-recover-n-and-g'>   <a id='x1-240011'></a></p><figure class='float'>
+
+
+<div class='tabular'>
+ <table class='tabular' id='TBL-2'><colgroup id='TBL-2-1g'><col id='TBL-2-1' /><col id='TBL-2-2' /><col id='TBL-2-3' /><col id='TBL-2-4' /><col id='TBL-2-5' /><col id='TBL-2-6' /><col id='TBL-2-7' /></colgroup><tr id='TBL-2-1-' style='vertical-align:baseline;'><td class='td11' id='TBL-2-1-1' style='white-space:nowrap; text-align:center;'><span class='cmmi-12'>c</span></td><td class='td11' id='TBL-2-1-2' style='white-space:nowrap; text-align:right;'>type</td><td class='td11' id='TBL-2-1-3' style='white-space:nowrap; text-align:right;'> <span class='cmmi-12'>m</span><sub><span class='cmmi-8'>c</span></sub></td><td class='td11' id='TBL-2-1-4' style='white-space:nowrap; text-align:right;'><span class='cmmi-12'>ω</span><sub><span class='cmmi-8'>c</span></sub></td><td class='td11' id='TBL-2-1-5' style='white-space:nowrap; text-align:right;'>#R</td><td class='td11' id='TBL-2-1-6' style='white-space:nowrap; text-align:right;'>#L</td><td class='td11' id='TBL-2-1-7' style='white-space:nowrap; text-align:left;'>Corollary <a href='#x1-21002r2'>11.2<!-- tex4ht:ref: cor:mod4  --></a> </td>
+</tr><tr id='TBL-2-2-' style='vertical-align:baseline;'><td class='td11' id='TBL-2-2-1' style='white-space:nowrap; text-align:center;'> 1 </td><td class='td11' id='TBL-2-2-2' style='white-space:nowrap; text-align:right;'>  H</td><td class='td11' id='TBL-2-2-3' style='white-space:nowrap; text-align:right;'>  2</td><td class='td11' id='TBL-2-2-4' style='white-space:nowrap; text-align:right;'> 2</td><td class='td11' id='TBL-2-2-5' style='white-space:nowrap; text-align:right;'>  2</td><td class='td11' id='TBL-2-2-6' style='white-space:nowrap; text-align:right;'>  0</td><td class='td11' id='TBL-2-2-7' style='white-space:nowrap; text-align:left;'>2 <span class='cmsy-10x-x-120'>≡ </span>2 (mod 4)  </td>
+</tr><tr id='TBL-2-3-' style='vertical-align:baseline;'><td class='td11' id='TBL-2-3-1' style='white-space:nowrap; text-align:center;'> 2 </td><td class='td11' id='TBL-2-3-2' style='white-space:nowrap; text-align:right;'>  V</td><td class='td11' id='TBL-2-3-3' style='white-space:nowrap; text-align:right;'>  7</td><td class='td11' id='TBL-2-3-4' style='white-space:nowrap; text-align:right;'> 1</td><td class='td11' id='TBL-2-3-5' style='white-space:nowrap; text-align:right;'>  4</td><td class='td11' id='TBL-2-3-6' style='white-space:nowrap; text-align:right;'>  3</td><td class='td11' id='TBL-2-3-7' style='white-space:nowrap; text-align:left;'>7 <span class='cmsy-10x-x-120'>≡ </span>3 (mod 4)  </td>
+</tr><tr id='TBL-2-4-' style='vertical-align:baseline;'><td class='td11' id='TBL-2-4-1' style='white-space:nowrap; text-align:center;'> 3 </td><td class='td11' id='TBL-2-4-2' style='white-space:nowrap; text-align:right;'>  H</td><td class='td11' id='TBL-2-4-3' style='white-space:nowrap; text-align:right;'>  9</td><td class='td11' id='TBL-2-4-4' style='white-space:nowrap; text-align:right;'> 1</td><td class='td11' id='TBL-2-4-5' style='white-space:nowrap; text-align:right;'>  5</td><td class='td11' id='TBL-2-4-6' style='white-space:nowrap; text-align:right;'>  4</td><td class='td11' id='TBL-2-4-7' style='white-space:nowrap; text-align:left;'>9 <span class='cmsy-10x-x-120'>≡ </span>1 (mod 4)  </td>
+</tr><tr id='TBL-2-5-' style='vertical-align:baseline;'><td class='td11' id='TBL-2-5-1' style='white-space:nowrap; text-align:center;'> 4 </td><td class='td11' id='TBL-2-5-2' style='white-space:nowrap; text-align:right;'>  V</td><td class='td11' id='TBL-2-5-3' style='white-space:nowrap; text-align:right;'> 11</td><td class='td11' id='TBL-2-5-4' style='white-space:nowrap; text-align:right;'> 1</td><td class='td11' id='TBL-2-5-5' style='white-space:nowrap; text-align:right;'>  6</td><td class='td11' id='TBL-2-5-6' style='white-space:nowrap; text-align:right;'>  5</td><td class='td11' id='TBL-2-5-7' style='white-space:nowrap; text-align:left;'>11 <span class='cmsy-10x-x-120'>≡ </span>3 (mod 4)</td>
+</tr><tr id='TBL-2-6-' style='vertical-align:baseline;'><td class='td11' id='TBL-2-6-1' style='white-space:nowrap; text-align:center;'> 5 </td><td class='td11' id='TBL-2-6-2' style='white-space:nowrap; text-align:right;'>  H</td><td class='td11' id='TBL-2-6-3' style='white-space:nowrap; text-align:right;'> 13</td><td class='td11' id='TBL-2-6-4' style='white-space:nowrap; text-align:right;'> 1</td><td class='td11' id='TBL-2-6-5' style='white-space:nowrap; text-align:right;'>  7</td><td class='td11' id='TBL-2-6-6' style='white-space:nowrap; text-align:right;'>  6</td><td class='td11' id='TBL-2-6-7' style='white-space:nowrap; text-align:left;'>13 <span class='cmsy-10x-x-120'>≡ </span>1 (mod 4)</td>
+</tr><tr id='TBL-2-7-' style='vertical-align:baseline;'><td class='td11' id='TBL-2-7-1' style='white-space:nowrap; text-align:center;'> 6 </td><td class='td11' id='TBL-2-7-2' style='white-space:nowrap; text-align:right;'>  V</td><td class='td11' id='TBL-2-7-3' style='white-space:nowrap; text-align:right;'> 15</td><td class='td11' id='TBL-2-7-4' style='white-space:nowrap; text-align:right;'> 1</td><td class='td11' id='TBL-2-7-5' style='white-space:nowrap; text-align:right;'>  8</td><td class='td11' id='TBL-2-7-6' style='white-space:nowrap; text-align:right;'>  7</td><td class='td11' id='TBL-2-7-7' style='white-space:nowrap; text-align:left;'>15 <span class='cmsy-10x-x-120'>≡ </span>3 (mod 4)</td>
+</tr><tr id='TBL-2-8-' style='vertical-align:baseline;'><td class='td11' id='TBL-2-8-1' style='white-space:nowrap; text-align:center;'> 7 </td><td class='td11' id='TBL-2-8-2' style='white-space:nowrap; text-align:right;'>  H</td><td class='td11' id='TBL-2-8-3' style='white-space:nowrap; text-align:right;'> 17</td><td class='td11' id='TBL-2-8-4' style='white-space:nowrap; text-align:right;'> 1</td><td class='td11' id='TBL-2-8-5' style='white-space:nowrap; text-align:right;'>  9</td><td class='td11' id='TBL-2-8-6' style='white-space:nowrap; text-align:right;'>  8</td><td class='td11' id='TBL-2-8-7' style='white-space:nowrap; text-align:left;'>17 <span class='cmsy-10x-x-120'>≡ </span>1 (mod 4)</td>
+</tr><tr id='TBL-2-9-' style='vertical-align:baseline;'><td class='td11' id='TBL-2-9-1' style='white-space:nowrap; text-align:center;'> 8 </td><td class='td11' id='TBL-2-9-2' style='white-space:nowrap; text-align:right;'>  V</td><td class='td11' id='TBL-2-9-3' style='white-space:nowrap; text-align:right;'> 12</td><td class='td11' id='TBL-2-9-4' style='white-space:nowrap; text-align:right;'> 0</td><td class='td11' id='TBL-2-9-5' style='white-space:nowrap; text-align:right;'>  6</td><td class='td11' id='TBL-2-9-6' style='white-space:nowrap; text-align:right;'>  6</td><td class='td11' id='TBL-2-9-7' style='white-space:nowrap; text-align:left;'>12 <span class='cmsy-10x-x-120'>≡ </span>0 (mod 4)</td>
+</tr><tr id='TBL-2-10-' style='vertical-align:baseline;'><td class='td11' id='TBL-2-10-1' style='white-space:nowrap; text-align:center;'> 9 </td><td class='td11' id='TBL-2-10-2' style='white-space:nowrap; text-align:right;'>  H</td><td class='td11' id='TBL-2-10-3' style='white-space:nowrap; text-align:right;'>  9</td><td class='td11' id='TBL-2-10-4' style='white-space:nowrap; text-align:right;'> 1</td><td class='td11' id='TBL-2-10-5' style='white-space:nowrap; text-align:right;'>  5</td><td class='td11' id='TBL-2-10-6' style='white-space:nowrap; text-align:right;'>  4</td><td class='td11' id='TBL-2-10-7' style='white-space:nowrap; text-align:left;'>9 <span class='cmsy-10x-x-120'>≡ </span>1 (mod 4)  </td>
+</tr><tr id='TBL-2-11-' style='vertical-align:baseline;'><td class='td11' id='TBL-2-11-1' style='white-space:nowrap; text-align:center;'>10</td><td class='td11' id='TBL-2-11-2' style='white-space:nowrap; text-align:right;'>  V</td><td class='td11' id='TBL-2-11-3' style='white-space:nowrap; text-align:right;'>  7</td><td class='td11' id='TBL-2-11-4' style='white-space:nowrap; text-align:right;'> 1</td><td class='td11' id='TBL-2-11-5' style='white-space:nowrap; text-align:right;'>  4</td><td class='td11' id='TBL-2-11-6' style='white-space:nowrap; text-align:right;'>  3</td><td class='td11' id='TBL-2-11-7' style='white-space:nowrap; text-align:left;'>7 <span class='cmsy-10x-x-120'>≡ </span>3 (mod 4)  </td>
+</tr><tr id='TBL-2-12-' style='vertical-align:baseline;'><td class='td11' id='TBL-2-12-1' style='white-space:nowrap; text-align:center;'>11</td><td class='td11' id='TBL-2-12-2' style='white-space:nowrap; text-align:right;'>  H</td><td class='td11' id='TBL-2-12-3' style='white-space:nowrap; text-align:right;'>  2</td><td class='td11' id='TBL-2-12-4' style='white-space:nowrap; text-align:right;'> 2</td><td class='td11' id='TBL-2-12-5' style='white-space:nowrap; text-align:right;'>  2</td><td class='td11' id='TBL-2-12-6' style='white-space:nowrap; text-align:right;'>  0</td><td class='td11' id='TBL-2-12-7' style='white-space:nowrap; text-align:left;'>2 <span class='cmsy-10x-x-120'>≡ </span>2 (mod 4)  </td>
+
+</tr><tr id='TBL-2-13-' style='vertical-align:baseline;'><td class='td11' id='TBL-2-13-1' style='white-space:nowrap; text-align:center;'>  </td><td class='td11' id='TBL-2-13-2' style='white-space:nowrap; text-align:right;'>total</td><td class='td11' id='TBL-2-13-3' style='white-space:nowrap; text-align:right;'>104</td><td class='td11' id='TBL-2-13-4' style='white-space:nowrap; text-align:right;'>12</td><td class='td11' id='TBL-2-13-5' style='white-space:nowrap; text-align:right;'> 58</td><td class='td11' id='TBL-2-13-6' style='white-space:nowrap; text-align:right;'> 46</td><td class='td11' id='TBL-2-13-7' style='white-space:nowrap; text-align:left;'>             </td>
+</tr></table>                                                                                     </div>
+<figcaption class='caption'><span class='id'>Table 1: </span><span class='content'>The eleven level lines of the standard highway. Type H means horizontal-arrival,
+V vertical. Theorem <a href='#x1-21001r1'>11.1<!-- tex4ht:ref: thm:t1  --></a> requires #L even on every H line and #R even on every V line;
+both hold. The totals recover <span class='cmmi-12'>N </span>= 104 and <span class='cmmi-12'>g </span>= 58 <span class='cmsy-10x-x-120'>− </span>46 = 12.</span></figcaption><!-- tex4ht:label?: x1-240011  -->
+
+
+   </figure>
+   </div>
+<!-- l. 926 --><p class='indent'>   Reading down the last two columns: on the H lines the left-turn counts are 0<span class='cmmi-12'>, </span>4<span class='cmmi-12'>, </span>6<span class='cmmi-12'>, </span>8<span class='cmmi-12'>, </span>4<span class='cmmi-12'>, </span>0 and on
+the V lines the right-turn counts are 4<span class='cmmi-12'>, </span>6<span class='cmmi-12'>, </span>8<span class='cmmi-12'>, </span>6<span class='cmmi-12'>, </span>4, all even, as Theorem <a href='#x1-21001r1'>11.1<!-- tex4ht:ref: thm:t1  --></a> demands. Line 8 is the
+one line of the standard highway that ends up entirely white, <span class='cmmi-12'>ω</span><sub><span class='cmr-8'>8</span></sub> = 0, and its multiplicity is 12, a
+multiple of four, as Corollary <a href='#x1-21002r2'>11.2<!-- tex4ht:ref: cor:mod4  --></a> requires. Line 8 is also the reason the naive guess that every line
+must carry wake is false, and hence the reason Corollary <a href='#x1-22003r3'>12.3<!-- tex4ht:ref: cor:prim  --></a> cannot be pushed into a bound on <span class='cmmi-12'>g</span>
+in terms of <span class='cmmi-12'>W </span>by counting alone.
+</p>
+   <h3 class='sectionHead' id='an-exact-search-over-the-remaining-data'><span class='titlemark'>15   </span> <a id='x1-2500015'></a>An exact search over the remaining data</h3>
+<!-- l. 937 --><p class='noindent'>Sections <a href='#the-parity-laws'>11<!-- tex4ht:ref: sec:main  --></a> to <a href='#rigidity-one-line-inside-the-boundary'>13<!-- tex4ht:ref: sec:rigid  --></a> are counting statements. They do not finish the growth-four case, and one
+can see why concretely. For <span class='cmmi-12'>d </span>= (1<span class='cmmi-12'>,</span><span class='cmsy-10x-x-120'>−</span>1) and <span class='cmmi-12'>g </span>= 4 the constraints assembled so far
+are
+</p>
+   <table class='equation'><tr><td>
+   <div class='math-display'>
+<img alt='   mc  = fc−1 + fc,    fT ′ = fT− 1 = 1,   fc ≥ 1,
+  m  ≡  0,1 (4) at odd c,    m  ≡ 0, 3 (4) at even c,
+    c                          c
+exactly four odd -multiplicity levels, three of them odd,
+   |f    − f | ≤ ρ ,    ∑      f  − ∑      f  = 1,
+     c−1    c     c       c even c     c odd c
+' class='math-display' src='sts_report15x.png' /><a id='x1-25001r7'></a></div>
+   </td><td class='equation-label'>(7)</td></tr></table>
+<!-- l. 948 --><p class='nopar'>where <span class='cmmi-12'>ρ</span><sub><span class='cmmi-8'>c</span></sub> is as in Section <a href='#three-inputs'>10<!-- tex4ht:ref: sec:inputs  --></a>. The inequality is the non-negativity of the two extremum counts at
+level <span class='cmmi-12'>c</span>: by (<a href='#x1-20001r5'>5<!-- tex4ht:ref: eq:flow  --></a>) their difference is <span class='cmmi-12'>f</span><sub><span class='cmmi-8'>c</span><span class='cmsy-8'>−</span><span class='cmr-8'>1</span></sub> <span class='cmsy-10x-x-120'>−</span><span class='cmmi-12'>f</span><sub><span class='cmmi-8'>c</span></sub> and their sum is <span class='cmmi-12'>ρ</span><sub><span class='cmmi-8'>c</span></sub>. The last equality holds because a
+horizontal move raises <span class='cmmi-12'>x </span>exactly when it leaves an even level upward, so the net horizontal
+displacement is the difference of the two sums. This system is satisfiable for <span class='cmti-12'>every </span>even <span class='cmmi-12'>W </span><span class='cmsy-10x-x-120'>≥ </span>4:
+take
+</p>
+   <table class='equation'><tr><td>
+   <div class='math-display'>
+
+
+<img alt='f =  (1,3,2,2,...,2,1),     N =  4W  − 2.
+' class='math-display' src='sts_report16x.png' /><a id='x1-25002r8'></a></div>
+   </td><td class='equation-label'>(8)</td></tr></table>
+<!-- l. 956 --><p class='nopar'>So no argument that uses only multiplicities and crossing counts can exclude primitive diagonal
+growth four. What is left is chronology, and the parity laws say exactly what chronological freedom
+remains.
+</p><!-- l. 961 --><p class='indent'>   At a level <span class='cmmi-12'>c </span>the free datum is the arrival string <span class='cmmi-12'>a</span><sup><span class='cmmi-8'>c</span></sup> <span class='cmsy-10x-x-120'>∈{</span>0<span class='cmmi-12'>, </span>1<span class='cmsy-10x-x-120'>}</span><sup><span class='cmmi-8'>m</span><sub><span class='cmmi-6'>c</span></sub></sup> recording, in stabilised order,
+which phases arrive from below. Lemma <a href='#x1-19001r3'>10.3<!-- tex4ht:ref: lem:reflect  --></a> then determines the departure string, and
+Lemma <a href='#x1-18001r1'>10.1<!-- tex4ht:ref: lem:bij  --></a> says the stabilised order is preserved along each directed edge of the quotient, because
+the key <span class='cmmi-12'>i </span><span class='cmsy-10x-x-120'>−</span><span class='cmmi-12'>Nx </span>changes by a constant along a fixed edge. Hence the upward departures of level <span class='cmmi-12'>c</span>
+match, in order, the upward arrivals of level <span class='cmmi-12'>c </span>+ 1, which fixes the phase successor permutation.
+Three necessary conditions remain: the permutation is a single <span class='cmmi-12'>N</span>-cycle, unrolling it gives a closed
+trajectory with drift (1<span class='cmmi-12'>,</span><span class='cmsy-10x-x-120'>−</span>1), and the actual stabilised rank of each phase equals the
+rank assumed for it. Any system failing these is impossible, so an empty search is an
+exclusion.
+</p><!-- l. 972 --><p class='indent'>   I implemented this twice, once as a direct product enumeration and once as a depth-first search
+that maintains the partial permutation as a set of path fragments and rejects a branch
+as soon as a cycle closes strictly inside the levels already fixed. Table <a href='#exact-search-over-arrival-strings-singletour-and-stabilisedrank-conditions-for-d-and-g-the-two-independent-implementations-agree-on-every-count'>2<!-- tex4ht:ref: tab:search  --></a> reports the
+results.
+</p>
+   <div class='table'>
+
+
+<!-- l. 977 --><p class='indent' id='exact-search-over-arrival-strings-singletour-and-stabilisedrank-conditions-for-d-and-g-the-two-independent-implementations-agree-on-every-count'>   <a id='x1-250032'></a></p><figure class='float'>
+
+
+<div class='tabular'>
+ <table class='tabular' id='TBL-3'><colgroup id='TBL-3-1g'><col id='TBL-3-1' /><col id='TBL-3-2' /><col id='TBL-3-3' /><col id='TBL-3-4' /><col id='TBL-3-5' /></colgroup><tr id='TBL-3-1-' style='vertical-align:baseline;'><td class='td11' id='TBL-3-1-1' style='white-space:nowrap; text-align:left;'><span class='cmmi-12'>W</span></td><td class='td11' id='TBL-3-1-2' style='white-space:nowrap; text-align:left;'>crossing bound</td><td class='td11' id='TBL-3-1-3' style='white-space:nowrap; text-align:right;'>profiles</td><td class='td11' id='TBL-3-1-4' style='white-space:nowrap; text-align:right;'>complete single tours</td><td class='td11' id='TBL-3-1-5' style='white-space:nowrap; text-align:left;'>survivors</td>
+</tr><tr id='TBL-3-2-' style='vertical-align:baseline;'><td class='td11' id='TBL-3-2-1' style='white-space:nowrap; text-align:left;'>4   </td><td class='td11' id='TBL-3-2-2' style='white-space:nowrap; text-align:left;'>none             </td><td class='td11' id='TBL-3-2-3' style='white-space:nowrap; text-align:right;'>     1</td><td class='td11' id='TBL-3-2-4' style='white-space:nowrap; text-align:right;'>                 8</td><td class='td11' id='TBL-3-2-5' style='white-space:nowrap; text-align:left;'>0          </td></tr><tr id='TBL-3-3-' style='vertical-align:baseline;'><td class='td11' id='TBL-3-3-1' style='white-space:nowrap; text-align:left;'>6 </td><td class='td11' id='TBL-3-3-2' style='white-space:nowrap; text-align:left;'>none </td><td class='td11' id='TBL-3-3-3' style='white-space:nowrap; text-align:right;'> 5</td><td class='td11' id='TBL-3-3-4' style='white-space:nowrap; text-align:right;'> 96<span class='cmmi-12'>,</span> 616</td><td class='td11' id='TBL-3-3-5' style='white-space:nowrap; text-align:left;'>0</td>
+</tr><tr id='TBL-3-4-' style='vertical-align:baseline;'><td class='td11' id='TBL-3-4-1' style='white-space:nowrap; text-align:left;'>8   </td><td class='td11' id='TBL-3-4-2' style='white-space:nowrap; text-align:left;'><span class='cmmi-12'>f</span><sub><span class='cmmi-8'>c</span></sub> <span class='cmsy-10x-x-120'>≤ </span>5           </td><td class='td11' id='TBL-3-4-3' style='white-space:nowrap; text-align:right;'>     9</td><td class='td11' id='TBL-3-4-4' style='white-space:nowrap; text-align:right;'>           128<span class='cmmi-12'>,</span>512</td><td class='td11' id='TBL-3-4-5' style='white-space:nowrap; text-align:left;'>0          </td>
+</tr><tr id='TBL-3-5-' style='vertical-align:baseline;'><td class='td11' id='TBL-3-5-1' style='white-space:nowrap; text-align:left;'>10 </td><td class='td11' id='TBL-3-5-2' style='white-space:nowrap; text-align:left;'><span class='cmmi-12'>f</span><sub><span class='cmmi-8'>c</span></sub> <span class='cmsy-10x-x-120'>≤ </span>3           </td><td class='td11' id='TBL-3-5-3' style='white-space:nowrap; text-align:right;'>     4</td><td class='td11' id='TBL-3-5-4' style='white-space:nowrap; text-align:right;'>             2<span class='cmmi-12'>,</span>048</td><td class='td11' id='TBL-3-5-5' style='white-space:nowrap; text-align:left;'>0          </td>
+
+</tr></table>                                                                                    </div>
+<figcaption class='caption'><span class='id'>Table 2: </span><span class='content'>Exact search over arrival strings, single-tour and stabilised-rank conditions, for
+<span class='cmmi-12'>d </span>= (1<span class='cmmi-12'>,</span><span class='cmsy-10x-x-120'>−</span>1) and <span class='cmmi-12'>g </span>= 4. The two independent implementations agree on every count.</span></figcaption><!-- tex4ht:label?: x1-250032  -->
+
+
+   </figure>
+   </div>
+<!-- l. 995 --><p class='indent'>   The rows for <span class='cmmi-12'>W </span>= 4, 6 and 8 are positive controls, not results: widths two through eight are
+already excluded for diagonal drift at every growth (Theorems  efthm:width2– efthm:width8), so
+the search reproves only the primitive-diagonal growth-four fragment of each, by an argument
+that enumerates reachability through blocks of untouched columns and has nothing in
+common with the present one. Reproducing all three is what makes the fourth row
+worth stating, because a search that over-prunes would report zero everywhere. The
+controls earned their place: an early version of the depth-first search rejected the final
+cycle-closing edge along with the genuine premature cycles, and reported zero complete
+systems at every width. The <span class='cmmi-12'>W </span>= 10 row is new; width ten is not covered by any previous
+argument.
+</p><!-- l. 1009 --><p class='indent'>   Two things the search shows that I had guessed wrong. First, the failures are not concentrated
+near the boundary. Reporting only the first level at which the stabilised rank is wrong
+makes them look boundary-local, but every level from the third upward fails in every
+single tour of the family (<a href='#x1-25002r8'>8<!-- tex4ht:ref: eq:thin  --></a>), and the failing set grows with <span class='cmmi-12'>W</span>. Second, there is no
+bound on the crossing numbers coming from the tour condition: at <span class='cmmi-12'>W </span>= 6 the profile
+(1<span class='cmmi-12'>, </span>3<span class='cmmi-12'>, </span>5<span class='cmmi-12'>, </span>6<span class='cmmi-12'>, </span>3<span class='cmmi-12'>, </span>1) yields 65<span class='cmmi-12'>,</span>240 complete single tours and (1<span class='cmmi-12'>, </span>3<span class='cmmi-12'>, </span>6<span class='cmmi-12'>, </span>6<span class='cmmi-12'>, </span>2<span class='cmmi-12'>, </span>1) yields 28<span class='cmmi-12'>,</span>464, all of them
+dying only at the stabilised-rank condition. Any bound on <span class='cmmi-12'>f</span><sub><span class='cmmi-8'>c</span></sub> must come from the rank
+layer.
+</p>
+   <h3 class='sectionHead' id='what-is-not-proved'><span class='titlemark'>16   </span> <a id='x1-2600016'></a>What is not proved</h3>
+<!-- l. 1020 --><p class='noindent'>The growth of a finite-support periodic highway is known to be a positive multiple of four, and
+growth four is now excluded for axis drift and for even diagonal drift. Primitive diagonal drift at
+growth four remains open, as does every drift geometry at growth eight. So the standing bound is
+<span class='cmmi-12'>g </span><span class='cmsy-10x-x-120'>≥ </span>4, and <span class='cmmi-12'>g </span><span class='cmsy-10x-x-120'>≥ </span>12 — the value the standard highway attains — is not proved. Nor is the
+classification of positive-growth periodic highways, and nor of course is the highway
+conjecture.
+</p><!-- l. 1027 --><p class='indent'>   The obstruction is sharp enough to state. Chronological searches of the kind in Section <a href='#an-exact-search-over-the-remaining-data'>15<!-- tex4ht:ref: sec:search  --></a> are
+finite for each width but the width is unbounded, and the counting layer is provably exhausted by
+(<a href='#x1-25002r8'>8<!-- tex4ht:ref: eq:thin  --></a>). The one route I know that could be uniform in the width is a transfer matrix sweeping the
+transverse direction. Its state would have to record which partial path fragments connect to which
+across a cut, together with the relative longitudinal offsets of the strands crossing it. The linking
+patterns are finite once the crossing numbers are bounded; the offsets are the question. Measured
+over every complete single tour of the family (<a href='#x1-25002r8'>8<!-- tex4ht:ref: eq:thin  --></a>), the largest offset spread at any cut
+is
+</p>
+
+
+   <div class='math-display'>
+<img alt='2, 2, 2, 2, 2, 2, 2    at W =  6,8,10,12,14, 16,18,
+' class='math-display' src='sts_report17x.png' /></div>
+<!-- l. 1040 --><p class='indent'>   across 32 tours at <span class='cmmi-12'>W </span>= 6 and 131<span class='cmmi-12'>,</span>072 at <span class='cmmi-12'>W </span>= 18, with the per-cut profile literally the same
+word 0<span class='cmmi-12'>, </span>2<span class='cmmi-12'>, </span>1<span class='cmmi-12'>,…, </span>1<span class='cmmi-12'>, </span>0 padded in the middle. If bounded spread survives for the profiles with larger
+crossing numbers, the transfer matrix has finite state and the case closes; if it does not, the route
+should be abandoned rather than pursued. That measurement is the next thing I intend to
+do.
+</p><!-- l. 1046 --><p class='indent'>   There is a structural reason to expect the offsets to be controlled rather than free. At a level,
+the stabilised order is by decreasing longitudinal coordinate, and Corollary <a href='#x1-21002r2'>11.2<!-- tex4ht:ref: cor:mod4  --></a> fixes how many
+arrivals from below occupy even and odd ranks. If every arrival from below had a larger coordinate
+than every arrival from above, the arrivals from below would occupy an initial segment of the
+ranks, whose odd ranks number <span class='cmsy-10x-x-120'>⌊</span><span class='cmmi-12'>f</span><sub><span class='cmmi-8'>c</span><span class='cmsy-8'>−</span><span class='cmr-8'>1</span></sub><span class='cmmi-12'>∕</span>2<span class='cmsy-10x-x-120'>⌋</span>; that matches the required count only in an exceptional
+case. So the two families are forced to interleave, which ties the offset ranges at adjacent
+cuts together instead of letting them drift apart. What this argument gives directly is
+spread(<span class='cmmi-12'>c </span>+ 1) <span class='cmsy-10x-x-120'>≤</span> spread(<span class='cmmi-12'>c</span>) + <span class='cmmi-12'>O</span>(1), which propagates from the boundary to a bound linear in the
+width, not to a constant. The measurement above is much better than that bound, and I do not
+yet know why.
+</p><!-- l. 1059 --><p class='noindent'>
+</p>
+   <h3 class='sectionHead' id='methods'><span class='titlemark'>17   </span> <a id='x1-2700017'></a>Methods</h3>
+<!-- l. 1061 --><p class='noindent'>All computations are exact integer arithmetic; nothing is approximate and no randomness enters
+any result. The verification of Theorems <a href='#x1-21001r1'>11.1<!-- tex4ht:ref: thm:t1  --></a> and <a href='#x1-21003r3'>11.3<!-- tex4ht:ref: thm:t2  --></a> simulates the ant from the empty plane and
+from twenty-five randomly chosen finite starting patterns, locates the eventual highway in each by
+testing for a phase at which the trajectory and turn sequence repeat under a constant translation,
+rotates it into the frame of Section <a href='#the-transverse-frame'>3.1<!-- tex4ht:ref: sec:frame  --></a>, and counts turns directly. All twenty-six highways satisfy
+both theorems at every level line and every longitudinal line, in every orientation that occurs. The
+two lemmas of Section <a href='#three-inputs'>10<!-- tex4ht:ref: sec:inputs  --></a> are checked exhaustively rather than on examples: over every closed
+diagonal-drift heading-reset turn word of even length at most fourteen, 8532 words in all,
+Lemma <a href='#x1-19001r3'>10.3<!-- tex4ht:ref: lem:reflect  --></a> is verified at each of 114<span class='cmmi-12'>,</span>520 steps and (<a href='#x1-20001r5'>5<!-- tex4ht:ref: eq:flow  --></a>) at each of 39<span class='cmmi-12'>,</span>688 level lines, with no
+failure.
+</p><!-- l. 1075 --><p class='indent'>   One methodological warning is worth recording because it fails silently. The stabilised key
+of Lemma <a href='#x1-18001r1'>10.1<!-- tex4ht:ref: lem:bij  --></a> is <span class='cmmi-12'>i </span><span class='cmsy-10x-x-120'>−</span><span class='cmmi-12'>Nℓ </span>where <span class='cmmi-12'>x </span>= <span class='cmmi-12'>x</span><sub><span class='cmr-8'>0</span></sub> + <span class='cmmi-12'>aℓ </span>and <span class='cmmi-12'>a </span>is the first coordinate of the drift.
+For <span class='cmmi-12'>a </span>= +1 this is <span class='cmmi-12'>i </span><span class='cmsy-10x-x-120'>−</span><span class='cmmi-12'>Nx</span>; for <span class='cmmi-12'>a </span>= <span class='cmsy-10x-x-120'>−</span>1 it is <span class='cmmi-12'>i </span>+ <span class='cmmi-12'>Nx</span>. Using <span class='cmmi-12'>i </span><span class='cmsy-10x-x-120'>−</span><span class='cmmi-12'>Nx </span>regardless of the
+sign does not raise an error, it merely accepts words it should reject. Over all 24<span class='cmmi-12'>,</span>472
+closed diagonal-drift heading-reset words of even length at most sixteen, the correct
+key admits none as a valid periodic trace, while the sign-blind key admits three — all
+with drift (<span class='cmsy-10x-x-120'>−</span>1<span class='cmmi-12'>, </span>1), growth four, transverse width four and level multiplicities 1<span class='cmmi-12'>, </span>3<span class='cmmi-12'>, </span>5<span class='cmmi-12'>, </span>4<span class='cmmi-12'>, </span>1,
+which is to say all three look exactly like counterexamples to the width-four theorem
+and are not. Anyone re-implementing this should reproduce the zero as a regression
+
+
+test.
+</p><!-- l. 1087 --><p class='indent'>   The searches ran on one workstation, an Intel Core i5-1334U with ten physical cores and 16 GB
+of memory, under CPython 3.13. No cluster was used. The largest single run in Table <a href='#exact-search-over-arrival-strings-singletour-and-stabilisedrank-conditions-for-d-and-g-the-two-independent-implementations-agree-on-every-count'>2<!-- tex4ht:ref: tab:search  --></a> finishes in
+under two minutes.
+</p><!-- l. 1091 --><p class='noindent'>
+</p>
+   <h3 class='likesectionHead' id='acknowledgements'><a id='x1-28000'></a>Acknowledgements</h3>
+<!-- l. 1093 --><p class='noindent'>I thank the maintainers of the open-source tools this work relies on.
+</p><!-- l. 1095 --><p class='noindent'>
+</p>
+   <h3 class='likesectionHead' id='references'><a id='x1-29000'></a>References</h3>
+<!-- l. 1095 --><p class='noindent'>
+   </p><div class='thebibliography'>
+   <p class='bibitem'><span class='biblabel'>
+ [1]<span class='bibsp'>   </span></span><a id='XLangton1986'></a>C. G. Langton, <span class='cmti-12'>Studying artificial life with cellular automata</span>, Physica D <span class='cmbx-12'>22 </span>(1986),
+   120–149.
+   </p>
+   <p class='bibitem'><span class='biblabel'>
+ [2]<span class='bibsp'>   </span></span><a id='XBunimovichTroubetzkoy1992'></a>L. A. Bunimovich and S. E. Troubetzkoy, <span class='cmti-12'>Recurrence properties of Lorentz lattice
+   gas cellular automata</span>, Journal of Statistical Physics <span class='cmbx-12'>67 </span>(1992), 289–302.
+   </p>
+   <p class='bibitem'><span class='biblabel'>
+ [3]<span class='bibsp'>   </span></span><a id='XGaleProppSutnerTroubetzkoy1995'></a>D. Gale,  J. Propp,  S. Sutner  and  T. Troubetzkoy,  <span class='cmti-12'>Further  travels  with  my  ant</span>,
+   Mathematical Intelligencer <span class='cmbx-12'>17 </span>(1995), no. 3, 48–56.
+   </p>
+   <p class='bibitem'><span class='biblabel'>
+ [4]<span class='bibsp'>   </span></span><a id='XJillhewar2026'></a>A. Jillhewar, <span class='cmti-12'>Finite-support periodic highways of Langton’s ant: necessary conditions,
+   transverse exclusions, and exact search</span>, preprint, 2026.
+</p>
+   </div>

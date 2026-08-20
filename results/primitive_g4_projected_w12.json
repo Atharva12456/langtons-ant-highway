@@ -1,0 +1,90 @@
+{
+  "schema": "langton-primitive-g4-projected-v1",
+  "claim": "In the primitive-diagonal growth-four projected-tour relaxation with every transverse crossing number at most three, the lower stabilized-prefix condition has no survivor at widths 6, 8, 10, or 12.",
+  "status": "bounded computer-assisted conditional result",
+  "model": {
+    "drift": [1, -1],
+    "growth": 4,
+    "crossing_cap": 3,
+    "retained": [
+      "literal positive transverse excursion",
+      "endpoint (1,-1) and restored heading",
+      "proved per-level mod-four laws and four wake levels with a 3-to-1 checker split",
+      "stabilized order by phase minus period times x",
+      "nonnegative R-minus-L charge at every stabilized prefix"
+    ],
+    "forgotten": [
+      "ordinary same-cell alternation",
+      "the upper stabilized-prefix bound q<=1",
+      "finite partial-class conditions not implied by the tested complete level words"
+    ],
+    "logical_direction": "Every primitive-diagonal finite-support growth-four highway with f_c<=3 would survive this projected model, so a zero excludes that bounded width/cap row."
+  },
+  "certified_rows": {
+    "4": {
+      "weak_profiles": 2,
+      "raw_tours": 24,
+      "endpoint_growth_tours": 6,
+      "lower_prefix_survivors": 1
+    },
+    "6": {
+      "weak_profiles": 6,
+      "raw_tours": 360,
+      "endpoint_growth_tours": 60,
+      "lower_prefix_survivors": 0
+    },
+    "8": {
+      "weak_profiles": 12,
+      "raw_tours": 3888,
+      "endpoint_growth_tours": 498,
+      "lower_prefix_survivors": 0
+    },
+    "10": {
+      "weak_profiles": 20,
+      "raw_tours": 37584,
+      "endpoint_growth_tours": 4008,
+      "lower_prefix_survivors": 0
+    },
+    "12": {
+      "weak_profiles": 30,
+      "raw_tours": 347976,
+      "endpoint_growth_tours": 32430,
+      "lower_prefix_survivors": 0
+    }
+  },
+  "positive_control": {
+    "width": 4,
+    "north_facing_word": "LLLRLRRRRLRRRR",
+    "bottom_rail_cyclic_word": "RRLRRRRLLLRLRR",
+    "profile": [1, 3, 2, 1],
+    "stable_level_words": ["R", "RLRL", "RLRRL", "RRL", "R"]
+  },
+  "implementations": [
+    {
+      "path": "code/python/primitive_g4_projected_tours.py",
+      "representation": "rooted-plane-tree contours enumerated by weak child compositions",
+      "sha256": "8622ed3393e21856cfe0f0eb3276d3304901ae4372d4e35cdf98998c52c3d8c2"
+    },
+    {
+      "path": "code/python/verify_primitive_g4_projected_indep.py",
+      "representation": "direct recursive consumption of literal upward and downward cut crossings; no plane-tree construction",
+      "sha256": "b75d08a8907a78b159ae64a870d666df719ce7fb3b12e1274a0f62a46b6be3a1"
+    }
+  ],
+  "cross_audit": {
+    "path": "code/python/audit_primitive_g4_projected.py",
+    "sha256": "bc29aa4036c79b41984757d957fe91f6a2f058863c6df8a722273c61b4195f8b",
+    "command": "python code/python/audit_primitive_g4_projected.py",
+    "all_checks_passed": true
+  },
+  "proved_reductions": [
+    "For f_c<=3, the endpoint-compatible profiles are indexed by an interior horizontal wake h and vertical wake v with h+v=W+1; there are W/2-1 profiles and N=4W-2.",
+    "If every stabilized prefix has q>=0, the per-level turn excesses are nonnegative. Their mod-four residues and total growth force excess exactly one on wake levels and zero otherwise, so every stabilized level word is a Dyck word or a Dyck prefix ending at height one."
+  ],
+  "scope_exclusions": [
+    "This does not exclude crossing profiles with some f_c>=4.",
+    "This does not prove primitive-diagonal growth four impossible at all periods or widths.",
+    "This does not prove growth at least eight or twelve.",
+    "This does not classify positive-growth periodic highways or prove universal entrance."
+  ]
+}
