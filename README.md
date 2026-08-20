@@ -6,7 +6,6 @@
 
 **Author:** Atharva Jillhewar
 
-**Research assistance:** [Assistance and provenance statement](ASSISTANCE_DISCLOSURE.md)
 
 📄 **[Read the paper (PDF)](https://atharva12456.github.io/langtons-ant-highway/paper.pdf)** ·
 🌐 **[Project page](https://atharva12456.github.io/langtons-ant-highway/)** ·
